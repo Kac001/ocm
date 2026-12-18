@@ -1,0 +1,39 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://ocm.local/schema/template-item.schema.json",
+  "title": "Visual OCM template item",
+  "description": "Property-template metadata for one editable field (see 20-template-schema.md).",
+  "type": "object",
+  "required": ["NAME", "CAPTION", "CTYPE", "XML"],
+  "additionalProperties": false,
+  "properties": {
+    "NAME": { "type": "string", "minLength": 1 },
+    "CAPTION": { "type": "string" },
+    "CTYPE": {
+      "type": "string",
+      "enum": ["text", "multiline", "number", "decimal", "bool", "color", "hex", "enum", "bitflags", "image-ref", "register-ref", "font-ref", "page-ref", "menu-ref", "keyboard-ref", "struct", "userdata", "readonly"]
+    },
+    "XML": { "type": "string", "minLength": 1, "description": "Relative XML path, e.g. ./X or ./LookAndFeel/Normal/Text/Label" },
+    "VALUE": {},
+    "MIN": { "type": "number" },
+    "MAX": { "type": "number" },
+    "STEP": { "type": "number" },
+    "OPTIONS": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "ENUMS": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["value", "label"],
+        "additionalProperties": false,
+        "properties": { "value": {}, "label": { "type": "string" } }
+      }
+    },
+    "REQUIRED": { "type": "boolean" },
+    "GROUP": { "type": "string" },
+    "DESC": { "type": "string" },
+    "UNIT": { "type": "string" },
+    "CONDITION": { "type": "string" },
+    "SINCE": { "type": "string" },
+    "STATUS": { "type": "string", "enum": ["verified", "schema", "tbd"] }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://ocm.local/schema/ocm-knowledge.schema.json",
+  "title": "Visual OCM knowledge file",
+  "type": "object",
+  "required": ["version", "models", "types", "templates"],
+  "properties": {
+    "version": { "type": "string" },
+    "suite": { "type": "string" },
+    "projectFormat": {
+      "type": "object",
+      "required": ["rootTag", "verMajor", "verMinor", "encoding"],
+      "properties": {
+        "rootTag": { "type": "string" },
+        "verMajor": { "type": "string" },
+        "verMinor": { "type": "string" },
+        "encoding": { "type": "string" },
+        "directory": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "models": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "w", "h"],
+        "properties": {
+          "id": { "type": "string" },
+          "series": { "type": "string" },
+          "w": { "type": "integer", "minimum": 1 },
+          "h": { "type": "integer", "minimum": 1 },
+          "pixelFormat": { "type": "string" }
+        }
+      }
+    },
+    "types": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["type", "family", "caption", "accept", "status", "doc"],
+        "properties": {
+          "type": { "type": "string" },
+          "family": { "type": "string" },
+          "caption": { "type": "string" },
+          "status": { "type": "string", "enum": ["verified", "tbd"] },
+          "accept": { "type": "boolean" },
+          "doc": { "type": "string" }
+        }
+      }
+    },
+    "templates": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["status", "accept", "family", "caption", "doc", "fields"],
+        "properties": {
+          "status": { "type": "string" },
+          "accept": { "type": "boolean" },
+          "family": { "type": "string" },
+          "caption": { "type": "string" },
+          "doc": { "type": "string" },
+          "order": { "type": "string" },
+          "fields": { "type": "array" }
+        }
+      }
+    },
+    "constraints": { "type": "array" },
+    "discrepancies": { "type": "array" }
+  }
+}

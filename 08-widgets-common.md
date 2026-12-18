@@ -1,0 +1,165 @@
+# 08 · 控件公共规则与类型总表
+
+> 先读 `03-constraints.md`（`[C-50x]`）。逐控件字段见 `09-widgets/`。
+
+## 1. 类型总表（34 种 Type，其中 32 种可用）
+
+| 家族 | Type | 中文 | 状态 | 文档 |
+|---|---|---|---|---|
+| 基础图形 | `Rect` | 矩形 | ✅ | `09-widgets/f1-rect.md` |
+| 基础图形 | `RoundRect` | 圆角矩形 | ✅ | `09-widgets/f1-roundrect.md` |
+| 基础图形 | `Ellipse` | 椭圆 | ✅ | `09-widgets/f1-ellipse.md` |
+| 基础图形 | `Line` | 线 | ✅ | `09-widgets/f1-line.md` |
+| 文本 | `Text` | 静态文本 | ✅ | `09-widgets/f2-text.md` |
+| 文本 | `Input` | 输入/动态文本 | ✅ | `09-widgets/f2-input.md` |
+| 文本 | `TextScrolling` | 滚动文本 | ⚠️ 字段 TBD | `09-widgets/f2-textscrolling.md` |
+| 文本 | `Clock` | 时钟 | ✅ | `09-widgets/f2-clock.md` |
+| 文本 | `KbInput` | 键盘输入（键盘内部） | ✅ | `09-widgets/f2-kbinput.md` |
+| 文本 | `KbLimits` | 键盘限制（键盘内部） | ✅ | `09-widgets/f2-kblimits.md` |
+| 文本 | `QRCode` | 二维码 | ⚠️ 未实测 | `09-widgets/f2-qrcode.md` |
+| 按钮 | `AssignBtn` | 赋值按钮 | ✅ | `09-widgets/f3-assignbtn.md` |
+| 按钮 | `BitButton` | 位按钮 | ✅ | `09-widgets/f3-bitbutton.md` |
+| 按钮 | `CheckBtn` | 复选按钮 | ✅ | `09-widgets/f3-checkbtn.md` |
+| 按钮 | `InchingBtn` | 点动按钮 | ✅ | `09-widgets/f3-inchingbtn.md` |
+| 按钮 | `KeyBtn` | 键码按钮 | ✅ | `09-widgets/f3-keybtn.md` |
+| 按钮 | `LinkBtn` | 跳转按钮 | ✅ | `09-widgets/f3-linkbtn.md` |
+| 按钮 | `MenuBtn` | 菜单按钮 | ✅ | `09-widgets/f3-menubtn.md` |
+| 按钮 | `MenuItem` | 菜单项 | ✅ | `09-widgets/f3-menuitem.md` |
+| 按钮 | `SpinBtn` | 步进按钮 | ✅ | `09-widgets/f3-spinbtn.md` |
+| 显示 | `Bar` | 条形图 | ⚠️ 未实测 | `09-widgets/f4-bar.md` |
+| 显示 | `BitLamp` | 位指示灯 | ⚠️ 未实测 | `09-widgets/f4-bitlamp.md` |
+| 显示 | `BitFieldMultiStatusLamp` | 位域多状态灯 | ⚠️ 未实测 | `09-widgets/f4-bitfieldmultistatuslamp.md` |
+| 显示 | `Canvas` | 画布 | ⚠️ 未实测 | `09-widgets/f4-canvas.md` |
+| 显示 | `Image` | 静态图片 | ✅ | `09-widgets/f4-image.md` |
+| 显示 | `ImageDyn` | 动态图片 | ✅ | `09-widgets/f4-imagedyn.md` |
+| 显示 | `ImageSwipe` | 滑动图片 | ⚠️ 字段 TBD | `09-widgets/f4-imageswipe.md` |
+| 显示 | `Pointer` | 指针/仪表 | ✅ | `09-widgets/f4-pointer.md` |
+| 显示 | `Progress` | 进度条 | ✅ | `09-widgets/f4-progress.md` |
+| 显示 | `Slider` | 滑块 | ⚠️ 字段 TBD | `09-widgets/f4-slider.md` |
+| 显示 | `TrendChart` | 趋势图 | ✅（多通道 TBD） | `09-widgets/f4-trendchart.md` |
+| 显示 | `Timer1` | 定时器 | ✅ | `09-widgets/f4-timer1.md` |
+| 不支持 | `Animation` | 动画 | ❌ 本版不接受（`[D-01]`） | `09-widgets/f5-animation.md` |
+| 不支持 | `Touch` | 触摸 | ❌ 本版不接受（`[D-01]`） | `09-widgets/f5-touch.md` |
+
+> ✅ = 真实样本中有完整 XML 字段可对照；⚠️ = 字段来自 `pcl.dll` Tag 导出/Web schema，未在样本中实测，生成前需按 `21-discrepancies.md` 核对。
+
+## 2. 公共字段（前缀）
+
+除 `Line` 外，所有控件前缀顺序固定：
+
+```xml
+<Item Type="Rect">
+  <Locked>false</Locked>   <!-- bool -->
+  <Name />                 <!-- 名称，可空 -->
+  <ID>872</ID>             <!-- 全 Items 唯一 -->
+  <X>0</X> <Y>0</Y>        <!-- 左上角坐标（像素） -->
+  <Width>100</Width> <Height>40</Height>
+  ...类型特有字段...
+</Item>
+```
+
+`Line` 的顺序不同（`ID` 在前，无 `Name/Width/Height`）：
+
+```xml
+<Item Type="Line">
+  <ID>499</ID><Locked>false</Locked>
+  <X1>0</X1><Y1>0</Y1><X2>100</X2><Y2>0</Y2>
+  <Color>0xFF000000</Color>
+</Item>
+```
+
+## 3. 字段类型与命名
+
+| 元数据 | 含义 | 示例 |
+|---|---|---|
+| `int` | 十进制整数 | `X`, `Height`, `Interval` |
+| `bool` | `true` / `false` | `Locked`, `Filled`, `Wrap` |
+| `color` | `0xAARRGGBB` | `Color`, `BkColor`, `FgColor` |
+| `text` | 字符串（可空） | `Name`, `Text`, `Label` |
+| `hex` | `0x` 前缀十六进制 | `LCID`, `BitMask`, `Code` |
+| `enum` | 固定枚举 | `Align`, `BkMode`, `Direction` |
+| `struct` | 子元素 | `Bk`, `LookAndFeel`, `Link`, `Ticks` |
+| `image-ref` | 图片引用结构 `{ID, Checked, Src}` | `File`, `Image`, `PointerImage` |
+
+## 4. 寄存器绑定（`Reg`）
+
+样本中需要 `Reg` 的类型：
+
+`Input`、`ImageDyn`、`ImageSwipe`、`Progress`、`Slider`、`Pointer`、`BitLamp`、`BitFieldMultiStatusLamp`、`BitButton`、`CheckBtn`、`Timer1`、`SpinBtn`、`AssignBtn`、`LinkBtn`(仅跳转/数据场景见文档)、`MenuBtn`(Menu 而非 Reg)、`MenuItem`、`Canvas`、`Bar`、`BitField…`、`QRCode`、`TextScrolling`。
+
+> 完整必填列表以各类文档“必需字段”为准；生成后按 `[C-509]` 校验 `Reg` 存在。
+
+## 5. 文本类公共字段
+
+适用于 `Text`、`Input`、`Clock`、`TextScrolling`、`KbInput`、`KbLimits`（后两者样本字段：`...,Color,BkColor,Text`，仅用于键盘 Items）：
+
+```xml
+<Font>16</Font>          <!-- 字体 ID，必须存在于 fonts.xml -->
+<MarginH>0</MarginH>     <!-- 水平边距 -->
+<MarginV>0</MarginV>     <!-- 垂直边距 -->
+<LineGap>0</LineGap>     <!-- 行间距 -->
+<CharGap>0</CharGap>     <!-- 字符间距 -->
+<Align>TopLeft</Align>   <!-- 对齐 -->
+<BkMode>Trans</BkMode>   <!-- Trans / Color / Image -->
+<Color>0xFF000000</Color>
+<Text>...</Text>
+<BkColor>0xFF000000</BkColor>  <!-- 仅 BkMode=Color 时样本出现 -->
+```
+
+`Align` 样本枚举：`TopLeft`、`TopCenter`、`TopRight`；完整 9 值（含 `Middle*`/`Bottom*`/`Center`）来自 schema，可按需使用（需实测）。
+
+`BkMode`：`Trans`（透明）、`Color`（纯色背景）、`Image`（背景图，结构见 `10-images-fonts.md`，样本极少）。
+
+## 6. 外观结构 `LookAndFeel`
+
+按钮类（`AssignBtn`、`BitButton`、`CheckBtn`、`InchingBtn`、`KeyBtn`、`LinkBtn`、`MenuBtn`、`MenuItem`、`SpinBtn`）可带：
+
+```xml
+<LookAndFeel>
+  <Normal>
+    <Image><ID>9319</ID><Checked>true</Checked><Src>xxx.PNG</Src></Image>
+    <Text>
+      <Label>文本</Label>
+      <Padding><Left>0</Left><Top>0</Top><Right>0</Right><Bottom>0</Bottom></Padding>
+      <Effect Class=".solid">
+        <Vertical>false</Vertical>
+        <RightToLeft>false</RightToLeft>
+        <Align>Center</Align>
+        <Font>
+          <Size>42</Size><Style>1</Style><Unit>Pixel</Unit><Family>楷体</Family>
+        </Font>
+        <Color>0xFFFFFF</Color>
+      </Effect>
+    </Text>
+  </Normal>
+  <Pressed>
+    <!-- 同结构；可只含 Image 或 Text -->
+  </Pressed>
+</LookAndFeel>
+```
+
+- `LookAndFeel` 可以是自闭合 `<LookAndFeel />`（样本大量存在）。
+- 完整结构与字段顺序见 `20-template-schema.md` 与 `21-discrepancies.md`（`D-05`）。
+- `Effect Class=".solid"` 为样本固定值；其他 Class **TBD**。
+- 字体 `Style` 样本出现 `0`/`1`（位标志含义 TBD）；`Unit=Pixel`。
+- 颜色样本中 `0xFFFFFF`、`0x0` 不带 `FF` alpha；保持与样本一致（`0x` 十六进制），不要强行补 `FF`。
+
+## 7. 图片引用结构
+
+```xml
+<File><ID>58</ID><Checked>true</Checked><Src>曲线背景图.BMP</Src></File>
+```
+
+- `ID` 应为 `<Images>` 中对应条目 ID；`Checked` 通常 `true`；`Src` 为 `images/` 下文件名。
+- 空引用样本表现为 `<File />`（`Image` 样本中 297 个均为空）。
+- 具体字段名按控件不同：`File`（Image）、`Image`（ImageSwipe/BkImage）、`PointerImage`（Pointer）、`ImageOn`/`ImageOff`（BitLamp）、`BkImage`/`BkImageActive`。
+
+## 8. 生成顺序建议
+
+1. 从 `ocm-knowledge.json` 选 `model`；
+2. 建 `<Settings>`；
+3. 逐页写 `<Prop>` + `<Items>`；
+4. 写 `<Regs>`（先登记所有控件引用到的地址与用户提供地址）；
+5. 写 `<Images>`（若引用图片）；
+6. 写 `<Keyboards>`/`<Menus>`（若引用）；
+7. 按 `schema` 与 `[C-951]` 校验。

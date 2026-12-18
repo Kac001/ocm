@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Loose XSD for Visual OCM .ocmprj (v35). Validates top-level order/required nodes and Item/@Type;
+     deeper per-widget fields are validated by ocm-knowledge.json / 09-widgets docs. -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+  <xs:complexType name="ItemType">
+    <xs:sequence>
+      <xs:any minOccurs="0" maxOccurs="unbounded" processContents="skip"/>
+    </xs:sequence>
+    <xs:attribute name="Type" type="xs:string" use="required"/>
+  </xs:complexType>
+  <xs:complexType name="ItemsType">
+    <xs:sequence>
+      <xs:element name="Item" type="ItemType" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="PageType">
+    <xs:sequence>
+      <xs:element name="Prop" type="xs:anyType"/>
+      <xs:element name="Items" type="ItemsType"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="PagesType">
+    <xs:sequence>
+      <xs:element name="Page" type="PageType" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Project">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Settings" type="xs:anyType"/>
+        <xs:element name="Pages" type="PagesType"/>
+        <xs:element name="Keyboards" type="xs:anyType" minOccurs="0"/>
+        <xs:element name="Menus" type="xs:anyType" minOccurs="0"/>
+        <xs:element name="Regs" type="xs:anyType" minOccurs="0"/>
+        <xs:element name="Images" type="xs:anyType" minOccurs="0"/>
+      </xs:sequence>
+      <xs:attribute name="VerMinor" type="xs:string" use="required"/>
+      <xs:attribute name="VerMajor" type="xs:string" use="required"/>
+      <xs:attribute name="Target" type="xs:string" use="required"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

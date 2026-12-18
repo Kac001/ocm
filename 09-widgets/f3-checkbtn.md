@@ -1,0 +1,115 @@
+# CheckBtn · 复选按钮
+
+> 家族：按钮（f3-button） ｜ 状态：**verified** ｜ builder 可用：**是**
+> 先读 `03-constraints.md`（`[C-50x]`）与 `08-widgets-common.md`。
+
+## 说明
+
+多状态复选按钮，点击将 Value 写入寄存器。
+
+## 必填字段
+
+`Locked`、`Name`、`ID`、`X`、`Y`、`Width`、`Height`、`Value`、`Reg`
+
+## 字段表（按 XML 顺序）
+
+| # | 字段 | 中文 | 类型 | 必填 | 默认/枚举 | 说明 |
+|---|---|---|---|---|---|---|
+| 1 | `Locked` | 锁定 | `bool` | 是 | false | - |
+| 2 | `Name` | 名称 | `text` | 是 | - | - |
+| 3 | `ID` | ID | `number` | 是 | - | - |
+| 4 | `X` | X | `number` | 是 | - | - |
+| 5 | `Y` | Y | `number` | 是 | - | - |
+| 6 | `Width` | 宽度 | `number` | 是 | - | - |
+| 7 | `Height` | 高度 | `number` | 是 | - | - |
+| 8 | `Value` | 值 | `number` | 是 | - | - |
+| 9 | `Reg` | 寄存器 | `register-ref` | 是 | - | - |
+| 10 | `LookAndFeel` | 外观 | `struct` | 否 | - | 可选；可为空 <LookAndFeel />；含 Normal/Pressed → Image(image-ref) + Text{Label,Padding{Left,Top,Right,Bottom},Effect(Class=".solid"){Vertical,RightToLeft,Align,Font{Size,Style,Unit,Family},Color}} |
+
+## XML 字段顺序
+
+```text
+Locked,Name,ID,X,Y,Width,Height,Value,Reg,LookAndFeel
+```
+
+## 示例 XML
+
+```xml
+<Item Type="CheckBtn">
+  <Locked>false</Locked>
+  <Name />
+  <ID>2498</ID>
+  <X>1</X>
+  <Y>245</Y>
+  <Width>126</Width>
+  <Height>70</Height>
+  <Value>1</Value>
+  <Reg>88</Reg>
+  <LookAndFeel>
+    <Normal>
+      <Image>
+        <ID>9377</ID>
+        <Checked>true</Checked>
+        <Src>绿色椭圆.BMP</Src>
+      </Image>
+      <Text>
+        <Label>正常</Label>
+        <Padding>
+          <Left>0</Left>
+          <Top>8</Top>
+          <Right>0</Right>
+          <Bottom>0</Bottom>
+        </Padding>
+        <Effect Class=".solid">
+          <Vertical>false</Vertical>
+          <RightToLeft>false</RightToLeft>
+          <Align>Center</Align>
+          <Font>
+            <Size>42</Size>
+            <Style>1</Style>
+            <Unit>Pixel</Unit>
+            <Family>隶书</Family>
+          </Font>
+          <Color>0x0</Color>
+        </Effect>
+      </Text>
+    </Normal>
+    <Pressed>
+      <Image>
+        <ID>9386</ID>
+        <Checked>true</Checked>
+        <Src>红色椭圆.BMP</Src>
+      </Image>
+      <Text>
+        <Label>击穿</Label>
+        <Padding>
+          <Left>0</Left>
+          <Top>8</Top>
+          <Right>0</Right>
+          <Bottom>0</Bottom>
+        </Padding>
+        <Effect Class=".solid">
+          <Vertical>false</Vertical>
+          <RightToLeft>false</RightToLeft>
+          <Align>Center</Align>
+          <Font>
+            <Size>42</Size>
+            <Style>1</Style>
+            <Unit>Pixel</Unit>
+            <Family>隶书</Family>
+          </Font>
+          <Color>0xFFFFFF</Color>
+        </Effect>
+      </Text>
+    </Pressed>
+  </LookAndFeel>
+</Item>
+
+<!-- 以上为真实样本（已去除无关缩进）；完整字段出现次数见样本工程 -->
+```
+
+## 关联
+
+- 公共字段与外观：`08-widgets-common.md`
+- 页面/寄存器：`07-screens.md`、`06-protocol.md`
+- 字段元数据：`ocm-knowledge.json` → `templates.CheckBtn`

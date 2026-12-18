@@ -1,0 +1,123 @@
+# InchingBtn · 点动按钮
+
+> 家族：按钮（f3-button） ｜ 状态：**verified** ｜ builder 可用：**是**
+> 先读 `03-constraints.md`（`[C-50x]`）与 `08-widgets-common.md`。
+
+## 说明
+
+按下/松开发送数据，按住时按 Interval 周期发送脉冲数据。
+
+## 必填字段
+
+`Locked`、`Name`、`ID`、`X`、`Y`、`Width`、`Height`、`Down`
+
+## 字段表（按 XML 顺序）
+
+| # | 字段 | 中文 | 类型 | 必填 | 默认/枚举 | 说明 |
+|---|---|---|---|---|---|---|
+| 1 | `Locked` | 锁定 | `bool` | 是 | false | - |
+| 2 | `Name` | 名称 | `text` | 是 | - | - |
+| 3 | `ID` | ID | `number` | 是 | - | - |
+| 4 | `X` | X | `number` | 是 | - | - |
+| 5 | `Y` | Y | `number` | 是 | - | - |
+| 6 | `Width` | 宽度 | `number` | 是 | - | - |
+| 7 | `Height` | 高度 | `number` | 是 | - | - |
+| 8 | `Down` | 按下数据 | `hex` | 是 | A55A000482000E03 | - |
+| 9 | `Interval` | 脉冲间隔 | `number` | 否 | 50 | - |
+| 10 | `Pulse` | 脉冲数据 | `hex` | 否 | - | - |
+| 11 | `Up` | 抬起数据 | `hex` | 否 | - | - |
+| 12 | `LookAndFeel` | 外观 | `struct` | 否 | - | 可选；可为空 <LookAndFeel />；含 Normal/Pressed → Image(image-ref) + Text{Label,Padding{Left,Top,Right,Bottom},Effect(Class=".solid"){Vertical,RightToLeft,Align,Font{Size,Style,Unit,Family},Color}} |
+
+## XML 字段顺序
+
+```text
+Locked,Name,ID,X,Y,Width,Height,Down,Interval,Pulse,Up,LookAndFeel
+```
+
+## 示例 XML
+
+```xml
+<Item Type="InchingBtn">
+  <Locked>false</Locked>
+  <Name />
+  <ID>2504</ID>
+  <X>673</X>
+  <Y>150</Y>
+  <Width>126</Width>
+  <Height>70</Height>
+  <Down>A55A000482000E03<Type>Bin</Type>
+    <Data>A5 5A 00 04 82 00 0E 03</Data>
+  </Down>
+  <Interval>50</Interval>
+  <LookAndFeel>
+    <Normal>
+      <Image>
+        <ID>9442</ID>
+        <Checked>true</Checked>
+        <Src>按钮立体蓝色.BMP</Src>
+      </Image>
+      <Text>
+        <Label>保存</Label>
+        <Padding>
+          <Left>0</Left>
+          <Top>12</Top>
+          <Right>0</Right>
+          <Bottom>0</Bottom>
+        </Padding>
+        <Effect Class=".solid">
+          <Vertical>false</Vertical>
+          <RightToLeft>false</RightToLeft>
+          <Align>Center</Align>
+          <Font>
+            <Size>48</Size>
+            <Style>1</Style>
+            <Unit>Pixel</Unit>
+            <Family>楷体</Family>
+          </Font>
+          <Color>0xFFFFFF</Color>
+        </Effect>
+      </Text>
+    </Normal>
+    <Pressed>
+      <Image>
+        <ID>9443</ID>
+        <Checked>true</Checked>
+        <Src>按钮立体红色.BMP</Src>
+      </Image>
+      <Text>
+        <Label>保存</Label>
+        <Padding>
+          <Left>0</Left>
+          <Top>12</Top>
+          <Right>0</Right>
+          <Bottom>0</Bottom>
+        </Padding>
+        <Effect Class=".solid">
+          <Vertical>false</Vertical>
+          <RightToLeft>false</RightToLeft>
+          <Align>Center</Align>
+          <Font>
+            <Size>48</Size>
+            <Style>1</Style>
+            <Unit>Pixel</Unit>
+            <Family>楷体</Family>
+          </Font>
+          <Color>0xFFFFFF</Color>
+        </Effect>
+      </Text>
+    </Pressed>
+  </LookAndFeel>
+</Item>
+
+<!-- 以上为真实样本（已去除无关缩进）；完整字段出现次数见样本工程 -->
+```
+
+## 注意
+
+- 样本只出现 Down 与 Interval；pcl Tag 还有 DataPulse/DataUp/PulseInterval（D-07）。
+
+## 关联
+
+- 公共字段与外观：`08-widgets-common.md`
+- 页面/寄存器：`07-screens.md`、`06-protocol.md`
+- 字段元数据：`ocm-knowledge.json` → `templates.InchingBtn`

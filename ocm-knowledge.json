@@ -1,0 +1,5470 @@
+{
+  "version": "1.0.0",
+  "suite": "visual_ocm_release_v35(2025_01_07)",
+  "projectFormat": {
+    "rootTag": "Project",
+    "verMajor": "3",
+    "verMinor": "5",
+    "encoding": "UTF-8",
+    "directory": [
+      "project.ocmprj",
+      "images/",
+      "config/initparams.xml",
+      "config/sysregs.xml",
+      "fonts/",
+      "output/"
+    ]
+  },
+  "sources": [
+    "3 real .ocmprj samples (T500-5D 82p, jinpeng 20p, monitor 54p)",
+    "suite models/*.xml, fonts/, keyboards_pinyin/, configs/helper.ocmfav",
+    "reverse engineering of builder.exe/buildext.dll/mfg.exe/firmware.exe/rup.exe"
+  ],
+  "models": [
+    {
+      "id": "OCM320240T350-2D",
+      "series": "-2D(工业级)(Industrial grade)",
+      "w": 320,
+      "h": 240,
+      "pixelFormat": "16bppRGB565"
+    },
+    {
+      "id": "OCM480320T350-2D",
+      "series": "-2D(工业级)(Industrial grade)",
+      "w": 480,
+      "h": 320,
+      "pixelFormat": "16bppRGB565"
+    },
+    {
+      "id": "OCM480272T430-2D",
+      "series": "-2D(工业级)(Industrial grade)",
+      "w": 480,
+      "h": 272,
+      "pixelFormat": "16bppRGB565"
+    },
+    {
+      "id": "OCM800480T430-2D",
+      "series": "-2D(工业级)(Industrial grade)",
+      "w": 800,
+      "h": 480,
+      "pixelFormat": "16bppRGB565"
+    },
+    {
+      "id": "OCM480480T400-2D",
+      "series": "-2D(工业级)(Industrial grade)",
+      "w": 480,
+      "h": 480,
+      "pixelFormat": "16bppRGB565"
+    },
+    {
+      "id": "OCM720720T400-2D",
+      "series": "-2D(工业级)(Industrial grade)",
+      "w": 720,
+      "h": 720,
+      "pixelFormat": "16bppRGB565"
+    },
+    {
+      "id": "OCM800480T500-2D",
+      "series": "-2D(工业级)(Industrial grade)",
+      "w": 800,
+      "h": 480,
+      "pixelFormat": "16bppRGB565"
+    },
+    {
+      "id": "OCM640480T560-2D",
+      "series": "-2D(工业级)(Industrial grade)",
+      "w": 640,
+      "h": 480,
+      "pixelFormat": "16bppRGB565"
+    },
+    {
+      "id": "OCM800480T620-2D",
+      "series": "-2D(工业级)(Industrial grade)",
+      "w": 800,
+      "h": 480,
+      "pixelFormat": "16bppRGB565"
+    },
+    {
+      "id": "OCM800480T700-2D",
+      "series": "-2D(工业级)(Industrial grade)",
+      "w": 800,
+      "h": 480,
+      "pixelFormat": "16bppRGB565"
+    },
+    {
+      "id": "OCM800600T800-2D",
+      "series": "-2D(工业级)(Industrial grade)",
+      "w": 800,
+      "h": 600,
+      "pixelFormat": "16bppRGB565"
+    },
+    {
+      "id": "OCM800600T104-2D",
+      "series": "-2D(工业级)(Industrial grade)",
+      "w": 800,
+      "h": 600,
+      "pixelFormat": "16bppRGB565"
+    },
+    {
+      "id": "OCM320240T350-3D",
+      "series": "-3D(商业级)(Commercial grade)",
+      "w": 320,
+      "h": 240,
+      "pixelFormat": "16bppRGB565"
+    },
+    {
+      "id": "OCM320480T350-3D",
+      "series": "-3D(商业级)(Commercial grade)",
+      "w": 320,
+      "h": 480,
+      "pixelFormat": "16bppRGB565"
+    },
+    {
+      "id": "OCM480272T430-3D",
+      "series": "-3D(商业级)(Commercial grade)",
+      "w": 480,
+      "h": 272,
+      "pixelFormat": "16bppRGB565"
+    },
+    {
+      "id": "OCM800480T430-3D",
+      "series": "-3D(商业级)(Commercial grade)",
+      "w": 800,
+      "h": 480,
+      "pixelFormat": "16bppRGB565"
+    },
+    {
+      "id": "OCM480480T400-3D",
+      "series": "-3D(商业级)(Commercial grade)",
+      "w": 480,
+      "h": 480,
+      "pixelFormat": "16bppRGB565"
+    },
+    {
+      "id": "OCM480854T500-3D",
+      "series": "-3D(商业级)(Commercial grade)",
+      "w": 480,
+      "h": 854,
+      "pixelFormat": "16bppRGB565"
+    },
+    {
+      "id": "OCM640480T560-3D",
+      "series": "-3D(商业级)(Commercial grade)",
+      "w": 640,
+      "h": 480,
+      "pixelFormat": "16bppRGB565"
+    },
+    {
+      "id": "OCM720720T400-3D",
+      "series": "-3D(商业级)(Commercial grade)",
+      "w": 720,
+      "h": 720,
+      "pixelFormat": "16bppRGB565"
+    },
+    {
+      "id": "OCM800480T500-3D",
+      "series": "-3D(商业级)(Commercial grade)",
+      "w": 800,
+      "h": 480,
+      "pixelFormat": "16bppRGB565"
+    },
+    {
+      "id": "OCM800480T620-3D",
+      "series": "-3D(商业级)(Commercial grade)",
+      "w": 800,
+      "h": 480,
+      "pixelFormat": "16bppRGB565"
+    },
+    {
+      "id": "OCM800480T700-3D",
+      "series": "-3D(商业级)(Commercial grade)",
+      "w": 800,
+      "h": 480,
+      "pixelFormat": "16bppRGB565"
+    },
+    {
+      "id": "OCM800600T800-3D",
+      "series": "-3D(商业级)(Commercial grade)",
+      "w": 800,
+      "h": 600,
+      "pixelFormat": "16bppRGB565"
+    },
+    {
+      "id": "OCM800600T104-3D",
+      "series": "-3D(商业级)(Commercial grade)",
+      "w": 800,
+      "h": 600,
+      "pixelFormat": "16bppRGB565"
+    },
+    {
+      "id": "OCM1024600T700-3D",
+      "series": "-3D(商业级)(Commercial grade)",
+      "w": 1024,
+      "h": 600,
+      "pixelFormat": "16bppRGB565"
+    },
+    {
+      "id": "OCM1024600T101-3D",
+      "series": "-3D(商业级)(Commercial grade)",
+      "w": 1024,
+      "h": 600,
+      "pixelFormat": "16bppRGB565"
+    },
+    {
+      "id": "OCM320240T350-4D",
+      "series": "-4D(工业级)(Industrial grade)",
+      "w": 320,
+      "h": 240,
+      "pixelFormat": "16bppRGB565"
+    },
+    {
+      "id": "OCM320480T350-4D",
+      "series": "-4D(工业级)(Industrial grade)",
+      "w": 320,
+      "h": 480,
+      "pixelFormat": "16bppRGB565"
+    },
+    {
+      "id": "OCM480272T430-4D",
+      "series": "-4D(工业级)(Industrial grade)",
+      "w": 480,
+      "h": 272,
+      "pixelFormat": "16bppRGB565"
+    },
+    {
+      "id": "OCM800480T430-4D",
+      "series": "-4D(工业级)(Industrial grade)",
+      "w": 800,
+      "h": 480,
+      "pixelFormat": "16bppRGB565"
+    },
+    {
+      "id": "OCM480480T400-4D",
+      "series": "-4D(工业级)(Industrial grade)",
+      "w": 480,
+      "h": 480,
+      "pixelFormat": "16bppRGB565"
+    },
+    {
+      "id": "OCM480854T500-4D",
+      "series": "-4D(工业级)(Industrial grade)",
+      "w": 480,
+      "h": 854,
+      "pixelFormat": "16bppRGB565"
+    },
+    {
+      "id": "OCM640480T560-4D",
+      "series": "-4D(工业级)(Industrial grade)",
+      "w": 640,
+      "h": 480,
+      "pixelFormat": "16bppRGB565"
+    },
+    {
+      "id": "OCM720720T400-4D",
+      "series": "-4D(工业级)(Industrial grade)",
+      "w": 720,
+      "h": 720,
+      "pixelFormat": "16bppRGB565"
+    },
+    {
+      "id": "OCM800480T500-4D",
+      "series": "-4D(工业级)(Industrial grade)",
+      "w": 800,
+      "h": 480,
+      "pixelFormat": "16bppRGB565"
+    },
+    {
+      "id": "OCM800480T620-4D",
+      "series": "-4D(工业级)(Industrial grade)",
+      "w": 800,
+      "h": 480,
+      "pixelFormat": "16bppRGB565"
+    },
+    {
+      "id": "OCM800480T700-4D",
+      "series": "-4D(工业级)(Industrial grade)",
+      "w": 800,
+      "h": 480,
+      "pixelFormat": "16bppRGB565"
+    },
+    {
+      "id": "OCM800600T800-4D",
+      "series": "-4D(工业级)(Industrial grade)",
+      "w": 800,
+      "h": 600,
+      "pixelFormat": "16bppRGB565"
+    },
+    {
+      "id": "OCM800600T104-4D",
+      "series": "-4D(工业级)(Industrial grade)",
+      "w": 800,
+      "h": 600,
+      "pixelFormat": "16bppRGB565"
+    },
+    {
+      "id": "OCM1024600T700-4D",
+      "series": "-4D(工业级)(Industrial grade)",
+      "w": 1024,
+      "h": 600,
+      "pixelFormat": "16bppRGB565"
+    },
+    {
+      "id": "OCM1024600T101-4D",
+      "series": "-4D(工业级)(Industrial grade)",
+      "w": 1024,
+      "h": 600,
+      "pixelFormat": "16bppRGB565"
+    },
+    {
+      "id": "OCM320240T350-5D",
+      "series": "-5D(工业级)(Industrial grade)",
+      "w": 320,
+      "h": 240,
+      "pixelFormat": "16bppRGB565"
+    },
+    {
+      "id": "OCM320480T350-5D",
+      "series": "-5D(工业级)(Industrial grade)",
+      "w": 320,
+      "h": 480,
+      "pixelFormat": "16bppRGB565"
+    },
+    {
+      "id": "OCM480272T430-5D",
+      "series": "-5D(工业级)(Industrial grade)",
+      "w": 480,
+      "h": 272,
+      "pixelFormat": "16bppRGB565"
+    },
+    {
+      "id": "OCM800480T430-5D",
+      "series": "-5D(工业级)(Industrial grade)",
+      "w": 800,
+      "h": 480,
+      "pixelFormat": "16bppRGB565"
+    },
+    {
+      "id": "OCM480480T400-5D",
+      "series": "-5D(工业级)(Industrial grade)",
+      "w": 480,
+      "h": 480,
+      "pixelFormat": "16bppRGB565"
+    },
+    {
+      "id": "OCM480854T500-5D",
+      "series": "-5D(工业级)(Industrial grade)",
+      "w": 480,
+      "h": 854,
+      "pixelFormat": "16bppRGB565"
+    },
+    {
+      "id": "OCM640480T560-5D",
+      "series": "-5D(工业级)(Industrial grade)",
+      "w": 640,
+      "h": 480,
+      "pixelFormat": "16bppRGB565"
+    },
+    {
+      "id": "OCM720720T400-5D",
+      "series": "-5D(工业级)(Industrial grade)",
+      "w": 720,
+      "h": 720,
+      "pixelFormat": "16bppRGB565"
+    },
+    {
+      "id": "OCM800480T500-5D",
+      "series": "-5D(工业级)(Industrial grade)",
+      "w": 800,
+      "h": 480,
+      "pixelFormat": "16bppRGB565"
+    },
+    {
+      "id": "OCM800480T620-5D",
+      "series": "-5D(工业级)(Industrial grade)",
+      "w": 800,
+      "h": 480,
+      "pixelFormat": "16bppRGB565"
+    },
+    {
+      "id": "OCM800480T700-5D",
+      "series": "-5D(工业级)(Industrial grade)",
+      "w": 800,
+      "h": 480,
+      "pixelFormat": "16bppRGB565"
+    },
+    {
+      "id": "OCM800600T800-5D",
+      "series": "-5D(工业级)(Industrial grade)",
+      "w": 800,
+      "h": 600,
+      "pixelFormat": "16bppRGB565"
+    },
+    {
+      "id": "OCM800600T104-5D",
+      "series": "-5D(工业级)(Industrial grade)",
+      "w": 800,
+      "h": 600,
+      "pixelFormat": "16bppRGB565"
+    },
+    {
+      "id": "OCM1024600T700-5D",
+      "series": "-5D(工业级)(Industrial grade)",
+      "w": 1024,
+      "h": 600,
+      "pixelFormat": "16bppRGB565"
+    },
+    {
+      "id": "OCM1024600T101-5D",
+      "series": "-5D(工业级)(Industrial grade)",
+      "w": 1024,
+      "h": 600,
+      "pixelFormat": "16bppRGB565"
+    }
+  ],
+  "types": [
+    {
+      "type": "Rect",
+      "family": "f1-basic",
+      "caption": "矩形",
+      "status": "verified",
+      "accept": true,
+      "doc": "09-widgets/f1-rect.md"
+    },
+    {
+      "type": "RoundRect",
+      "family": "f1-basic",
+      "caption": "圆角矩形",
+      "status": "verified",
+      "accept": true,
+      "doc": "09-widgets/f1-roundrect.md"
+    },
+    {
+      "type": "Ellipse",
+      "family": "f1-basic",
+      "caption": "椭圆",
+      "status": "verified",
+      "accept": true,
+      "doc": "09-widgets/f1-ellipse.md"
+    },
+    {
+      "type": "Line",
+      "family": "f1-basic",
+      "caption": "线",
+      "status": "verified",
+      "accept": true,
+      "doc": "09-widgets/f1-line.md"
+    },
+    {
+      "type": "Text",
+      "family": "f2-text",
+      "caption": "静态文本",
+      "status": "verified",
+      "accept": true,
+      "doc": "09-widgets/f2-text.md"
+    },
+    {
+      "type": "Input",
+      "family": "f2-input",
+      "caption": "输入/动态文本",
+      "status": "verified",
+      "accept": true,
+      "doc": "09-widgets/f2-input.md"
+    },
+    {
+      "type": "TextScrolling",
+      "family": "f2-text",
+      "caption": "滚动文本",
+      "status": "tbd",
+      "accept": true,
+      "doc": "09-widgets/f2-textscrolling.md"
+    },
+    {
+      "type": "Clock",
+      "family": "f2-text",
+      "caption": "时钟",
+      "status": "verified",
+      "accept": true,
+      "doc": "09-widgets/f2-clock.md"
+    },
+    {
+      "type": "KbInput",
+      "family": "f2-text",
+      "caption": "键盘输入",
+      "status": "verified",
+      "accept": true,
+      "doc": "09-widgets/f2-kbinput.md"
+    },
+    {
+      "type": "KbLimits",
+      "family": "f2-text",
+      "caption": "键盘限制",
+      "status": "verified",
+      "accept": true,
+      "doc": "09-widgets/f2-kblimits.md"
+    },
+    {
+      "type": "QRCode",
+      "family": "f2-text",
+      "caption": "二维码",
+      "status": "tbd",
+      "accept": true,
+      "doc": "09-widgets/f2-qrcode.md"
+    },
+    {
+      "type": "AssignBtn",
+      "family": "f3-button",
+      "caption": "赋值按钮",
+      "status": "verified",
+      "accept": true,
+      "doc": "09-widgets/f3-assignbtn.md"
+    },
+    {
+      "type": "BitButton",
+      "family": "f3-button",
+      "caption": "位按钮",
+      "status": "verified",
+      "accept": true,
+      "doc": "09-widgets/f3-bitbutton.md"
+    },
+    {
+      "type": "CheckBtn",
+      "family": "f3-button",
+      "caption": "复选按钮",
+      "status": "verified",
+      "accept": true,
+      "doc": "09-widgets/f3-checkbtn.md"
+    },
+    {
+      "type": "InchingBtn",
+      "family": "f3-button",
+      "caption": "点动按钮",
+      "status": "verified",
+      "accept": true,
+      "doc": "09-widgets/f3-inchingbtn.md"
+    },
+    {
+      "type": "KeyBtn",
+      "family": "f3-button",
+      "caption": "键码按钮",
+      "status": "verified",
+      "accept": true,
+      "doc": "09-widgets/f3-keybtn.md"
+    },
+    {
+      "type": "LinkBtn",
+      "family": "f3-button",
+      "caption": "跳转按钮",
+      "status": "verified",
+      "accept": true,
+      "doc": "09-widgets/f3-linkbtn.md"
+    },
+    {
+      "type": "MenuBtn",
+      "family": "f3-button",
+      "caption": "菜单按钮",
+      "status": "verified",
+      "accept": true,
+      "doc": "09-widgets/f3-menubtn.md"
+    },
+    {
+      "type": "MenuItem",
+      "family": "f3-button",
+      "caption": "菜单项",
+      "status": "verified",
+      "accept": true,
+      "doc": "09-widgets/f3-menuitem.md"
+    },
+    {
+      "type": "SpinBtn",
+      "family": "f3-button",
+      "caption": "步进按钮",
+      "status": "verified",
+      "accept": true,
+      "doc": "09-widgets/f3-spinbtn.md"
+    },
+    {
+      "type": "Bar",
+      "family": "f4-display",
+      "caption": "条形图",
+      "status": "tbd",
+      "accept": true,
+      "doc": "09-widgets/f4-bar.md"
+    },
+    {
+      "type": "BitLamp",
+      "family": "f4-display",
+      "caption": "位指示灯",
+      "status": "tbd",
+      "accept": true,
+      "doc": "09-widgets/f4-bitlamp.md"
+    },
+    {
+      "type": "BitFieldMultiStatusLamp",
+      "family": "f4-display",
+      "caption": "位域多状态灯",
+      "status": "tbd",
+      "accept": true,
+      "doc": "09-widgets/f4-bitfieldmultistatuslamp.md"
+    },
+    {
+      "type": "Canvas",
+      "family": "f4-display",
+      "caption": "画布",
+      "status": "tbd",
+      "accept": true,
+      "doc": "09-widgets/f4-canvas.md"
+    },
+    {
+      "type": "Image",
+      "family": "f4-display",
+      "caption": "静态图片",
+      "status": "verified",
+      "accept": true,
+      "doc": "09-widgets/f4-image.md"
+    },
+    {
+      "type": "ImageDyn",
+      "family": "f4-display",
+      "caption": "动态图片",
+      "status": "verified",
+      "accept": true,
+      "doc": "09-widgets/f4-imagedyn.md"
+    },
+    {
+      "type": "ImageSwipe",
+      "family": "f4-display",
+      "caption": "滑动图片",
+      "status": "tbd",
+      "accept": true,
+      "doc": "09-widgets/f4-imageswipe.md"
+    },
+    {
+      "type": "Pointer",
+      "family": "f4-display",
+      "caption": "指针/仪表",
+      "status": "verified",
+      "accept": true,
+      "doc": "09-widgets/f4-pointer.md"
+    },
+    {
+      "type": "Progress",
+      "family": "f4-display",
+      "caption": "进度条",
+      "status": "verified",
+      "accept": true,
+      "doc": "09-widgets/f4-progress.md"
+    },
+    {
+      "type": "Slider",
+      "family": "f4-display",
+      "caption": "滑块",
+      "status": "tbd",
+      "accept": true,
+      "doc": "09-widgets/f4-slider.md"
+    },
+    {
+      "type": "TrendChart",
+      "family": "f4-display",
+      "caption": "趋势图",
+      "status": "verified",
+      "accept": true,
+      "doc": "09-widgets/f4-trendchart.md"
+    },
+    {
+      "type": "Timer1",
+      "family": "f4-display",
+      "caption": "定时器",
+      "status": "verified",
+      "accept": true,
+      "doc": "09-widgets/f4-timer1.md"
+    },
+    {
+      "type": "Animation",
+      "family": "f5-unsupported",
+      "caption": "动画",
+      "status": "tbd",
+      "accept": false,
+      "doc": "09-widgets/f5-animation.md"
+    },
+    {
+      "type": "Touch",
+      "family": "f5-unsupported",
+      "caption": "触摸",
+      "status": "tbd",
+      "accept": false,
+      "doc": "09-widgets/f5-touch.md"
+    }
+  ],
+  "registers": {
+    "types": [
+      "U8",
+      "U16",
+      "STR"
+    ],
+    "fields": [
+      "Addr",
+      "Name",
+      "Comment",
+      "Readable",
+      "Writable",
+      "Notify",
+      "Type",
+      "Min",
+      "Max",
+      "Ini",
+      "LCID"
+    ],
+    "sysregs_range_sample": "0xFF00-0xFF19",
+    "address_note": "sample project regs 0-655; custom regs avoid 0xFF00+ (TBD)"
+  },
+  "protocol": {
+    "ocmFrame": {
+      "header": "A5 5A",
+      "len": "u16 BE = 1 + params.length",
+      "body": "cmd(1B) + params",
+      "sample": "A5 5A 00 04 82 00 01 05",
+      "cmd": {
+        "set_page": "0x80",
+        "write_reg": "0x81",
+        "query": "0x82",
+        "read_reg": "0x83",
+        "touch_config": "0x85",
+        "curve_data": "0x90"
+      },
+      "crc_ack": "controlled by config/initparams.xml [Comm] CmdCRC/CmdACK/CmdHdr/CmdVarLE"
+    },
+    "rup": {
+      "frame": "A5 5A | len_be16 | payload | crc16_be",
+      "len": "payload.length + 2",
+      "crc16": "Modbus poly 0xA001 init 0xFFFF over payload",
+      "crc32": "standard CRC32 big-endian",
+      "baud": "115200 default (230400/460800/921600)"
+    },
+    "firmwareSerial": {
+      "handshake": {
+        "tx": "A5 5A 00 09 80 FF 00 75 70 64 61 74 65",
+        "rx": "C3 3C A5 5A"
+      },
+      "header": "A5 5A 3C C3 | size_be32 | crc32_be32",
+      "ack": [
+        "0xFC"
+      ]
+    },
+    "usb": {
+      "vid": "0x0ADC",
+      "pid": "0x0021",
+      "note": "CProjUsb; protocol not implemented (TBD)"
+    },
+    "ocmfw": {
+      "headerSize": 256,
+      "magic": "OCM.FWU\\0",
+      "size": "u32 LE at +0x08 = firmware length",
+      "md5": "16 bytes at +0x0c over firmware",
+      "model": "ASCII at +0x1c, 0x48 bytes",
+      "note": "ASCII/latin1 at +0x80, 0x80 bytes",
+      "data": "+0x100"
+    }
+  },
+  "commonFields": {
+    "prefix_order": "Locked,Name,ID,X,Y,Width,Height (Line: ID,Locked,X1,Y1,X2,Y2,Color)",
+    "types": {
+      "int": "decimal integer",
+      "bool": "true/false lowercase",
+      "color": "0xAARRGGBB",
+      "hex": "0x-prefixed",
+      "enum": "fixed strings",
+      "struct": "child elements",
+      "image-ref": "{ID,Checked,Src}"
+    },
+    "textFields": [
+      {
+        "NAME": "Font",
+        "CAPTION": "字体",
+        "CTYPE": "font-ref",
+        "XML": "./Font",
+        "VALUE": 16,
+        "STATUS": "verified",
+        "GROUP": "文本"
+      },
+      {
+        "NAME": "MarginH",
+        "CAPTION": "水平边距",
+        "CTYPE": "number",
+        "XML": "./MarginH",
+        "VALUE": 0,
+        "STATUS": "verified",
+        "GROUP": "文本"
+      },
+      {
+        "NAME": "MarginV",
+        "CAPTION": "垂直边距",
+        "CTYPE": "number",
+        "XML": "./MarginV",
+        "VALUE": 0,
+        "STATUS": "verified",
+        "GROUP": "文本"
+      },
+      {
+        "NAME": "LineGap",
+        "CAPTION": "行间距",
+        "CTYPE": "number",
+        "XML": "./LineGap",
+        "VALUE": 0,
+        "STATUS": "verified",
+        "GROUP": "文本"
+      },
+      {
+        "NAME": "CharGap",
+        "CAPTION": "字符间距",
+        "CTYPE": "number",
+        "XML": "./CharGap",
+        "VALUE": 0,
+        "STATUS": "verified",
+        "GROUP": "文本"
+      },
+      {
+        "NAME": "Align",
+        "CAPTION": "对齐",
+        "CTYPE": "enum",
+        "XML": "./Align",
+        "OPTIONS": [
+          "TopLeft",
+          "TopCenter",
+          "TopRight",
+          "MiddleLeft",
+          "Center",
+          "MiddleRight",
+          "BottomLeft",
+          "BottomCenter",
+          "BottomRight"
+        ],
+        "VALUE": "TopLeft",
+        "STATUS": "verified",
+        "GROUP": "文本"
+      },
+      {
+        "NAME": "BkMode",
+        "CAPTION": "背景模式",
+        "CTYPE": "enum",
+        "XML": "./BkMode",
+        "OPTIONS": [
+          "Trans",
+          "Color",
+          "Image"
+        ],
+        "VALUE": "Trans",
+        "STATUS": "verified",
+        "GROUP": "背景"
+      },
+      {
+        "NAME": "Color",
+        "CAPTION": "颜色",
+        "CTYPE": "color",
+        "XML": "./Color",
+        "VALUE": "0xFF000000",
+        "STATUS": "verified",
+        "GROUP": "文本"
+      },
+      {
+        "NAME": "Text",
+        "CAPTION": "文本",
+        "CTYPE": "multiline",
+        "XML": "./Text",
+        "STATUS": "verified",
+        "GROUP": "文本"
+      }
+    ],
+    "lookAndFeel": "Optional; <LookAndFeel /> or Normal/Pressed -> Image(ref) + Text(Label, Padding, Effect Class=\".solid\"{Vertical,RightToLeft,Align,Font{Size,Style,Unit,Family},Color})",
+    "regRequiredTypes": [
+      "Input",
+      "ImageDyn",
+      "ImageSwipe",
+      "Progress",
+      "Slider",
+      "Pointer",
+      "BitLamp",
+      "BitFieldMultiStatusLamp",
+      "BitButton",
+      "CheckBtn",
+      "Timer1",
+      "SpinBtn",
+      "AssignBtn",
+      "MenuItem",
+      "Canvas",
+      "Bar",
+      "QRCode",
+      "TextScrolling"
+    ]
+  },
+  "constraints": [
+    {
+      "id": "C-001",
+      "title": "文档优先级：`03-constraints.md` > 主题文档 > `09-widgets/` 示例 > 用户口头描述；冲突时以本文件为准并记录 `[D-xx]`。",
+      "source": ""
+    },
+    {
+      "id": "C-002",
+      "title": "任何生成/修改操作前必须已加载 `00-index.md` 与 `03-constraints.md`，以及所用控件的 `09-widgets/` 文档。",
+      "source": "逆向/协议"
+    },
+    {
+      "id": "C-003",
+      "title": "约束数值只在 `03-constraints.md` 定义；其他文档引用编号，不得复述后自行改写。",
+      "source": ""
+    },
+    {
+      "id": "C-004",
+      "title": "禁止编造文档与样本中不存在的字段、枚举值、协议命令；必须标 `TBD` 并写入交付假设。",
+      "source": ""
+    },
+    {
+      "id": "C-005",
+      "title": "所有未验证项必须显式标注 `TBD` 或 `[D-xx]`，不得在交付说明中声称“已验证/可烧录”。",
+      "source": ""
+    },
+    {
+      "id": "C-006",
+      "title": "生成物不得依赖 Web 版服务/数据库；本包仅描述文件与协议。",
+      "source": ""
+    },
+    {
+      "id": "C-101",
+      "title": "以下缺失时**必须**向用户确认，不得静默假设：设备型号、页面与核心功能、寄存器/通信、图片/字体素材、交付级别（仅源文件 / 需编译产物）。",
+      "source": ""
+    },
+    {
+      "id": "C-102",
+      "title": "可自动采用默认值并在交付中标注：主题色、字体 ID、启动页、LCID、网格、控件默认尺寸、自动分配的控件 ID 与寄存器地址、输出目录。",
+      "source": ""
+    },
+    {
+      "id": "C-103",
+      "title": "用户明确表示“按默认/随便/你看着办”时使用标准模板生成，并输出完整假设清单。",
+      "source": ""
+    },
+    {
+      "id": "C-104",
+      "title": "澄清每轮最多 3 个问题；最多 2 轮；仍不明确转草案模式。",
+      "source": ""
+    },
+    {
+      "id": "C-105",
+      "title": "必问项缺失且用户拒绝补充时，只能生成“**草案**”，不得声称可编译/可烧录/可投产。",
+      "source": ""
+    },
+    {
+      "id": "C-106",
+      "title": "每次生成必须输出 `README_generated.md`，包含：需求、型号、页面/寄存器/控件清单、假设、未确认/未验证项、约束版本。",
+      "source": ""
+    },
+    {
+      "id": "C-201",
+      "title": "`Target` 必须是 `models/{2d,3d,4d,5d}.xml` 中存在的 `Model ID`（v35 共 57 个；列表见 `ocm-knowledge.json`）。",
+      "source": "套件"
+    },
+    {
+      "id": "C-202",
+      "title": "画面尺寸由型号的 `<HorzRes>/<VertRes>` 决定，不得自行指定分辨率；生成控件前先读取型号宽高。",
+      "source": "套件"
+    },
+    {
+      "id": "C-203",
+      "title": "新建/打开工程后不得直接替换 `Target` 来“换设备”；必须走“转换设备”流程（按比例缩放/重排），否则坐标与资源失配。",
+      "source": "逆向"
+    },
+    {
+      "id": "C-204",
+      "title": "工程根元素固定为 `<Project VerMinor=\"5\" VerMajor=\"3\" Target=\"<modelId>\">`（套件 v35 对应值；其他版本需读取工程版本再定）。",
+      "source": "样本"
+    },
+    {
+      "id": "C-205",
+      "title": "根下子元素按顺序输出：`Settings` → `Pages` → `Keyboards?` → `Menus?` → `Regs?` → `Images?`（`?` 表示可省略；样本顺序如此）。",
+      "source": "样本"
+    },
+    {
+      "id": "C-206",
+      "title": "文件首行为 `<?xml version=\"1.0\" encoding=\"UTF-8\"?>`；读写按 UTF-8（样本含中文名称/文本）。",
+      "source": "样本"
+    },
+    {
+      "id": "C-301",
+      "title": "`<Settings>` 字段顺序：`Rotation`、`Name`、`StartupPage`、`JpegQuality`、`JpegMinLength`、`Grid`。",
+      "source": "样本"
+    },
+    {
+      "id": "C-302",
+      "title": "`Rotation` 样本实测值为 `0`；其他取值（90/180/270 或枚举）**TBD**，未实测前使用 `0`。",
+      "source": "样本"
+    },
+    {
+      "id": "C-303",
+      "title": "`StartupPage` 必须等于某页 `<Prop><ID>`，或 `-1`（样本中存在 `-1`）；不得指向不存在的页。",
+      "source": "样本"
+    },
+    {
+      "id": "C-304",
+      "title": "`JpegQuality` 样本值 85/100；`JpegMinLength` 样本值 3000/0；取值范围 **TBD**，未确认前按示例使用。",
+      "source": "样本"
+    },
+    {
+      "id": "C-305",
+      "title": "`<Grid><Color>` 为 `0xAARRGGBB`；`Width/Height` 为正整数（样本 4/4）。",
+      "source": "样本"
+    },
+    {
+      "id": "C-401",
+      "title": "页面 `<Prop><ID>` 在 Pages 内唯一（样本无重复）；页面至少 1 页。",
+      "source": "样本"
+    },
+    {
+      "id": "C-402",
+      "title": "页面 `<Prop>` 子元素顺序：`ID`、`DefaultItem`、`LCID`、`Name`、`Bk`，可选 `OnShow`、`OnHide`（在 `Bk` 之后）；`[C-205]` 与 `11-events-userdata.md`。",
+      "source": "样本/逆向"
+    },
+    {
+      "id": "C-403",
+      "title": "页面背景 `<Bk>` 必须存在；已验证形式为 `<Color>0xAARRGGBB</Color>`。",
+      "source": "样本"
+    },
+    {
+      "id": "C-404",
+      "title": "每页必须包含 `<Items>` 元素（可为空的 `<Items />`）；控件作为 `<Item Type=\"...\">` 直接子元素。",
+      "source": "样本"
+    },
+    {
+      "id": "C-405",
+      "title": "每页 `<Prop>` 必须有 `ID`、`LCID`、`Name`、`Bk`、`DefaultItem`（样本均存在，`DefaultItem` 常为 `-1`）。",
+      "source": "样本"
+    },
+    {
+      "id": "C-406",
+      "title": "`LCID` 用十六进制字符串（如 `0x804`，简体中文）。",
+      "source": "样本"
+    },
+    {
+      "id": "C-407",
+      "title": "页面内控件坐标以像素为单位，原点左上；`X/Y/Width/Height` 为整数。",
+      "source": "样本"
+    },
+    {
+      "id": "C-501",
+      "title": "只允许生成 32 种已验证可用 Type；`Animation`、`Touch` 在本版 builder 中不被接受（`[D-01]`）。",
+      "source": "逆向/样本"
+    },
+    {
+      "id": "C-502",
+      "title": "每个 `<Item>` 的第一个属性是 `Type=\"<Type>\"`；不允许其他属性（样本中仅 `Type`）。",
+      "source": "样本"
+    },
+    {
+      "id": "C-503",
+      "title": "公共字段前缀顺序：`Locked`、`Name`、`ID`、`X`、`Y`、`Width`、`Height`（`Line` 例外：`ID`、`Locked`、`X1`、`Y1`、`X2`、`Y2`、`Color`）。",
+      "source": "样本"
+    },
+    {
+      "id": "C-504",
+      "title": "布尔值写小写 `true` / `false`。",
+      "source": "样本"
+    },
+    {
+      "id": "C-505",
+      "title": "颜色写 `0xAARRGGBB` 十六进制（如 `0xFFFFFFFF`、`0xFF000000`）；不得写 `#RRGGBB`。",
+      "source": "样本"
+    },
+    {
+      "id": "C-506",
+      "title": "`<Name />` 允许为空；中文/特殊字符按 XML 转义（`&amp;`、`&lt;`、`&gt;`、`&quot;`），文本换行可用 `\\r\\n` 字面实体或实际字符。",
+      "source": "样本"
+    },
+    {
+      "id": "C-507",
+      "title": "所有 `Items`（Pages + Keyboards + Menus）中控件 `ID` 必须唯一（样本 3 个工程均无重复；页面 `Prop/ID` 可与控件 ID 重复）。",
+      "source": "样本"
+    },
+    {
+      "id": "C-508",
+      "title": "工程内 `Item` 数量上限/ID 上限/字符串长度上限 **TBD**；不得以“无限制”宣称。",
+      "source": "TBD"
+    },
+    {
+      "id": "C-509",
+      "title": "需要寄存器的控件必须写合法 `Reg` 地址（见 `08-widgets-common.md` 的必需 Reg 列表）；无寄存器绑定时不保证功能正确。",
+      "source": "样本"
+    },
+    {
+      "id": "C-510",
+      "title": "控件完全超出型号分辨率区域属错误；部分超出属警告（样本存在越界控件，编译不阻断）。",
+      "source": "逆向"
+    },
+    {
+      "id": "C-511",
+      "title": "控件引用图片时，`Src` 必须存在于 `images/` 且与 `Images` 中 `Src` 一致（大小写敏感）；`File`/`Image`/`PointerImage`/`BkImage` 结构见 `10-images-fonts.md`。",
+      "source": "样本"
+    },
+    {
+      "id": "C-512",
+      "title": "`LookAndFeel` 可为自闭合 `<LookAndFeel />` 或含 `Normal`/`Pressed` 的完整结构；字段顺序按 `08-widgets-common.md`。",
+      "source": "样本"
+    },
+    {
+      "id": "C-513",
+      "title": "每个控件的字段仅可使用其自身文档列出的字段（`09-widgets/`）；未见字段标 `TBD`，禁止臆造。",
+      "source": "样本/逆向"
+    },
+    {
+      "id": "C-514",
+      "title": "文本类默认 `BkMode=Trans`；`BkMode=Color` 时须提供 `BkColor`（样本一致）。",
+      "source": "样本"
+    },
+    {
+      "id": "C-601",
+      "title": "`<Regs><Reg>` 的 `Addr` 在工程内唯一，且不与 `config/sysregs.xml` 中系统寄存器地址冲突（若需共存）。",
+      "source": "样本"
+    },
+    {
+      "id": "C-602",
+      "title": "`<Reg>` 字段顺序：`Addr`、`Name`、`Comment`、`Readable`、`Writable`、`Notify`、`Type`、`[Min]`、`[Max]`、`Ini`、`[LCID]`。",
+      "source": "样本"
+    },
+    {
+      "id": "C-603",
+      "title": "`Type` 取值仅 `U8`、`U16`、`STR`（样本可见）；其他类型 **TBD**。",
+      "source": "样本"
+    },
+    {
+      "id": "C-604",
+      "title": "数值型默认范围（样本/常识，边界 **TBD**）：`U8` 0–255、`U16` 0–65535；`STR` 用 `Max` 表示最大字符数。",
+      "source": "样本"
+    },
+    {
+      "id": "C-605",
+      "title": "`Readable` / `Writable` / `Notify` 为布尔；`Notify=true` 表示变化上报（样本中存在）。",
+      "source": "样本"
+    },
+    {
+      "id": "C-606",
+      "title": "控件 `Reg` 引用应为地址数值（十进制），地址范围参考 `06-protocol.md`；未分配地址由生成器顺序分配并记录。",
+      "source": "样本"
+    },
+    {
+      "id": "C-607",
+      "title": "地址模式：样本存在 `0–`（数据寄存器）与 `65280+`（`0xFF00+`，系统/保留区）两类；自定义寄存器建议避开 `0xFF00+`。",
+      "source": "样本/TBD"
+    },
+    {
+      "id": "C-701",
+      "title": "`<Images><Image>` 字段顺序：`ID`、`Checked`、`Src`、`Width`、`Height`；`ID` 工程内唯一。",
+      "source": "样本"
+    },
+    {
+      "id": "C-702",
+      "title": "`Src` 是 `images/` 下的文件名（可含中文）；必须与磁盘文件逐字符/大小写一致。",
+      "source": "样本"
+    },
+    {
+      "id": "C-703",
+      "title": "图片格式实测含 `.bmp`、`.png`（`files.xml` 记录 MD5 列表）；`Width/Height` 必须与图片实际尺寸一致。",
+      "source": "样本"
+    },
+    {
+      "id": "C-704",
+      "title": "`fonts/fonts.xml` 每个 `<Font>` 字段顺序：`Checked`、`ID`、`Type`、`Height`、`Name`、`SBCBpp`、`SBCWidth`、`SBCFile`、`[MBCBpp]`、`[MBCWidth]`、`[MBCFile]`；只可引用文件中存在的字体 ID。",
+      "source": "样本"
+    },
+    {
+      "id": "C-705",
+      "title": "字体文件（`*.bin`）与 `fonts.xml` 中文件名必须一致；不得引用套件目录外的未提供字体。",
+      "source": "样本"
+    },
+    {
+      "id": "C-706",
+      "title": "`images/files.xml` 是图片哈希索引（`Src` + MD5），可选生成；缺省不影响打开，但重新生成时建议同步。",
+      "source": "样本"
+    },
+    {
+      "id": "C-801",
+      "title": "编译所需目录（缺一不可）：`project.ocmprj`、`config/initparams.xml`、`config/sysregs.xml`、`fonts/`（含 `fonts.xml` 与 `.bin`）、`images/`、`output/`（可空）。",
+      "source": "逆向"
+    },
+    {
+      "id": "C-802",
+      "title": "编译通过 `builder.exe <共享内存段名>` 宿主协议：参数块 magic `0x70703332`，消息块 magic `0x78636867`，必需键 `Xchg`/`Module`/`Project`；详细结构见 `13-compile-mfg.md`。",
+      "source": "逆向"
+    },
+    {
+      "id": "C-803",
+      "title": "输出为 `output/<工程名>.ocmbin`（`<工程名>` 取工程目录/工程名，按 builder 行为）；`.ocmmfg` 由 `mfg.exe` 或等价实现生成。",
+      "source": "逆向"
+    },
+    {
+      "id": "C-804",
+      "title": "`.ocmmfg` 头 `0x168` 字节，magic `4F 43 4D 00 4D 46 47 00`；9 条 16 字节段记录；数据段按 type 1..9 存放，偏移按 `offset += offset & 0x1ff` 对齐；CRC32 为标准 CRC32。",
+      "source": "逆向"
+    },
+    {
+      "id": "C-805",
+      "title": "同一工程重复编译的 `.ocmbin` 仅少量字节（时间/随机）不同，不可用逐字节完全一致作为编译成功判据；以 builder 退出状态/输出文件存在与结构为准。",
+      "source": "逆向"
+    },
+    {
+      "id": "C-806",
+      "title": "编译产物 `.ocmbin` 的 magic 为 `$PRJBIN$`；头/段表细节见 `13-compile-mfg.md`；不得伪造编译成功结果。",
+      "source": "逆向"
+    },
+    {
+      "id": "C-901",
+      "title": "设备串口帧（`helper.ocmfav` 样本约定）：`A5 5A | len_be16 | cmd | params...`，`len = 1 + params 长度`（不含帧头/长度字段）；是否带 CRC/ACK、字节序由 `config/initparams.xml` 的 `[Comm]` 决定（`CmdCRC",
+      "source": "协议/样本"
+    },
+    {
+      "id": "C-902",
+      "title": "RUP 资源更新帧：`A5 5A | len_be16 | payload | crc16_be`，`len = payload.length + 2`；CRC16=Modbus（poly 0xA001，init 0xFFFF）覆盖 payload；CRC32 为标准 CRC32 大端。",
+      "source": "协议/逆向"
+    },
+    {
+      "id": "C-903",
+      "title": "固件串口升级：握手 `A5 5A 00 09 80 FF 00 \"update\"` 期待 `C3 3C A5 5A`；固件头 `A5 5A 3C C3 | size_be32 | crc32_be32` 期待 `0xFC`；数据帧期待 `0xFC`。",
+      "source": "协议/逆向"
+    },
+    {
+      "id": "C-904",
+      "title": "`.ocmfw` 头 `0x100` 字节：`+0x00` `OCM.FWU\\0`、`+0x08` size u32 LE、`+0x0c` 16 字节 MD5、`+0x1c` 型号 ASCII（≤0x48）、`+0x80` 备注（≤0x80）；其后为原始固件。",
+      "source": "协议/逆向"
+    },
+    {
+      "id": "C-905",
+      "title": "USB 设备 VID `0x0ADC` / PID `0x0021`（`CProjUsb`）；本包不含 USB 读写实现细节。",
+      "source": "逆向"
+    },
+    {
+      "id": "C-906",
+      "title": "固件/RUP/串口行为在无真机环境下均属**未真机验证**；交付必须列出需真机回归项。",
+      "source": "TBD"
+    },
+    {
+      "id": "C-951",
+      "title": "生成后必须执行机器校验：型号存在、Type 在 32 类内、必填字段齐全、ID 唯一、寄存器引用存在、图片/字体引用存在。",
+      "source": "规则"
+    },
+    {
+      "id": "C-952",
+      "title": "任何“原版完全一致/100% 一样”的表述禁止在未逐项回归前使用；差异见 `21-discrepancies.md`。",
+      "source": "规则"
+    },
+    {
+      "id": "C-953",
+      "title": "未经用户明确指令，不得执行 git commit/push；生成物放入独立目录，默认不覆盖仓库源码。",
+      "source": "规则"
+    }
+  ],
+  "discrepancies": [
+    {
+      "id": "D-01",
+      "title": "Animation/Touch not accepted by this builder"
+    },
+    {
+      "id": "D-02",
+      "title": "Page Bk Image/ColorReg/ImageReg unverified"
+    },
+    {
+      "id": "D-03",
+      "title": "Slider full XML structure unverified"
+    },
+    {
+      "id": "D-04",
+      "title": "LinkBtn field naming (Link/Data vs Data1/Data2)"
+    },
+    {
+      "id": "D-05",
+      "title": "LookAndFeel Class/Style details unverified"
+    },
+    {
+      "id": "D-06",
+      "title": "dynamic image IDBase rules unverified"
+    },
+    {
+      "id": "D-07",
+      "title": "widgets only present in schema/reverse engineering, not samples"
+    },
+    {
+      "id": "D-08",
+      "title": "firmver.exe USB layer not implemented"
+    },
+    {
+      "id": "D-09",
+      "title": "uploader.exe USB protocol not recovered"
+    },
+    {
+      "id": "D-10",
+      "title": "firmware.exe erase/write/verify commands not implemented"
+    },
+    {
+      "id": "D-11",
+      "title": "RUP not verified on real device"
+    },
+    {
+      "id": "D-12",
+      "title": "no physical device tests"
+    },
+    {
+      "id": "D-13",
+      "title": "no tested upper limits for pages/items/IDs/strings"
+    },
+    {
+      "id": "D-14",
+      "title": "KbInput/KbLimits semantics unverified"
+    },
+    {
+      "id": "D-15",
+      "title": "TextScrolling fields/behavior unverified"
+    },
+    {
+      "id": "D-16",
+      "title": "image formats/JPEG path unverified"
+    },
+    {
+      "id": "D-17",
+      "title": "sysregs vs project regs address space unverified"
+    },
+    {
+      "id": "D-18",
+      "title": "PC property panel parity not 100%"
+    }
+  ],
+  "templates": {
+    "Rect": {
+      "status": "verified",
+      "accept": true,
+      "family": "f1-basic",
+      "caption": "矩形",
+      "doc": "09-widgets/f1-rect.md",
+      "order": "Locked,Name,ID,X,Y,Width,Height,Filled,Color",
+      "fields": [
+        {
+          "NAME": "Locked",
+          "CAPTION": "锁定",
+          "CTYPE": "bool",
+          "XML": "./Locked",
+          "REQUIRED": true,
+          "VALUE": false,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Name",
+          "CAPTION": "名称",
+          "CTYPE": "text",
+          "XML": "./Name",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "ID",
+          "CAPTION": "ID",
+          "CTYPE": "number",
+          "XML": "./ID",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "X",
+          "CAPTION": "X",
+          "CTYPE": "number",
+          "XML": "./X",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Y",
+          "CAPTION": "Y",
+          "CTYPE": "number",
+          "XML": "./Y",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Width",
+          "CAPTION": "宽度",
+          "CTYPE": "number",
+          "XML": "./Width",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Height",
+          "CAPTION": "高度",
+          "CTYPE": "number",
+          "XML": "./Height",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Filled",
+          "CAPTION": "填充",
+          "CTYPE": "bool",
+          "XML": "./Filled",
+          "VALUE": true,
+          "STATUS": "verified",
+          "GROUP": "外观"
+        },
+        {
+          "NAME": "Color",
+          "CAPTION": "颜色",
+          "CTYPE": "color",
+          "XML": "./Color",
+          "VALUE": "0xFF000000",
+          "STATUS": "verified",
+          "GROUP": "外观"
+        }
+      ]
+    },
+    "RoundRect": {
+      "status": "verified",
+      "accept": true,
+      "family": "f1-basic",
+      "caption": "圆角矩形",
+      "doc": "09-widgets/f1-roundrect.md",
+      "order": "Locked,Name,ID,X,Y,Width,Height,Filled,Color,Radius",
+      "fields": [
+        {
+          "NAME": "Locked",
+          "CAPTION": "锁定",
+          "CTYPE": "bool",
+          "XML": "./Locked",
+          "REQUIRED": true,
+          "VALUE": false,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Name",
+          "CAPTION": "名称",
+          "CTYPE": "text",
+          "XML": "./Name",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "ID",
+          "CAPTION": "ID",
+          "CTYPE": "number",
+          "XML": "./ID",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "X",
+          "CAPTION": "X",
+          "CTYPE": "number",
+          "XML": "./X",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Y",
+          "CAPTION": "Y",
+          "CTYPE": "number",
+          "XML": "./Y",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Width",
+          "CAPTION": "宽度",
+          "CTYPE": "number",
+          "XML": "./Width",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Height",
+          "CAPTION": "高度",
+          "CTYPE": "number",
+          "XML": "./Height",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Filled",
+          "CAPTION": "填充",
+          "CTYPE": "bool",
+          "XML": "./Filled",
+          "VALUE": true,
+          "STATUS": "verified",
+          "GROUP": "外观"
+        },
+        {
+          "NAME": "Color",
+          "CAPTION": "颜色",
+          "CTYPE": "color",
+          "XML": "./Color",
+          "VALUE": "0xFF000000",
+          "STATUS": "verified",
+          "GROUP": "外观"
+        },
+        {
+          "NAME": "Radius",
+          "CAPTION": "圆角",
+          "CTYPE": "number",
+          "XML": "./Radius",
+          "VALUE": 5,
+          "STATUS": "verified",
+          "GROUP": "外观"
+        }
+      ]
+    },
+    "Ellipse": {
+      "status": "verified",
+      "accept": true,
+      "family": "f1-basic",
+      "caption": "椭圆",
+      "doc": "09-widgets/f1-ellipse.md",
+      "order": "Locked,Name,ID,X,Y,Width,Height,Filled,Color",
+      "fields": [
+        {
+          "NAME": "Locked",
+          "CAPTION": "锁定",
+          "CTYPE": "bool",
+          "XML": "./Locked",
+          "REQUIRED": true,
+          "VALUE": false,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Name",
+          "CAPTION": "名称",
+          "CTYPE": "text",
+          "XML": "./Name",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "ID",
+          "CAPTION": "ID",
+          "CTYPE": "number",
+          "XML": "./ID",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "X",
+          "CAPTION": "X",
+          "CTYPE": "number",
+          "XML": "./X",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Y",
+          "CAPTION": "Y",
+          "CTYPE": "number",
+          "XML": "./Y",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Width",
+          "CAPTION": "宽度",
+          "CTYPE": "number",
+          "XML": "./Width",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Height",
+          "CAPTION": "高度",
+          "CTYPE": "number",
+          "XML": "./Height",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Filled",
+          "CAPTION": "填充",
+          "CTYPE": "bool",
+          "XML": "./Filled",
+          "VALUE": true,
+          "STATUS": "verified",
+          "GROUP": "外观"
+        },
+        {
+          "NAME": "Color",
+          "CAPTION": "颜色",
+          "CTYPE": "color",
+          "XML": "./Color",
+          "VALUE": "0xFF000000",
+          "STATUS": "verified",
+          "GROUP": "外观"
+        }
+      ]
+    },
+    "Line": {
+      "status": "verified",
+      "accept": true,
+      "family": "f1-basic",
+      "caption": "线",
+      "doc": "09-widgets/f1-line.md",
+      "order": "ID,Locked,X1,Y1,X2,Y2,Color",
+      "fields": [
+        {
+          "NAME": "ID",
+          "CAPTION": "ID",
+          "CTYPE": "number",
+          "XML": "./ID",
+          "REQUIRED": true,
+          "STATUS": "verified"
+        },
+        {
+          "NAME": "Locked",
+          "CAPTION": "锁定",
+          "CTYPE": "bool",
+          "XML": "./Locked",
+          "REQUIRED": true,
+          "VALUE": false,
+          "STATUS": "verified"
+        },
+        {
+          "NAME": "X1",
+          "CAPTION": "X1",
+          "CTYPE": "number",
+          "XML": "./X1",
+          "REQUIRED": true,
+          "STATUS": "verified"
+        },
+        {
+          "NAME": "Y1",
+          "CAPTION": "Y1",
+          "CTYPE": "number",
+          "XML": "./Y1",
+          "REQUIRED": true,
+          "STATUS": "verified"
+        },
+        {
+          "NAME": "X2",
+          "CAPTION": "X2",
+          "CTYPE": "number",
+          "XML": "./X2",
+          "REQUIRED": true,
+          "STATUS": "verified"
+        },
+        {
+          "NAME": "Y2",
+          "CAPTION": "Y2",
+          "CTYPE": "number",
+          "XML": "./Y2",
+          "REQUIRED": true,
+          "STATUS": "verified"
+        },
+        {
+          "NAME": "Color",
+          "CAPTION": "颜色",
+          "CTYPE": "color",
+          "XML": "./Color",
+          "VALUE": "0xFF000000",
+          "STATUS": "verified"
+        }
+      ]
+    },
+    "Text": {
+      "status": "verified",
+      "accept": true,
+      "family": "f2-text",
+      "caption": "静态文本",
+      "doc": "09-widgets/f2-text.md",
+      "order": "Locked,Name,ID,X,Y,Width,Height,Font,MarginH,MarginV,LineGap,CharGap,Align,BkMode,Color,Text,BkColor",
+      "fields": [
+        {
+          "NAME": "Locked",
+          "CAPTION": "锁定",
+          "CTYPE": "bool",
+          "XML": "./Locked",
+          "REQUIRED": true,
+          "VALUE": false,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Name",
+          "CAPTION": "名称",
+          "CTYPE": "text",
+          "XML": "./Name",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "ID",
+          "CAPTION": "ID",
+          "CTYPE": "number",
+          "XML": "./ID",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "X",
+          "CAPTION": "X",
+          "CTYPE": "number",
+          "XML": "./X",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Y",
+          "CAPTION": "Y",
+          "CTYPE": "number",
+          "XML": "./Y",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Width",
+          "CAPTION": "宽度",
+          "CTYPE": "number",
+          "XML": "./Width",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Height",
+          "CAPTION": "高度",
+          "CTYPE": "number",
+          "XML": "./Height",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Font",
+          "CAPTION": "字体",
+          "CTYPE": "font-ref",
+          "XML": "./Font",
+          "VALUE": 16,
+          "STATUS": "verified",
+          "GROUP": "文本"
+        },
+        {
+          "NAME": "MarginH",
+          "CAPTION": "水平边距",
+          "CTYPE": "number",
+          "XML": "./MarginH",
+          "VALUE": 0,
+          "STATUS": "verified",
+          "GROUP": "文本"
+        },
+        {
+          "NAME": "MarginV",
+          "CAPTION": "垂直边距",
+          "CTYPE": "number",
+          "XML": "./MarginV",
+          "VALUE": 0,
+          "STATUS": "verified",
+          "GROUP": "文本"
+        },
+        {
+          "NAME": "LineGap",
+          "CAPTION": "行间距",
+          "CTYPE": "number",
+          "XML": "./LineGap",
+          "VALUE": 0,
+          "STATUS": "verified",
+          "GROUP": "文本"
+        },
+        {
+          "NAME": "CharGap",
+          "CAPTION": "字符间距",
+          "CTYPE": "number",
+          "XML": "./CharGap",
+          "VALUE": 0,
+          "STATUS": "verified",
+          "GROUP": "文本"
+        },
+        {
+          "NAME": "Align",
+          "CAPTION": "对齐",
+          "CTYPE": "enum",
+          "XML": "./Align",
+          "OPTIONS": [
+            "TopLeft",
+            "TopCenter",
+            "TopRight",
+            "MiddleLeft",
+            "Center",
+            "MiddleRight",
+            "BottomLeft",
+            "BottomCenter",
+            "BottomRight"
+          ],
+          "VALUE": "TopLeft",
+          "STATUS": "verified",
+          "GROUP": "文本"
+        },
+        {
+          "NAME": "BkMode",
+          "CAPTION": "背景模式",
+          "CTYPE": "enum",
+          "XML": "./BkMode",
+          "OPTIONS": [
+            "Trans",
+            "Color",
+            "Image"
+          ],
+          "VALUE": "Trans",
+          "STATUS": "verified",
+          "GROUP": "背景"
+        },
+        {
+          "NAME": "Color",
+          "CAPTION": "颜色",
+          "CTYPE": "color",
+          "XML": "./Color",
+          "VALUE": "0xFF000000",
+          "STATUS": "verified",
+          "GROUP": "文本"
+        },
+        {
+          "NAME": "Text",
+          "CAPTION": "文本",
+          "CTYPE": "multiline",
+          "XML": "./Text",
+          "STATUS": "verified",
+          "GROUP": "文本"
+        },
+        {
+          "NAME": "BkColor",
+          "CAPTION": "背景色",
+          "CTYPE": "color",
+          "XML": "./BkColor",
+          "STATUS": "verified",
+          "GROUP": "背景",
+          "CONDITION": "BkMode=Color"
+        }
+      ]
+    },
+    "Input": {
+      "status": "verified",
+      "accept": true,
+      "family": "f2-input",
+      "caption": "输入/动态文本",
+      "doc": "09-widgets/f2-input.md",
+      "order": "Locked,Name,ID,X,Y,Width,Height,Font,MarginH,MarginV,LineGap,CharGap,Align,BkMode,Color,ColorActive,Reg,Keyboard,Precision,Password,KbAppendMode,BkColor,BkColorActive,BkImage",
+      "fields": [
+        {
+          "NAME": "Locked",
+          "CAPTION": "锁定",
+          "CTYPE": "bool",
+          "XML": "./Locked",
+          "REQUIRED": true,
+          "VALUE": false,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Name",
+          "CAPTION": "名称",
+          "CTYPE": "text",
+          "XML": "./Name",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "ID",
+          "CAPTION": "ID",
+          "CTYPE": "number",
+          "XML": "./ID",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "X",
+          "CAPTION": "X",
+          "CTYPE": "number",
+          "XML": "./X",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Y",
+          "CAPTION": "Y",
+          "CTYPE": "number",
+          "XML": "./Y",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Width",
+          "CAPTION": "宽度",
+          "CTYPE": "number",
+          "XML": "./Width",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Height",
+          "CAPTION": "高度",
+          "CTYPE": "number",
+          "XML": "./Height",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Font",
+          "CAPTION": "字体",
+          "CTYPE": "font-ref",
+          "XML": "./Font",
+          "VALUE": 16,
+          "STATUS": "verified",
+          "GROUP": "文本"
+        },
+        {
+          "NAME": "MarginH",
+          "CAPTION": "水平边距",
+          "CTYPE": "number",
+          "XML": "./MarginH",
+          "VALUE": 0,
+          "STATUS": "verified",
+          "GROUP": "文本"
+        },
+        {
+          "NAME": "MarginV",
+          "CAPTION": "垂直边距",
+          "CTYPE": "number",
+          "XML": "./MarginV",
+          "VALUE": 0,
+          "STATUS": "verified",
+          "GROUP": "文本"
+        },
+        {
+          "NAME": "LineGap",
+          "CAPTION": "行间距",
+          "CTYPE": "number",
+          "XML": "./LineGap",
+          "VALUE": 0,
+          "STATUS": "verified",
+          "GROUP": "文本"
+        },
+        {
+          "NAME": "CharGap",
+          "CAPTION": "字符间距",
+          "CTYPE": "number",
+          "XML": "./CharGap",
+          "VALUE": 0,
+          "STATUS": "verified",
+          "GROUP": "文本"
+        },
+        {
+          "NAME": "Align",
+          "CAPTION": "对齐",
+          "CTYPE": "enum",
+          "XML": "./Align",
+          "OPTIONS": [
+            "TopLeft",
+            "TopCenter",
+            "TopRight",
+            "MiddleLeft",
+            "Center",
+            "MiddleRight",
+            "BottomLeft",
+            "BottomCenter",
+            "BottomRight"
+          ],
+          "VALUE": "TopLeft",
+          "STATUS": "verified",
+          "GROUP": "文本"
+        },
+        {
+          "NAME": "BkMode",
+          "CAPTION": "背景模式",
+          "CTYPE": "enum",
+          "XML": "./BkMode",
+          "OPTIONS": [
+            "Trans",
+            "Color",
+            "Image"
+          ],
+          "VALUE": "Trans",
+          "STATUS": "verified",
+          "GROUP": "背景"
+        },
+        {
+          "NAME": "Color",
+          "CAPTION": "颜色",
+          "CTYPE": "color",
+          "XML": "./Color",
+          "VALUE": "0xFF000000",
+          "STATUS": "verified",
+          "GROUP": "文本"
+        },
+        {
+          "NAME": "Text",
+          "CAPTION": "文本",
+          "CTYPE": "multiline",
+          "XML": "./Text",
+          "STATUS": "verified",
+          "GROUP": "文本"
+        },
+        {
+          "NAME": "ColorActive",
+          "CAPTION": "激活颜色",
+          "CTYPE": "color",
+          "XML": "./ColorActive",
+          "VALUE": "0xFFFFFFFF",
+          "STATUS": "verified",
+          "GROUP": "文本"
+        },
+        {
+          "NAME": "Reg",
+          "CAPTION": "寄存器",
+          "CTYPE": "register-ref",
+          "XML": "./Reg",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "数据"
+        },
+        {
+          "NAME": "Keyboard",
+          "CAPTION": "键盘",
+          "CTYPE": "keyboard-ref",
+          "XML": "./Keyboard",
+          "VALUE": 65534,
+          "STATUS": "verified",
+          "GROUP": "输入"
+        },
+        {
+          "NAME": "Precision",
+          "CAPTION": "小数位",
+          "CTYPE": "number",
+          "XML": "./Precision",
+          "VALUE": -1,
+          "STATUS": "verified",
+          "GROUP": "输入",
+          "DESC": "-1 表示按寄存器类型/整数显示"
+        },
+        {
+          "NAME": "Password",
+          "CAPTION": "密码",
+          "CTYPE": "bool",
+          "XML": "./Password",
+          "VALUE": false,
+          "STATUS": "verified",
+          "GROUP": "输入"
+        },
+        {
+          "NAME": "KbAppendMode",
+          "CAPTION": "追加输入",
+          "CTYPE": "bool",
+          "XML": "./KbAppendMode",
+          "VALUE": false,
+          "STATUS": "verified",
+          "GROUP": "输入"
+        },
+        {
+          "NAME": "BkColor",
+          "CAPTION": "背景色",
+          "CTYPE": "color",
+          "XML": "./BkColor",
+          "STATUS": "verified",
+          "GROUP": "背景",
+          "CONDITION": "BkMode=Color"
+        },
+        {
+          "NAME": "BkColorActive",
+          "CAPTION": "激活背景色",
+          "CTYPE": "color",
+          "XML": "./BkColorActive",
+          "STATUS": "verified",
+          "GROUP": "背景"
+        },
+        {
+          "NAME": "BkImage",
+          "CAPTION": "背景图像",
+          "CTYPE": "image-ref",
+          "XML": "./BkImage",
+          "STATUS": "schema",
+          "GROUP": "背景"
+        }
+      ]
+    },
+    "TextScrolling": {
+      "status": "tbd",
+      "accept": true,
+      "family": "f2-text",
+      "caption": "滚动文本",
+      "doc": "09-widgets/f2-textscrolling.md",
+      "order": "TBD（pcl Tag: Align,BkColor,BkColorActive,BkImage,BkImageActive,BkMode,CharGap,Color,ColorActive,Direction,Font,Interval,LineGap,MarginH,MarginV,RegDistance,RegText,Text）",
+      "fields": [
+        {
+          "NAME": "Locked",
+          "CAPTION": "锁定",
+          "CTYPE": "bool",
+          "XML": "./Locked",
+          "REQUIRED": true,
+          "VALUE": false,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Name",
+          "CAPTION": "名称",
+          "CTYPE": "text",
+          "XML": "./Name",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "ID",
+          "CAPTION": "ID",
+          "CTYPE": "number",
+          "XML": "./ID",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "X",
+          "CAPTION": "X",
+          "CTYPE": "number",
+          "XML": "./X",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Y",
+          "CAPTION": "Y",
+          "CTYPE": "number",
+          "XML": "./Y",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Width",
+          "CAPTION": "宽度",
+          "CTYPE": "number",
+          "XML": "./Width",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Height",
+          "CAPTION": "高度",
+          "CTYPE": "number",
+          "XML": "./Height",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Font",
+          "CAPTION": "字体",
+          "CTYPE": "font-ref",
+          "XML": "./Font",
+          "VALUE": 16,
+          "STATUS": "verified",
+          "GROUP": "文本"
+        },
+        {
+          "NAME": "MarginH",
+          "CAPTION": "水平边距",
+          "CTYPE": "number",
+          "XML": "./MarginH",
+          "VALUE": 0,
+          "STATUS": "verified",
+          "GROUP": "文本"
+        },
+        {
+          "NAME": "MarginV",
+          "CAPTION": "垂直边距",
+          "CTYPE": "number",
+          "XML": "./MarginV",
+          "VALUE": 0,
+          "STATUS": "verified",
+          "GROUP": "文本"
+        },
+        {
+          "NAME": "LineGap",
+          "CAPTION": "行间距",
+          "CTYPE": "number",
+          "XML": "./LineGap",
+          "VALUE": 0,
+          "STATUS": "verified",
+          "GROUP": "文本"
+        },
+        {
+          "NAME": "CharGap",
+          "CAPTION": "字符间距",
+          "CTYPE": "number",
+          "XML": "./CharGap",
+          "VALUE": 0,
+          "STATUS": "verified",
+          "GROUP": "文本"
+        },
+        {
+          "NAME": "Align",
+          "CAPTION": "对齐",
+          "CTYPE": "enum",
+          "XML": "./Align",
+          "OPTIONS": [
+            "TopLeft",
+            "TopCenter",
+            "TopRight",
+            "MiddleLeft",
+            "Center",
+            "MiddleRight",
+            "BottomLeft",
+            "BottomCenter",
+            "BottomRight"
+          ],
+          "VALUE": "TopLeft",
+          "STATUS": "verified",
+          "GROUP": "文本"
+        },
+        {
+          "NAME": "BkMode",
+          "CAPTION": "背景模式",
+          "CTYPE": "enum",
+          "XML": "./BkMode",
+          "OPTIONS": [
+            "Trans",
+            "Color",
+            "Image"
+          ],
+          "VALUE": "Trans",
+          "STATUS": "verified",
+          "GROUP": "背景"
+        },
+        {
+          "NAME": "Color",
+          "CAPTION": "颜色",
+          "CTYPE": "color",
+          "XML": "./Color",
+          "VALUE": "0xFF000000",
+          "STATUS": "verified",
+          "GROUP": "文本"
+        },
+        {
+          "NAME": "Text",
+          "CAPTION": "文本",
+          "CTYPE": "multiline",
+          "XML": "./Text",
+          "STATUS": "verified",
+          "GROUP": "文本"
+        },
+        {
+          "NAME": "ColorActive",
+          "CAPTION": "激活颜色",
+          "CTYPE": "color",
+          "XML": "./ColorActive",
+          "STATUS": "schema",
+          "GROUP": "文本"
+        },
+        {
+          "NAME": "Direction",
+          "CAPTION": "方向",
+          "CTYPE": "enum",
+          "XML": "./Direction",
+          "OPTIONS": [
+            "L2R",
+            "R2L",
+            "T2B",
+            "B2T"
+          ],
+          "VALUE": "L2R",
+          "STATUS": "schema",
+          "GROUP": "滚动"
+        },
+        {
+          "NAME": "Interval",
+          "CAPTION": "间隔",
+          "CTYPE": "number",
+          "XML": "./Interval",
+          "STATUS": "schema",
+          "GROUP": "滚动"
+        },
+        {
+          "NAME": "RegDistance",
+          "CAPTION": "滚动距离寄存器",
+          "CTYPE": "register-ref",
+          "XML": "./RegDistance",
+          "STATUS": "schema",
+          "GROUP": "滚动"
+        },
+        {
+          "NAME": "RegText",
+          "CAPTION": "滚动文本寄存器",
+          "CTYPE": "register-ref",
+          "XML": "./RegText",
+          "STATUS": "schema",
+          "GROUP": "滚动"
+        },
+        {
+          "NAME": "BkColorActive",
+          "CAPTION": "激活背景色",
+          "CTYPE": "color",
+          "XML": "./BkColorActive",
+          "STATUS": "schema",
+          "GROUP": "背景"
+        }
+      ]
+    },
+    "Clock": {
+      "status": "verified",
+      "accept": true,
+      "family": "f2-text",
+      "caption": "时钟",
+      "doc": "09-widgets/f2-clock.md",
+      "order": "Locked,Name,ID,X,Y,Width,Height,Font,MarginH,MarginV,LineGap,CharGap,Align,BkMode,Color,Text",
+      "fields": [
+        {
+          "NAME": "Locked",
+          "CAPTION": "锁定",
+          "CTYPE": "bool",
+          "XML": "./Locked",
+          "REQUIRED": true,
+          "VALUE": false,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Name",
+          "CAPTION": "名称",
+          "CTYPE": "text",
+          "XML": "./Name",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "ID",
+          "CAPTION": "ID",
+          "CTYPE": "number",
+          "XML": "./ID",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "X",
+          "CAPTION": "X",
+          "CTYPE": "number",
+          "XML": "./X",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Y",
+          "CAPTION": "Y",
+          "CTYPE": "number",
+          "XML": "./Y",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Width",
+          "CAPTION": "宽度",
+          "CTYPE": "number",
+          "XML": "./Width",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Height",
+          "CAPTION": "高度",
+          "CTYPE": "number",
+          "XML": "./Height",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Font",
+          "CAPTION": "字体",
+          "CTYPE": "font-ref",
+          "XML": "./Font",
+          "VALUE": 16,
+          "STATUS": "verified",
+          "GROUP": "文本"
+        },
+        {
+          "NAME": "MarginH",
+          "CAPTION": "水平边距",
+          "CTYPE": "number",
+          "XML": "./MarginH",
+          "VALUE": 0,
+          "STATUS": "verified",
+          "GROUP": "文本"
+        },
+        {
+          "NAME": "MarginV",
+          "CAPTION": "垂直边距",
+          "CTYPE": "number",
+          "XML": "./MarginV",
+          "VALUE": 0,
+          "STATUS": "verified",
+          "GROUP": "文本"
+        },
+        {
+          "NAME": "LineGap",
+          "CAPTION": "行间距",
+          "CTYPE": "number",
+          "XML": "./LineGap",
+          "VALUE": 0,
+          "STATUS": "verified",
+          "GROUP": "文本"
+        },
+        {
+          "NAME": "CharGap",
+          "CAPTION": "字符间距",
+          "CTYPE": "number",
+          "XML": "./CharGap",
+          "VALUE": 0,
+          "STATUS": "verified",
+          "GROUP": "文本"
+        },
+        {
+          "NAME": "Align",
+          "CAPTION": "对齐",
+          "CTYPE": "enum",
+          "XML": "./Align",
+          "OPTIONS": [
+            "TopLeft",
+            "TopCenter",
+            "TopRight",
+            "MiddleLeft",
+            "Center",
+            "MiddleRight",
+            "BottomLeft",
+            "BottomCenter",
+            "BottomRight"
+          ],
+          "VALUE": "TopLeft",
+          "STATUS": "verified",
+          "GROUP": "文本"
+        },
+        {
+          "NAME": "BkMode",
+          "CAPTION": "背景模式",
+          "CTYPE": "enum",
+          "XML": "./BkMode",
+          "OPTIONS": [
+            "Trans",
+            "Color",
+            "Image"
+          ],
+          "VALUE": "Trans",
+          "STATUS": "verified",
+          "GROUP": "背景"
+        },
+        {
+          "NAME": "Color",
+          "CAPTION": "颜色",
+          "CTYPE": "color",
+          "XML": "./Color",
+          "VALUE": "0xFF000000",
+          "STATUS": "verified",
+          "GROUP": "文本"
+        },
+        {
+          "NAME": "Text",
+          "CAPTION": "文本",
+          "CTYPE": "multiline",
+          "XML": "./Text",
+          "STATUS": "verified",
+          "GROUP": "文本"
+        }
+      ]
+    },
+    "KbInput": {
+      "status": "verified",
+      "accept": true,
+      "family": "f2-text",
+      "caption": "键盘输入",
+      "doc": "09-widgets/f2-kbinput.md",
+      "order": "Locked,Name,ID,X,Y,Width,Height,Font,MarginH,MarginV,LineGap,CharGap,Align,BkMode,Color,BkColor,Text",
+      "fields": [
+        {
+          "NAME": "Locked",
+          "CAPTION": "锁定",
+          "CTYPE": "bool",
+          "XML": "./Locked",
+          "REQUIRED": true,
+          "VALUE": false,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Name",
+          "CAPTION": "名称",
+          "CTYPE": "text",
+          "XML": "./Name",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "ID",
+          "CAPTION": "ID",
+          "CTYPE": "number",
+          "XML": "./ID",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "X",
+          "CAPTION": "X",
+          "CTYPE": "number",
+          "XML": "./X",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Y",
+          "CAPTION": "Y",
+          "CTYPE": "number",
+          "XML": "./Y",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Width",
+          "CAPTION": "宽度",
+          "CTYPE": "number",
+          "XML": "./Width",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Height",
+          "CAPTION": "高度",
+          "CTYPE": "number",
+          "XML": "./Height",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Font",
+          "CAPTION": "字体",
+          "CTYPE": "font-ref",
+          "XML": "./Font",
+          "VALUE": 16,
+          "STATUS": "verified",
+          "GROUP": "文本"
+        },
+        {
+          "NAME": "MarginH",
+          "CAPTION": "水平边距",
+          "CTYPE": "number",
+          "XML": "./MarginH",
+          "VALUE": 0,
+          "STATUS": "verified",
+          "GROUP": "文本"
+        },
+        {
+          "NAME": "MarginV",
+          "CAPTION": "垂直边距",
+          "CTYPE": "number",
+          "XML": "./MarginV",
+          "VALUE": 0,
+          "STATUS": "verified",
+          "GROUP": "文本"
+        },
+        {
+          "NAME": "LineGap",
+          "CAPTION": "行间距",
+          "CTYPE": "number",
+          "XML": "./LineGap",
+          "VALUE": 0,
+          "STATUS": "verified",
+          "GROUP": "文本"
+        },
+        {
+          "NAME": "CharGap",
+          "CAPTION": "字符间距",
+          "CTYPE": "number",
+          "XML": "./CharGap",
+          "VALUE": 0,
+          "STATUS": "verified",
+          "GROUP": "文本"
+        },
+        {
+          "NAME": "Align",
+          "CAPTION": "对齐",
+          "CTYPE": "enum",
+          "XML": "./Align",
+          "OPTIONS": [
+            "TopLeft",
+            "TopCenter",
+            "TopRight",
+            "MiddleLeft",
+            "Center",
+            "MiddleRight",
+            "BottomLeft",
+            "BottomCenter",
+            "BottomRight"
+          ],
+          "VALUE": "TopLeft",
+          "STATUS": "verified",
+          "GROUP": "文本"
+        },
+        {
+          "NAME": "BkMode",
+          "CAPTION": "背景模式",
+          "CTYPE": "enum",
+          "XML": "./BkMode",
+          "OPTIONS": [
+            "Trans",
+            "Color",
+            "Image"
+          ],
+          "VALUE": "Trans",
+          "STATUS": "verified",
+          "GROUP": "背景"
+        },
+        {
+          "NAME": "Color",
+          "CAPTION": "颜色",
+          "CTYPE": "color",
+          "XML": "./Color",
+          "VALUE": "0xFF000000",
+          "STATUS": "verified",
+          "GROUP": "文本"
+        },
+        {
+          "NAME": "BkColor",
+          "CAPTION": "背景色",
+          "CTYPE": "color",
+          "XML": "./BkColor",
+          "STATUS": "verified",
+          "GROUP": "背景",
+          "CONDITION": "BkMode=Color"
+        },
+        {
+          "NAME": "Text",
+          "CAPTION": "文本",
+          "CTYPE": "multiline",
+          "XML": "./Text",
+          "STATUS": "verified",
+          "GROUP": "文本"
+        }
+      ]
+    },
+    "KbLimits": {
+      "status": "verified",
+      "accept": true,
+      "family": "f2-text",
+      "caption": "键盘限制",
+      "doc": "09-widgets/f2-kblimits.md",
+      "order": "Locked,Name,ID,X,Y,Width,Height,Font,MarginH,MarginV,LineGap,CharGap,Align,BkMode,Color,BkColor,Text",
+      "fields": [
+        {
+          "NAME": "Locked",
+          "CAPTION": "锁定",
+          "CTYPE": "bool",
+          "XML": "./Locked",
+          "REQUIRED": true,
+          "VALUE": false,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Name",
+          "CAPTION": "名称",
+          "CTYPE": "text",
+          "XML": "./Name",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "ID",
+          "CAPTION": "ID",
+          "CTYPE": "number",
+          "XML": "./ID",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "X",
+          "CAPTION": "X",
+          "CTYPE": "number",
+          "XML": "./X",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Y",
+          "CAPTION": "Y",
+          "CTYPE": "number",
+          "XML": "./Y",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Width",
+          "CAPTION": "宽度",
+          "CTYPE": "number",
+          "XML": "./Width",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Height",
+          "CAPTION": "高度",
+          "CTYPE": "number",
+          "XML": "./Height",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Font",
+          "CAPTION": "字体",
+          "CTYPE": "font-ref",
+          "XML": "./Font",
+          "VALUE": 16,
+          "STATUS": "verified",
+          "GROUP": "文本"
+        },
+        {
+          "NAME": "MarginH",
+          "CAPTION": "水平边距",
+          "CTYPE": "number",
+          "XML": "./MarginH",
+          "VALUE": 0,
+          "STATUS": "verified",
+          "GROUP": "文本"
+        },
+        {
+          "NAME": "MarginV",
+          "CAPTION": "垂直边距",
+          "CTYPE": "number",
+          "XML": "./MarginV",
+          "VALUE": 0,
+          "STATUS": "verified",
+          "GROUP": "文本"
+        },
+        {
+          "NAME": "LineGap",
+          "CAPTION": "行间距",
+          "CTYPE": "number",
+          "XML": "./LineGap",
+          "VALUE": 0,
+          "STATUS": "verified",
+          "GROUP": "文本"
+        },
+        {
+          "NAME": "CharGap",
+          "CAPTION": "字符间距",
+          "CTYPE": "number",
+          "XML": "./CharGap",
+          "VALUE": 0,
+          "STATUS": "verified",
+          "GROUP": "文本"
+        },
+        {
+          "NAME": "Align",
+          "CAPTION": "对齐",
+          "CTYPE": "enum",
+          "XML": "./Align",
+          "OPTIONS": [
+            "TopLeft",
+            "TopCenter",
+            "TopRight",
+            "MiddleLeft",
+            "Center",
+            "MiddleRight",
+            "BottomLeft",
+            "BottomCenter",
+            "BottomRight"
+          ],
+          "VALUE": "TopLeft",
+          "STATUS": "verified",
+          "GROUP": "文本"
+        },
+        {
+          "NAME": "BkMode",
+          "CAPTION": "背景模式",
+          "CTYPE": "enum",
+          "XML": "./BkMode",
+          "OPTIONS": [
+            "Trans",
+            "Color",
+            "Image"
+          ],
+          "VALUE": "Trans",
+          "STATUS": "verified",
+          "GROUP": "背景"
+        },
+        {
+          "NAME": "Color",
+          "CAPTION": "颜色",
+          "CTYPE": "color",
+          "XML": "./Color",
+          "VALUE": "0xFF000000",
+          "STATUS": "verified",
+          "GROUP": "文本"
+        },
+        {
+          "NAME": "BkColor",
+          "CAPTION": "背景色",
+          "CTYPE": "color",
+          "XML": "./BkColor",
+          "STATUS": "verified",
+          "GROUP": "背景",
+          "CONDITION": "BkMode=Color"
+        },
+        {
+          "NAME": "Text",
+          "CAPTION": "文本",
+          "CTYPE": "multiline",
+          "XML": "./Text",
+          "STATUS": "verified",
+          "GROUP": "文本"
+        }
+      ]
+    },
+    "QRCode": {
+      "status": "tbd",
+      "accept": true,
+      "family": "f2-text",
+      "caption": "二维码",
+      "doc": "09-widgets/f2-qrcode.md",
+      "order": "TBD",
+      "fields": [
+        {
+          "NAME": "Locked",
+          "CAPTION": "锁定",
+          "CTYPE": "bool",
+          "XML": "./Locked",
+          "REQUIRED": true,
+          "VALUE": false,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Name",
+          "CAPTION": "名称",
+          "CTYPE": "text",
+          "XML": "./Name",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "ID",
+          "CAPTION": "ID",
+          "CTYPE": "number",
+          "XML": "./ID",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "X",
+          "CAPTION": "X",
+          "CTYPE": "number",
+          "XML": "./X",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Y",
+          "CAPTION": "Y",
+          "CTYPE": "number",
+          "XML": "./Y",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Width",
+          "CAPTION": "宽度",
+          "CTYPE": "number",
+          "XML": "./Width",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Height",
+          "CAPTION": "高度",
+          "CTYPE": "number",
+          "XML": "./Height",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Reg",
+          "CAPTION": "寄存器",
+          "CTYPE": "register-ref",
+          "XML": "./Reg",
+          "REQUIRED": true,
+          "STATUS": "schema",
+          "GROUP": "数据"
+        },
+        {
+          "NAME": "Color",
+          "CAPTION": "颜色",
+          "CTYPE": "color",
+          "XML": "./Color",
+          "STATUS": "schema",
+          "GROUP": "外观"
+        },
+        {
+          "NAME": "ErrLevel",
+          "CAPTION": "纠错等级",
+          "CTYPE": "number",
+          "XML": "./ErrLevel",
+          "STATUS": "schema",
+          "GROUP": "外观"
+        },
+        {
+          "NAME": "Margin",
+          "CAPTION": "边距",
+          "CTYPE": "number",
+          "XML": "./Margin",
+          "STATUS": "schema",
+          "GROUP": "外观"
+        },
+        {
+          "NAME": "ScaleFactor",
+          "CAPTION": "缩放因子",
+          "CTYPE": "number",
+          "XML": "./ScaleFactor",
+          "STATUS": "schema",
+          "GROUP": "外观"
+        },
+        {
+          "NAME": "Version",
+          "CAPTION": "版本",
+          "CTYPE": "text",
+          "XML": "./Version",
+          "STATUS": "schema",
+          "GROUP": "外观"
+        }
+      ]
+    },
+    "AssignBtn": {
+      "status": "verified",
+      "accept": true,
+      "family": "f3-button",
+      "caption": "赋值按钮",
+      "doc": "09-widgets/f3-assignbtn.md",
+      "order": "Locked,Name,ID,X,Y,Width,Height,Reg,SrcType,SrcInput,SrcReg,SrcStatic,LookAndFeel",
+      "fields": [
+        {
+          "NAME": "Locked",
+          "CAPTION": "锁定",
+          "CTYPE": "bool",
+          "XML": "./Locked",
+          "REQUIRED": true,
+          "VALUE": false,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Name",
+          "CAPTION": "名称",
+          "CTYPE": "text",
+          "XML": "./Name",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "ID",
+          "CAPTION": "ID",
+          "CTYPE": "number",
+          "XML": "./ID",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "X",
+          "CAPTION": "X",
+          "CTYPE": "number",
+          "XML": "./X",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Y",
+          "CAPTION": "Y",
+          "CTYPE": "number",
+          "XML": "./Y",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Width",
+          "CAPTION": "宽度",
+          "CTYPE": "number",
+          "XML": "./Width",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Height",
+          "CAPTION": "高度",
+          "CTYPE": "number",
+          "XML": "./Height",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Reg",
+          "CAPTION": "目标寄存器",
+          "CTYPE": "register-ref",
+          "XML": "./Reg",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "数据"
+        },
+        {
+          "NAME": "SrcType",
+          "CAPTION": "源类型",
+          "CTYPE": "enum",
+          "XML": "./SrcType",
+          "OPTIONS": [
+            "Static",
+            "Reg",
+            "Input"
+          ],
+          "VALUE": "Input",
+          "STATUS": "verified",
+          "GROUP": "数据"
+        },
+        {
+          "NAME": "SrcInput",
+          "CAPTION": "输入值",
+          "CTYPE": "text",
+          "XML": "./SrcInput",
+          "STATUS": "verified",
+          "GROUP": "数据",
+          "CONDITION": "SrcType=Input"
+        },
+        {
+          "NAME": "SrcReg",
+          "CAPTION": "源寄存器",
+          "CTYPE": "register-ref",
+          "XML": "./SrcReg",
+          "STATUS": "schema",
+          "GROUP": "数据",
+          "CONDITION": "SrcType=Reg"
+        },
+        {
+          "NAME": "SrcStatic",
+          "CAPTION": "静态值",
+          "CTYPE": "text",
+          "XML": "./SrcStatic",
+          "STATUS": "schema",
+          "GROUP": "数据",
+          "CONDITION": "SrcType=Static"
+        },
+        {
+          "NAME": "LookAndFeel",
+          "CAPTION": "外观",
+          "CTYPE": "struct",
+          "XML": "./LookAndFeel",
+          "STATUS": "verified",
+          "GROUP": "外观",
+          "DESC": "可选；可为空 <LookAndFeel />；含 Normal/Pressed → Image(image-ref) + Text{Label,Padding{Left,Top,Right,Bottom},Effect(Class=\".solid\"){Vertical,RightToLeft,Align,Font{Size,Style,Unit,Family},Color}}"
+        }
+      ]
+    },
+    "BitButton": {
+      "status": "verified",
+      "accept": true,
+      "family": "f3-button",
+      "caption": "位按钮",
+      "doc": "09-widgets/f3-bitbutton.md",
+      "order": "Locked,Name,ID,X,Y,Width,Height,Type,Reg,Mask,LookAndFeel",
+      "fields": [
+        {
+          "NAME": "Locked",
+          "CAPTION": "锁定",
+          "CTYPE": "bool",
+          "XML": "./Locked",
+          "REQUIRED": true,
+          "VALUE": false,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Name",
+          "CAPTION": "名称",
+          "CTYPE": "text",
+          "XML": "./Name",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "ID",
+          "CAPTION": "ID",
+          "CTYPE": "number",
+          "XML": "./ID",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "X",
+          "CAPTION": "X",
+          "CTYPE": "number",
+          "XML": "./X",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Y",
+          "CAPTION": "Y",
+          "CTYPE": "number",
+          "XML": "./Y",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Width",
+          "CAPTION": "宽度",
+          "CTYPE": "number",
+          "XML": "./Width",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Height",
+          "CAPTION": "高度",
+          "CTYPE": "number",
+          "XML": "./Height",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Type",
+          "CAPTION": "类型",
+          "CTYPE": "number",
+          "XML": "./Type",
+          "VALUE": 2,
+          "STATUS": "verified",
+          "GROUP": "数据"
+        },
+        {
+          "NAME": "Reg",
+          "CAPTION": "寄存器",
+          "CTYPE": "register-ref",
+          "XML": "./Reg",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "数据"
+        },
+        {
+          "NAME": "Mask",
+          "CAPTION": "位掩码",
+          "CTYPE": "hex",
+          "XML": "./Mask",
+          "VALUE": "0x1",
+          "STATUS": "verified",
+          "GROUP": "数据"
+        },
+        {
+          "NAME": "LookAndFeel",
+          "CAPTION": "外观",
+          "CTYPE": "struct",
+          "XML": "./LookAndFeel",
+          "STATUS": "verified",
+          "GROUP": "外观",
+          "DESC": "可选；可为空 <LookAndFeel />；含 Normal/Pressed → Image(image-ref) + Text{Label,Padding{Left,Top,Right,Bottom},Effect(Class=\".solid\"){Vertical,RightToLeft,Align,Font{Size,Style,Unit,Family},Color}}"
+        }
+      ]
+    },
+    "CheckBtn": {
+      "status": "verified",
+      "accept": true,
+      "family": "f3-button",
+      "caption": "复选按钮",
+      "doc": "09-widgets/f3-checkbtn.md",
+      "order": "Locked,Name,ID,X,Y,Width,Height,Value,Reg,LookAndFeel",
+      "fields": [
+        {
+          "NAME": "Locked",
+          "CAPTION": "锁定",
+          "CTYPE": "bool",
+          "XML": "./Locked",
+          "REQUIRED": true,
+          "VALUE": false,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Name",
+          "CAPTION": "名称",
+          "CTYPE": "text",
+          "XML": "./Name",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "ID",
+          "CAPTION": "ID",
+          "CTYPE": "number",
+          "XML": "./ID",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "X",
+          "CAPTION": "X",
+          "CTYPE": "number",
+          "XML": "./X",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Y",
+          "CAPTION": "Y",
+          "CTYPE": "number",
+          "XML": "./Y",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Width",
+          "CAPTION": "宽度",
+          "CTYPE": "number",
+          "XML": "./Width",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Height",
+          "CAPTION": "高度",
+          "CTYPE": "number",
+          "XML": "./Height",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Value",
+          "CAPTION": "值",
+          "CTYPE": "number",
+          "XML": "./Value",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "数据"
+        },
+        {
+          "NAME": "Reg",
+          "CAPTION": "寄存器",
+          "CTYPE": "register-ref",
+          "XML": "./Reg",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "数据"
+        },
+        {
+          "NAME": "LookAndFeel",
+          "CAPTION": "外观",
+          "CTYPE": "struct",
+          "XML": "./LookAndFeel",
+          "STATUS": "verified",
+          "GROUP": "外观",
+          "DESC": "可选；可为空 <LookAndFeel />；含 Normal/Pressed → Image(image-ref) + Text{Label,Padding{Left,Top,Right,Bottom},Effect(Class=\".solid\"){Vertical,RightToLeft,Align,Font{Size,Style,Unit,Family},Color}}"
+        }
+      ]
+    },
+    "InchingBtn": {
+      "status": "verified",
+      "accept": true,
+      "family": "f3-button",
+      "caption": "点动按钮",
+      "doc": "09-widgets/f3-inchingbtn.md",
+      "order": "Locked,Name,ID,X,Y,Width,Height,Down,Interval,Pulse,Up,LookAndFeel",
+      "fields": [
+        {
+          "NAME": "Locked",
+          "CAPTION": "锁定",
+          "CTYPE": "bool",
+          "XML": "./Locked",
+          "REQUIRED": true,
+          "VALUE": false,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Name",
+          "CAPTION": "名称",
+          "CTYPE": "text",
+          "XML": "./Name",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "ID",
+          "CAPTION": "ID",
+          "CTYPE": "number",
+          "XML": "./ID",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "X",
+          "CAPTION": "X",
+          "CTYPE": "number",
+          "XML": "./X",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Y",
+          "CAPTION": "Y",
+          "CTYPE": "number",
+          "XML": "./Y",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Width",
+          "CAPTION": "宽度",
+          "CTYPE": "number",
+          "XML": "./Width",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Height",
+          "CAPTION": "高度",
+          "CTYPE": "number",
+          "XML": "./Height",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Down",
+          "CAPTION": "按下数据",
+          "CTYPE": "hex",
+          "XML": "./Down",
+          "REQUIRED": true,
+          "VALUE": "A55A000482000E03",
+          "STATUS": "verified",
+          "GROUP": "数据"
+        },
+        {
+          "NAME": "Interval",
+          "CAPTION": "脉冲间隔",
+          "CTYPE": "number",
+          "XML": "./Interval",
+          "VALUE": 50,
+          "STATUS": "verified",
+          "GROUP": "数据"
+        },
+        {
+          "NAME": "Pulse",
+          "CAPTION": "脉冲数据",
+          "CTYPE": "hex",
+          "XML": "./Pulse",
+          "STATUS": "schema",
+          "GROUP": "数据"
+        },
+        {
+          "NAME": "Up",
+          "CAPTION": "抬起数据",
+          "CTYPE": "hex",
+          "XML": "./Up",
+          "STATUS": "schema",
+          "GROUP": "数据"
+        },
+        {
+          "NAME": "LookAndFeel",
+          "CAPTION": "外观",
+          "CTYPE": "struct",
+          "XML": "./LookAndFeel",
+          "STATUS": "verified",
+          "GROUP": "外观",
+          "DESC": "可选；可为空 <LookAndFeel />；含 Normal/Pressed → Image(image-ref) + Text{Label,Padding{Left,Top,Right,Bottom},Effect(Class=\".solid\"){Vertical,RightToLeft,Align,Font{Size,Style,Unit,Family},Color}}"
+        }
+      ]
+    },
+    "KeyBtn": {
+      "status": "verified",
+      "accept": true,
+      "family": "f3-button",
+      "caption": "键码按钮",
+      "doc": "09-widgets/f3-keybtn.md",
+      "order": "Locked,Name,ID,X,Y,Width,Height,Code,LookAndFeel",
+      "fields": [
+        {
+          "NAME": "Locked",
+          "CAPTION": "锁定",
+          "CTYPE": "bool",
+          "XML": "./Locked",
+          "REQUIRED": true,
+          "VALUE": false,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Name",
+          "CAPTION": "名称",
+          "CTYPE": "text",
+          "XML": "./Name",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "ID",
+          "CAPTION": "ID",
+          "CTYPE": "number",
+          "XML": "./ID",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "X",
+          "CAPTION": "X",
+          "CTYPE": "number",
+          "XML": "./X",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Y",
+          "CAPTION": "Y",
+          "CTYPE": "number",
+          "XML": "./Y",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Width",
+          "CAPTION": "宽度",
+          "CTYPE": "number",
+          "XML": "./Width",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Height",
+          "CAPTION": "高度",
+          "CTYPE": "number",
+          "XML": "./Height",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Code",
+          "CAPTION": "键码",
+          "CTYPE": "hex",
+          "XML": "./Code",
+          "REQUIRED": true,
+          "VALUE": "0x1B",
+          "STATUS": "verified",
+          "GROUP": "数据"
+        },
+        {
+          "NAME": "LookAndFeel",
+          "CAPTION": "外观",
+          "CTYPE": "struct",
+          "XML": "./LookAndFeel",
+          "STATUS": "verified",
+          "GROUP": "外观",
+          "DESC": "可选；可为空 <LookAndFeel />；含 Normal/Pressed → Image(image-ref) + Text{Label,Padding{Left,Top,Right,Bottom},Effect(Class=\".solid\"){Vertical,RightToLeft,Align,Font{Size,Style,Unit,Family},Color}}"
+        }
+      ]
+    },
+    "LinkBtn": {
+      "status": "verified",
+      "accept": true,
+      "family": "f3-button",
+      "caption": "跳转按钮",
+      "doc": "09-widgets/f3-linkbtn.md",
+      "order": "Locked,Name,ID,X,Y,Width,Height,Link{Ctrl,Target,Data},LookAndFeel",
+      "fields": [
+        {
+          "NAME": "Locked",
+          "CAPTION": "锁定",
+          "CTYPE": "bool",
+          "XML": "./Locked",
+          "REQUIRED": true,
+          "VALUE": false,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Name",
+          "CAPTION": "名称",
+          "CTYPE": "text",
+          "XML": "./Name",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "ID",
+          "CAPTION": "ID",
+          "CTYPE": "number",
+          "XML": "./ID",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "X",
+          "CAPTION": "X",
+          "CTYPE": "number",
+          "XML": "./X",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Y",
+          "CAPTION": "Y",
+          "CTYPE": "number",
+          "XML": "./Y",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Width",
+          "CAPTION": "宽度",
+          "CTYPE": "number",
+          "XML": "./Width",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Height",
+          "CAPTION": "高度",
+          "CTYPE": "number",
+          "XML": "./Height",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Link",
+          "CAPTION": "链接",
+          "CTYPE": "struct",
+          "XML": "./Link",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "跳转",
+          "DESC": "子元素顺序：Ctrl(int)、Target(int)、Data(UserData；Type+Data)"
+        },
+        {
+          "NAME": "Ctrl",
+          "CAPTION": "链接控制",
+          "CTYPE": "number",
+          "XML": "./Link/Ctrl",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "跳转"
+        },
+        {
+          "NAME": "Target",
+          "CAPTION": "链接目标",
+          "CTYPE": "page-ref",
+          "XML": "./Link/Target",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "跳转"
+        },
+        {
+          "NAME": "Data",
+          "CAPTION": "数据",
+          "CTYPE": "userdata",
+          "XML": "./Link/Data",
+          "STATUS": "verified",
+          "GROUP": "跳转",
+          "DESC": "Bin: 父文本紧凑HEX + <Type>Bin</Type> + <Data>空格HEX</Data>"
+        },
+        {
+          "NAME": "LookAndFeel",
+          "CAPTION": "外观",
+          "CTYPE": "struct",
+          "XML": "./LookAndFeel",
+          "STATUS": "verified",
+          "GROUP": "外观",
+          "DESC": "可选；可为空 <LookAndFeel />；含 Normal/Pressed → Image(image-ref) + Text{Label,Padding{Left,Top,Right,Bottom},Effect(Class=\".solid\"){Vertical,RightToLeft,Align,Font{Size,Style,Unit,Family},Color}}"
+        }
+      ]
+    },
+    "MenuBtn": {
+      "status": "verified",
+      "accept": true,
+      "family": "f3-button",
+      "caption": "菜单按钮",
+      "doc": "09-widgets/f3-menubtn.md",
+      "order": "Locked,Name,ID,X,Y,Width,Height,Menu,LookAndFeel",
+      "fields": [
+        {
+          "NAME": "Locked",
+          "CAPTION": "锁定",
+          "CTYPE": "bool",
+          "XML": "./Locked",
+          "REQUIRED": true,
+          "VALUE": false,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Name",
+          "CAPTION": "名称",
+          "CTYPE": "text",
+          "XML": "./Name",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "ID",
+          "CAPTION": "ID",
+          "CTYPE": "number",
+          "XML": "./ID",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "X",
+          "CAPTION": "X",
+          "CTYPE": "number",
+          "XML": "./X",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Y",
+          "CAPTION": "Y",
+          "CTYPE": "number",
+          "XML": "./Y",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Width",
+          "CAPTION": "宽度",
+          "CTYPE": "number",
+          "XML": "./Width",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Height",
+          "CAPTION": "高度",
+          "CTYPE": "number",
+          "XML": "./Height",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Menu",
+          "CAPTION": "菜单",
+          "CTYPE": "menu-ref",
+          "XML": "./Menu",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "数据"
+        },
+        {
+          "NAME": "LookAndFeel",
+          "CAPTION": "外观",
+          "CTYPE": "struct",
+          "XML": "./LookAndFeel",
+          "STATUS": "verified",
+          "GROUP": "外观",
+          "DESC": "可选；可为空 <LookAndFeel />；含 Normal/Pressed → Image(image-ref) + Text{Label,Padding{Left,Top,Right,Bottom},Effect(Class=\".solid\"){Vertical,RightToLeft,Align,Font{Size,Style,Unit,Family},Color}}"
+        }
+      ]
+    },
+    "MenuItem": {
+      "status": "verified",
+      "accept": true,
+      "family": "f3-button",
+      "caption": "菜单项",
+      "doc": "09-widgets/f3-menuitem.md",
+      "order": "Locked,Name,ID,X,Y,Width,Height,Reg,SrcType,SrcReg,SrcStatic,LookAndFeel",
+      "fields": [
+        {
+          "NAME": "Locked",
+          "CAPTION": "锁定",
+          "CTYPE": "bool",
+          "XML": "./Locked",
+          "REQUIRED": true,
+          "VALUE": false,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Name",
+          "CAPTION": "名称",
+          "CTYPE": "text",
+          "XML": "./Name",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "ID",
+          "CAPTION": "ID",
+          "CTYPE": "number",
+          "XML": "./ID",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "X",
+          "CAPTION": "X",
+          "CTYPE": "number",
+          "XML": "./X",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Y",
+          "CAPTION": "Y",
+          "CTYPE": "number",
+          "XML": "./Y",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Width",
+          "CAPTION": "宽度",
+          "CTYPE": "number",
+          "XML": "./Width",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Height",
+          "CAPTION": "高度",
+          "CTYPE": "number",
+          "XML": "./Height",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Reg",
+          "CAPTION": "寄存器",
+          "CTYPE": "register-ref",
+          "XML": "./Reg",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "数据"
+        },
+        {
+          "NAME": "SrcType",
+          "CAPTION": "源类型",
+          "CTYPE": "enum",
+          "XML": "./SrcType",
+          "OPTIONS": [
+            "Static",
+            "Reg",
+            "Input"
+          ],
+          "VALUE": "Static",
+          "STATUS": "verified",
+          "GROUP": "数据"
+        },
+        {
+          "NAME": "SrcStatic",
+          "CAPTION": "静态文本",
+          "CTYPE": "text",
+          "XML": "./SrcStatic",
+          "STATUS": "verified",
+          "GROUP": "数据",
+          "CONDITION": "SrcType=Static"
+        },
+        {
+          "NAME": "SrcReg",
+          "CAPTION": "源寄存器",
+          "CTYPE": "register-ref",
+          "XML": "./SrcReg",
+          "STATUS": "schema",
+          "GROUP": "数据",
+          "CONDITION": "SrcType=Reg"
+        },
+        {
+          "NAME": "LookAndFeel",
+          "CAPTION": "外观",
+          "CTYPE": "struct",
+          "XML": "./LookAndFeel",
+          "STATUS": "verified",
+          "GROUP": "外观",
+          "DESC": "可选；可为空 <LookAndFeel />；含 Normal/Pressed → Image(image-ref) + Text{Label,Padding{Left,Top,Right,Bottom},Effect(Class=\".solid\"){Vertical,RightToLeft,Align,Font{Size,Style,Unit,Family},Color}}"
+        }
+      ]
+    },
+    "SpinBtn": {
+      "status": "verified",
+      "accept": true,
+      "family": "f3-button",
+      "caption": "步进按钮",
+      "doc": "09-widgets/f3-spinbtn.md",
+      "order": "Locked,Name,ID,X,Y,Width,Height,Wrap,Delta,Reg,LookAndFeel",
+      "fields": [
+        {
+          "NAME": "Locked",
+          "CAPTION": "锁定",
+          "CTYPE": "bool",
+          "XML": "./Locked",
+          "REQUIRED": true,
+          "VALUE": false,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Name",
+          "CAPTION": "名称",
+          "CTYPE": "text",
+          "XML": "./Name",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "ID",
+          "CAPTION": "ID",
+          "CTYPE": "number",
+          "XML": "./ID",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "X",
+          "CAPTION": "X",
+          "CTYPE": "number",
+          "XML": "./X",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Y",
+          "CAPTION": "Y",
+          "CTYPE": "number",
+          "XML": "./Y",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Width",
+          "CAPTION": "宽度",
+          "CTYPE": "number",
+          "XML": "./Width",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Height",
+          "CAPTION": "高度",
+          "CTYPE": "number",
+          "XML": "./Height",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Wrap",
+          "CAPTION": "回绕",
+          "CTYPE": "bool",
+          "XML": "./Wrap",
+          "VALUE": false,
+          "STATUS": "verified",
+          "GROUP": "数据"
+        },
+        {
+          "NAME": "Delta",
+          "CAPTION": "增量",
+          "CTYPE": "text",
+          "XML": "./Delta",
+          "VALUE": "+1",
+          "STATUS": "verified",
+          "GROUP": "数据",
+          "DESC": "样本出现 2、-2、+1；按字符串写入"
+        },
+        {
+          "NAME": "Reg",
+          "CAPTION": "寄存器",
+          "CTYPE": "register-ref",
+          "XML": "./Reg",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "数据"
+        },
+        {
+          "NAME": "LookAndFeel",
+          "CAPTION": "外观",
+          "CTYPE": "struct",
+          "XML": "./LookAndFeel",
+          "STATUS": "verified",
+          "GROUP": "外观",
+          "DESC": "可选；可为空 <LookAndFeel />；含 Normal/Pressed → Image(image-ref) + Text{Label,Padding{Left,Top,Right,Bottom},Effect(Class=\".solid\"){Vertical,RightToLeft,Align,Font{Size,Style,Unit,Family},Color}}"
+        }
+      ]
+    },
+    "Bar": {
+      "status": "tbd",
+      "accept": true,
+      "family": "f4-display",
+      "caption": "条形图",
+      "doc": "09-widgets/f4-bar.md",
+      "order": "TBD",
+      "fields": [
+        {
+          "NAME": "Locked",
+          "CAPTION": "锁定",
+          "CTYPE": "bool",
+          "XML": "./Locked",
+          "REQUIRED": true,
+          "VALUE": false,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Name",
+          "CAPTION": "名称",
+          "CTYPE": "text",
+          "XML": "./Name",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "ID",
+          "CAPTION": "ID",
+          "CTYPE": "number",
+          "XML": "./ID",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "X",
+          "CAPTION": "X",
+          "CTYPE": "number",
+          "XML": "./X",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Y",
+          "CAPTION": "Y",
+          "CTYPE": "number",
+          "XML": "./Y",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Width",
+          "CAPTION": "宽度",
+          "CTYPE": "number",
+          "XML": "./Width",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Height",
+          "CAPTION": "高度",
+          "CTYPE": "number",
+          "XML": "./Height",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "RegFillColor",
+          "CAPTION": "填充颜色寄存器",
+          "CTYPE": "register-ref",
+          "XML": "./RegFillColor",
+          "STATUS": "schema",
+          "GROUP": "数据"
+        },
+        {
+          "NAME": "RegFillPos1",
+          "CAPTION": "填充起点寄存器",
+          "CTYPE": "register-ref",
+          "XML": "./RegFillPos1",
+          "STATUS": "schema",
+          "GROUP": "数据"
+        },
+        {
+          "NAME": "RegFillPos2",
+          "CAPTION": "填充终点寄存器",
+          "CTYPE": "register-ref",
+          "XML": "./RegFillPos2",
+          "STATUS": "schema",
+          "GROUP": "数据"
+        },
+        {
+          "NAME": "BkColor",
+          "CAPTION": "背景色",
+          "CTYPE": "color",
+          "XML": "./BkColor",
+          "STATUS": "schema",
+          "GROUP": "背景"
+        },
+        {
+          "NAME": "BkMode",
+          "CAPTION": "背景模式",
+          "CTYPE": "enum",
+          "XML": "./BkMode",
+          "OPTIONS": [
+            "Trans",
+            "Color",
+            "Image"
+          ],
+          "STATUS": "schema",
+          "GROUP": "背景"
+        },
+        {
+          "NAME": "FillColor",
+          "CAPTION": "填充颜色",
+          "CTYPE": "color",
+          "XML": "./FillColor",
+          "STATUS": "schema",
+          "GROUP": "外观"
+        },
+        {
+          "NAME": "FillPos1",
+          "CAPTION": "填充起点",
+          "CTYPE": "text",
+          "XML": "./FillPos1",
+          "STATUS": "schema",
+          "GROUP": "外观"
+        },
+        {
+          "NAME": "FillPos2",
+          "CAPTION": "填充终点",
+          "CTYPE": "text",
+          "XML": "./FillPos2",
+          "STATUS": "schema",
+          "GROUP": "外观"
+        },
+        {
+          "NAME": "Horz",
+          "CAPTION": "水平",
+          "CTYPE": "bool",
+          "XML": "./Horz",
+          "STATUS": "schema",
+          "GROUP": "外观"
+        }
+      ]
+    },
+    "BitLamp": {
+      "status": "tbd",
+      "accept": true,
+      "family": "f4-display",
+      "caption": "位指示灯",
+      "doc": "09-widgets/f4-bitlamp.md",
+      "order": "TBD",
+      "fields": [
+        {
+          "NAME": "Locked",
+          "CAPTION": "锁定",
+          "CTYPE": "bool",
+          "XML": "./Locked",
+          "REQUIRED": true,
+          "VALUE": false,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Name",
+          "CAPTION": "名称",
+          "CTYPE": "text",
+          "XML": "./Name",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "ID",
+          "CAPTION": "ID",
+          "CTYPE": "number",
+          "XML": "./ID",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "X",
+          "CAPTION": "X",
+          "CTYPE": "number",
+          "XML": "./X",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Y",
+          "CAPTION": "Y",
+          "CTYPE": "number",
+          "XML": "./Y",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Width",
+          "CAPTION": "宽度",
+          "CTYPE": "number",
+          "XML": "./Width",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Height",
+          "CAPTION": "高度",
+          "CTYPE": "number",
+          "XML": "./Height",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Reg",
+          "CAPTION": "寄存器",
+          "CTYPE": "register-ref",
+          "XML": "./Reg",
+          "REQUIRED": true,
+          "STATUS": "schema",
+          "GROUP": "数据"
+        },
+        {
+          "NAME": "AllBits",
+          "CAPTION": "全部位",
+          "CTYPE": "bool",
+          "XML": "./AllBits",
+          "STATUS": "schema",
+          "GROUP": "数据"
+        },
+        {
+          "NAME": "BitMask",
+          "CAPTION": "位掩码",
+          "CTYPE": "hex",
+          "XML": "./BitMask",
+          "STATUS": "schema",
+          "GROUP": "数据"
+        },
+        {
+          "NAME": "ImageOn",
+          "CAPTION": "亮图",
+          "CTYPE": "image-ref",
+          "XML": "./ImageOn",
+          "STATUS": "schema",
+          "GROUP": "外观"
+        },
+        {
+          "NAME": "ImageOff",
+          "CAPTION": "灭图",
+          "CTYPE": "image-ref",
+          "XML": "./ImageOff",
+          "STATUS": "schema",
+          "GROUP": "外观"
+        }
+      ]
+    },
+    "BitFieldMultiStatusLamp": {
+      "status": "tbd",
+      "accept": true,
+      "family": "f4-display",
+      "caption": "位域多状态灯",
+      "doc": "09-widgets/f4-bitfieldmultistatuslamp.md",
+      "order": "TBD",
+      "fields": [
+        {
+          "NAME": "Locked",
+          "CAPTION": "锁定",
+          "CTYPE": "bool",
+          "XML": "./Locked",
+          "REQUIRED": true,
+          "VALUE": false,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Name",
+          "CAPTION": "名称",
+          "CTYPE": "text",
+          "XML": "./Name",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "ID",
+          "CAPTION": "ID",
+          "CTYPE": "number",
+          "XML": "./ID",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "X",
+          "CAPTION": "X",
+          "CTYPE": "number",
+          "XML": "./X",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Y",
+          "CAPTION": "Y",
+          "CTYPE": "number",
+          "XML": "./Y",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Width",
+          "CAPTION": "宽度",
+          "CTYPE": "number",
+          "XML": "./Width",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Height",
+          "CAPTION": "高度",
+          "CTYPE": "number",
+          "XML": "./Height",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Reg",
+          "CAPTION": "寄存器",
+          "CTYPE": "register-ref",
+          "XML": "./Reg",
+          "REQUIRED": true,
+          "STATUS": "schema",
+          "GROUP": "数据"
+        },
+        {
+          "NAME": "BitField",
+          "CAPTION": "位域",
+          "CTYPE": "number",
+          "XML": "./BitField",
+          "STATUS": "schema",
+          "GROUP": "数据"
+        },
+        {
+          "NAME": "BmpIDBase",
+          "CAPTION": "图像ID基址",
+          "CTYPE": "number",
+          "XML": "./BmpIDBase",
+          "STATUS": "schema",
+          "GROUP": "数据"
+        }
+      ]
+    },
+    "Canvas": {
+      "status": "tbd",
+      "accept": true,
+      "family": "f4-display",
+      "caption": "画布",
+      "doc": "09-widgets/f4-canvas.md",
+      "order": "TBD",
+      "fields": [
+        {
+          "NAME": "Locked",
+          "CAPTION": "锁定",
+          "CTYPE": "bool",
+          "XML": "./Locked",
+          "REQUIRED": true,
+          "VALUE": false,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Name",
+          "CAPTION": "名称",
+          "CTYPE": "text",
+          "XML": "./Name",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "ID",
+          "CAPTION": "ID",
+          "CTYPE": "number",
+          "XML": "./ID",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "X",
+          "CAPTION": "X",
+          "CTYPE": "number",
+          "XML": "./X",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Y",
+          "CAPTION": "Y",
+          "CTYPE": "number",
+          "XML": "./Y",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Width",
+          "CAPTION": "宽度",
+          "CTYPE": "number",
+          "XML": "./Width",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Height",
+          "CAPTION": "高度",
+          "CTYPE": "number",
+          "XML": "./Height",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Addr",
+          "CAPTION": "地址",
+          "CTYPE": "number",
+          "XML": "./Addr",
+          "STATUS": "schema",
+          "GROUP": "数据"
+        }
+      ]
+    },
+    "Image": {
+      "status": "verified",
+      "accept": true,
+      "family": "f4-display",
+      "caption": "静态图片",
+      "doc": "09-widgets/f4-image.md",
+      "order": "Locked,Name,ID,X,Y,Width,Height,File",
+      "fields": [
+        {
+          "NAME": "Locked",
+          "CAPTION": "锁定",
+          "CTYPE": "bool",
+          "XML": "./Locked",
+          "REQUIRED": true,
+          "VALUE": false,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Name",
+          "CAPTION": "名称",
+          "CTYPE": "text",
+          "XML": "./Name",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "ID",
+          "CAPTION": "ID",
+          "CTYPE": "number",
+          "XML": "./ID",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "X",
+          "CAPTION": "X",
+          "CTYPE": "number",
+          "XML": "./X",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Y",
+          "CAPTION": "Y",
+          "CTYPE": "number",
+          "XML": "./Y",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Width",
+          "CAPTION": "宽度",
+          "CTYPE": "number",
+          "XML": "./Width",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Height",
+          "CAPTION": "高度",
+          "CTYPE": "number",
+          "XML": "./Height",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "File",
+          "CAPTION": "图片",
+          "CTYPE": "image-ref",
+          "XML": "./File",
+          "STATUS": "verified",
+          "GROUP": "外观",
+          "DESC": "结构：<ID>/<Checked>/<Src>；可为空 <File />"
+        }
+      ]
+    },
+    "ImageDyn": {
+      "status": "verified",
+      "accept": true,
+      "family": "f4-display",
+      "caption": "动态图片",
+      "doc": "09-widgets/f4-imagedyn.md",
+      "order": "Locked,Name,ID,X,Y,Width,Height,Reg,IDBase",
+      "fields": [
+        {
+          "NAME": "Locked",
+          "CAPTION": "锁定",
+          "CTYPE": "bool",
+          "XML": "./Locked",
+          "REQUIRED": true,
+          "VALUE": false,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Name",
+          "CAPTION": "名称",
+          "CTYPE": "text",
+          "XML": "./Name",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "ID",
+          "CAPTION": "ID",
+          "CTYPE": "number",
+          "XML": "./ID",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "X",
+          "CAPTION": "X",
+          "CTYPE": "number",
+          "XML": "./X",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Y",
+          "CAPTION": "Y",
+          "CTYPE": "number",
+          "XML": "./Y",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Width",
+          "CAPTION": "宽度",
+          "CTYPE": "number",
+          "XML": "./Width",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Height",
+          "CAPTION": "高度",
+          "CTYPE": "number",
+          "XML": "./Height",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Reg",
+          "CAPTION": "寄存器",
+          "CTYPE": "register-ref",
+          "XML": "./Reg",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "数据"
+        },
+        {
+          "NAME": "IDBase",
+          "CAPTION": "图像ID基址",
+          "CTYPE": "number",
+          "XML": "./IDBase",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "数据"
+        }
+      ]
+    },
+    "ImageSwipe": {
+      "status": "tbd",
+      "accept": true,
+      "family": "f4-display",
+      "caption": "滑动图片",
+      "doc": "09-widgets/f4-imageswipe.md",
+      "order": "TBD",
+      "fields": [
+        {
+          "NAME": "Locked",
+          "CAPTION": "锁定",
+          "CTYPE": "bool",
+          "XML": "./Locked",
+          "REQUIRED": true,
+          "VALUE": false,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Name",
+          "CAPTION": "名称",
+          "CTYPE": "text",
+          "XML": "./Name",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "ID",
+          "CAPTION": "ID",
+          "CTYPE": "number",
+          "XML": "./ID",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "X",
+          "CAPTION": "X",
+          "CTYPE": "number",
+          "XML": "./X",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Y",
+          "CAPTION": "Y",
+          "CTYPE": "number",
+          "XML": "./Y",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Width",
+          "CAPTION": "宽度",
+          "CTYPE": "number",
+          "XML": "./Width",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Height",
+          "CAPTION": "高度",
+          "CTYPE": "number",
+          "XML": "./Height",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Reg",
+          "CAPTION": "寄存器",
+          "CTYPE": "register-ref",
+          "XML": "./Reg",
+          "REQUIRED": true,
+          "STATUS": "schema",
+          "GROUP": "数据"
+        },
+        {
+          "NAME": "IDBase",
+          "CAPTION": "图像ID基址",
+          "CTYPE": "number",
+          "XML": "./IDBase",
+          "STATUS": "schema",
+          "GROUP": "数据"
+        },
+        {
+          "NAME": "SwipeMode",
+          "CAPTION": "滑动方向",
+          "CTYPE": "enum",
+          "XML": "./SwipeMode",
+          "OPTIONS": [
+            "Horz",
+            "Vert"
+          ],
+          "STATUS": "schema",
+          "GROUP": "外观"
+        },
+        {
+          "NAME": "Distance",
+          "CAPTION": "滑动距离",
+          "CTYPE": "number",
+          "XML": "./Distance",
+          "STATUS": "schema",
+          "GROUP": "外观"
+        }
+      ]
+    },
+    "Pointer": {
+      "status": "verified",
+      "accept": true,
+      "family": "f4-display",
+      "caption": "指针/仪表",
+      "doc": "09-widgets/f4-pointer.md",
+      "order": "Locked,Name,ID,X,Y,Width,Height,Reg,PointerWidth,PointerHeight,PointerLocationX,PointerLocationY,PointerRotationX,PointerRotationY,Step,MinAngle,MaxAngle,PointerImage",
+      "fields": [
+        {
+          "NAME": "Locked",
+          "CAPTION": "锁定",
+          "CTYPE": "bool",
+          "XML": "./Locked",
+          "REQUIRED": true,
+          "VALUE": false,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Name",
+          "CAPTION": "名称",
+          "CTYPE": "text",
+          "XML": "./Name",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "ID",
+          "CAPTION": "ID",
+          "CTYPE": "number",
+          "XML": "./ID",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "X",
+          "CAPTION": "X",
+          "CTYPE": "number",
+          "XML": "./X",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Y",
+          "CAPTION": "Y",
+          "CTYPE": "number",
+          "XML": "./Y",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Width",
+          "CAPTION": "宽度",
+          "CTYPE": "number",
+          "XML": "./Width",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Height",
+          "CAPTION": "高度",
+          "CTYPE": "number",
+          "XML": "./Height",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Reg",
+          "CAPTION": "寄存器",
+          "CTYPE": "register-ref",
+          "XML": "./Reg",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "数据"
+        },
+        {
+          "NAME": "PointerWidth",
+          "CAPTION": "指针宽度",
+          "CTYPE": "number",
+          "XML": "./PointerWidth",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "指针"
+        },
+        {
+          "NAME": "PointerHeight",
+          "CAPTION": "指针高度",
+          "CTYPE": "number",
+          "XML": "./PointerHeight",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "指针"
+        },
+        {
+          "NAME": "PointerLocationX",
+          "CAPTION": "指针位置X",
+          "CTYPE": "number",
+          "XML": "./PointerLocationX",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "指针"
+        },
+        {
+          "NAME": "PointerLocationY",
+          "CAPTION": "指针位置Y",
+          "CTYPE": "number",
+          "XML": "./PointerLocationY",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "指针"
+        },
+        {
+          "NAME": "PointerRotationX",
+          "CAPTION": "旋转中心X",
+          "CTYPE": "number",
+          "XML": "./PointerRotationX",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "指针"
+        },
+        {
+          "NAME": "PointerRotationY",
+          "CAPTION": "旋转中心Y",
+          "CTYPE": "number",
+          "XML": "./PointerRotationY",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "指针"
+        },
+        {
+          "NAME": "Step",
+          "CAPTION": "步进",
+          "CTYPE": "decimal",
+          "XML": "./Step",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "指针"
+        },
+        {
+          "NAME": "MinAngle",
+          "CAPTION": "最小角度",
+          "CTYPE": "decimal",
+          "XML": "./MinAngle",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "指针"
+        },
+        {
+          "NAME": "MaxAngle",
+          "CAPTION": "最大角度",
+          "CTYPE": "decimal",
+          "XML": "./MaxAngle",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "指针"
+        },
+        {
+          "NAME": "PointerImage",
+          "CAPTION": "指针图像",
+          "CTYPE": "image-ref",
+          "XML": "./PointerImage",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "外观"
+        }
+      ]
+    },
+    "Progress": {
+      "status": "verified",
+      "accept": true,
+      "family": "f4-display",
+      "caption": "进度条",
+      "doc": "09-widgets/f4-progress.md",
+      "order": "Locked,Name,ID,X,Y,Width,Height,Reg,Direction,FgMode,FgColor,BkMode,BkColor,Text",
+      "fields": [
+        {
+          "NAME": "Locked",
+          "CAPTION": "锁定",
+          "CTYPE": "bool",
+          "XML": "./Locked",
+          "REQUIRED": true,
+          "VALUE": false,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Name",
+          "CAPTION": "名称",
+          "CTYPE": "text",
+          "XML": "./Name",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "ID",
+          "CAPTION": "ID",
+          "CTYPE": "number",
+          "XML": "./ID",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "X",
+          "CAPTION": "X",
+          "CTYPE": "number",
+          "XML": "./X",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Y",
+          "CAPTION": "Y",
+          "CTYPE": "number",
+          "XML": "./Y",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Width",
+          "CAPTION": "宽度",
+          "CTYPE": "number",
+          "XML": "./Width",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Height",
+          "CAPTION": "高度",
+          "CTYPE": "number",
+          "XML": "./Height",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Reg",
+          "CAPTION": "寄存器",
+          "CTYPE": "register-ref",
+          "XML": "./Reg",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "数据"
+        },
+        {
+          "NAME": "Direction",
+          "CAPTION": "方向",
+          "CTYPE": "enum",
+          "XML": "./Direction",
+          "OPTIONS": [
+            "L2R",
+            "R2L",
+            "T2B",
+            "B2T"
+          ],
+          "VALUE": "L2R",
+          "STATUS": "verified",
+          "GROUP": "外观"
+        },
+        {
+          "NAME": "FgMode",
+          "CAPTION": "前景模式",
+          "CTYPE": "number",
+          "XML": "./FgMode",
+          "VALUE": 1,
+          "STATUS": "verified",
+          "GROUP": "外观"
+        },
+        {
+          "NAME": "FgColor",
+          "CAPTION": "前景色",
+          "CTYPE": "color",
+          "XML": "./FgColor",
+          "VALUE": "0xFF00FF00",
+          "STATUS": "verified",
+          "GROUP": "外观"
+        },
+        {
+          "NAME": "BkMode",
+          "CAPTION": "背景模式",
+          "CTYPE": "number",
+          "XML": "./BkMode",
+          "VALUE": 0,
+          "STATUS": "verified",
+          "GROUP": "背景",
+          "DESC": "样本 0/1；与文本 BkMode 枚举不同"
+        },
+        {
+          "NAME": "BkColor",
+          "CAPTION": "背景色",
+          "CTYPE": "color",
+          "XML": "./BkColor",
+          "STATUS": "verified",
+          "GROUP": "背景"
+        },
+        {
+          "NAME": "Text",
+          "CAPTION": "文本",
+          "CTYPE": "struct",
+          "XML": "./Text",
+          "STATUS": "verified",
+          "GROUP": "文本",
+          "DESC": "PercentMode,ShowPercent,Precision,Font,Color,Pos；可为空"
+        }
+      ]
+    },
+    "Slider": {
+      "status": "tbd",
+      "accept": true,
+      "family": "f4-display",
+      "caption": "滑块",
+      "doc": "09-widgets/f4-slider.md",
+      "order": "TBD",
+      "fields": [
+        {
+          "NAME": "Locked",
+          "CAPTION": "锁定",
+          "CTYPE": "bool",
+          "XML": "./Locked",
+          "REQUIRED": true,
+          "VALUE": false,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Name",
+          "CAPTION": "名称",
+          "CTYPE": "text",
+          "XML": "./Name",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "ID",
+          "CAPTION": "ID",
+          "CTYPE": "number",
+          "XML": "./ID",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "X",
+          "CAPTION": "X",
+          "CTYPE": "number",
+          "XML": "./X",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Y",
+          "CAPTION": "Y",
+          "CTYPE": "number",
+          "XML": "./Y",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Width",
+          "CAPTION": "宽度",
+          "CTYPE": "number",
+          "XML": "./Width",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Height",
+          "CAPTION": "高度",
+          "CTYPE": "number",
+          "XML": "./Height",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "RegPos",
+          "CAPTION": "位置寄存器",
+          "CTYPE": "register-ref",
+          "XML": "./RegPos",
+          "REQUIRED": true,
+          "STATUS": "schema",
+          "GROUP": "数据"
+        },
+        {
+          "NAME": "Steps",
+          "CAPTION": "步数",
+          "CTYPE": "number",
+          "XML": "./Steps",
+          "STATUS": "schema",
+          "GROUP": "数据"
+        },
+        {
+          "NAME": "Horz",
+          "CAPTION": "水平",
+          "CTYPE": "bool",
+          "XML": "./Horz",
+          "STATUS": "schema",
+          "GROUP": "外观"
+        },
+        {
+          "NAME": "Touch",
+          "CAPTION": "触摸",
+          "CTYPE": "enum",
+          "XML": "./Touch",
+          "OPTIONS": [
+            "thumb",
+            "disabled"
+          ],
+          "STATUS": "schema",
+          "GROUP": "触摸"
+        },
+        {
+          "NAME": "Notification",
+          "CAPTION": "通知",
+          "CTYPE": "enum",
+          "XML": "./Notification",
+          "OPTIONS": [
+            "dragmove",
+            "dragover",
+            "thumb",
+            "disabled"
+          ],
+          "STATUS": "schema",
+          "GROUP": "触摸"
+        },
+        {
+          "NAME": "Bk",
+          "CAPTION": "背景",
+          "CTYPE": "struct",
+          "XML": "./Bk",
+          "STATUS": "schema",
+          "GROUP": "外观",
+          "DESC": "Mode(1|2),Color,Image"
+        },
+        {
+          "NAME": "Thumb",
+          "CAPTION": "滑块",
+          "CTYPE": "struct",
+          "XML": "./Thumb",
+          "STATUS": "schema",
+          "GROUP": "外观",
+          "DESC": "x,y,Width,Height,Image"
+        },
+        {
+          "NAME": "Ticks",
+          "CAPTION": "刻度",
+          "CTYPE": "struct",
+          "XML": "./Ticks",
+          "STATUS": "schema",
+          "GROUP": "外观",
+          "DESC": "Type(direction|rb|both|disabled),Distance,Color,ShowNum,Font"
+        }
+      ]
+    },
+    "TrendChart": {
+      "status": "verified",
+      "accept": true,
+      "family": "f4-display",
+      "caption": "趋势图",
+      "doc": "09-widgets/f4-trendchart.md",
+      "order": "Locked,Name,ID,X,Y,Width,Height,Direction,SampleDepth,SampleCount,RegChannelSel,Channels",
+      "fields": [
+        {
+          "NAME": "Locked",
+          "CAPTION": "锁定",
+          "CTYPE": "bool",
+          "XML": "./Locked",
+          "REQUIRED": true,
+          "VALUE": false,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Name",
+          "CAPTION": "名称",
+          "CTYPE": "text",
+          "XML": "./Name",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "ID",
+          "CAPTION": "ID",
+          "CTYPE": "number",
+          "XML": "./ID",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "X",
+          "CAPTION": "X",
+          "CTYPE": "number",
+          "XML": "./X",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Y",
+          "CAPTION": "Y",
+          "CTYPE": "number",
+          "XML": "./Y",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Width",
+          "CAPTION": "宽度",
+          "CTYPE": "number",
+          "XML": "./Width",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Height",
+          "CAPTION": "高度",
+          "CTYPE": "number",
+          "XML": "./Height",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Direction",
+          "CAPTION": "方向",
+          "CTYPE": "enum",
+          "XML": "./Direction",
+          "OPTIONS": [
+            "L2R",
+            "R2L",
+            "T2B",
+            "B2T"
+          ],
+          "VALUE": "L2R",
+          "STATUS": "verified",
+          "GROUP": "曲线"
+        },
+        {
+          "NAME": "SampleDepth",
+          "CAPTION": "采样深度",
+          "CTYPE": "number",
+          "XML": "./SampleDepth",
+          "VALUE": 16,
+          "STATUS": "verified",
+          "GROUP": "曲线"
+        },
+        {
+          "NAME": "SampleCount",
+          "CAPTION": "采样点数",
+          "CTYPE": "number",
+          "XML": "./SampleCount",
+          "VALUE": 300,
+          "STATUS": "verified",
+          "GROUP": "曲线"
+        },
+        {
+          "NAME": "RegChannelSel",
+          "CAPTION": "通道选择寄存器",
+          "CTYPE": "register-ref",
+          "XML": "./RegChannelSel",
+          "VALUE": -1,
+          "STATUS": "verified",
+          "GROUP": "数据"
+        },
+        {
+          "NAME": "Channels",
+          "CAPTION": "通道列表",
+          "CTYPE": "struct",
+          "XML": "./Channels",
+          "STATUS": "verified",
+          "GROUP": "通道",
+          "DESC": "Channels/Channel*: id,Color,RegOffsetX,RegOffsetY,RegMultiplierX,RegMultiplierY"
+        }
+      ]
+    },
+    "Timer1": {
+      "status": "verified",
+      "accept": true,
+      "family": "f4-display",
+      "caption": "定时器",
+      "doc": "09-widgets/f4-timer1.md",
+      "order": "Locked,Name,ID,X,Y,Width,Height,Reg,Interval,Loop,Wrap,Value,Disabled",
+      "fields": [
+        {
+          "NAME": "Locked",
+          "CAPTION": "锁定",
+          "CTYPE": "bool",
+          "XML": "./Locked",
+          "REQUIRED": true,
+          "VALUE": false,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Name",
+          "CAPTION": "名称",
+          "CTYPE": "text",
+          "XML": "./Name",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "ID",
+          "CAPTION": "ID",
+          "CTYPE": "number",
+          "XML": "./ID",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "X",
+          "CAPTION": "X",
+          "CTYPE": "number",
+          "XML": "./X",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Y",
+          "CAPTION": "Y",
+          "CTYPE": "number",
+          "XML": "./Y",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Width",
+          "CAPTION": "宽度",
+          "CTYPE": "number",
+          "XML": "./Width",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Height",
+          "CAPTION": "高度",
+          "CTYPE": "number",
+          "XML": "./Height",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "控件参数"
+        },
+        {
+          "NAME": "Reg",
+          "CAPTION": "寄存器",
+          "CTYPE": "register-ref",
+          "XML": "./Reg",
+          "REQUIRED": true,
+          "STATUS": "verified",
+          "GROUP": "数据"
+        },
+        {
+          "NAME": "Interval",
+          "CAPTION": "间隔",
+          "CTYPE": "number",
+          "XML": "./Interval",
+          "REQUIRED": true,
+          "VALUE": 1000,
+          "STATUS": "verified",
+          "GROUP": "数据"
+        },
+        {
+          "NAME": "Loop",
+          "CAPTION": "循环",
+          "CTYPE": "number",
+          "XML": "./Loop",
+          "VALUE": -1,
+          "STATUS": "verified",
+          "GROUP": "数据"
+        },
+        {
+          "NAME": "Wrap",
+          "CAPTION": "回绕",
+          "CTYPE": "bool",
+          "XML": "./Wrap",
+          "VALUE": true,
+          "STATUS": "verified",
+          "GROUP": "数据"
+        },
+        {
+          "NAME": "Value",
+          "CAPTION": "值",
+          "CTYPE": "number",
+          "XML": "./Value",
+          "VALUE": "+1",
+          "STATUS": "verified",
+          "GROUP": "数据",
+          "DESC": "样本含 +1、1、-17"
+        },
+        {
+          "NAME": "Disabled",
+          "CAPTION": "禁用",
+          "CTYPE": "bool",
+          "XML": "./Disabled",
+          "VALUE": false,
+          "STATUS": "verified",
+          "GROUP": "数据"
+        }
+      ]
+    },
+    "Animation": {
+      "status": "tbd",
+      "accept": false,
+      "family": "f5-unsupported",
+      "caption": "动画",
+      "doc": "09-widgets/f5-animation.md",
+      "order": "TBD",
+      "fields": []
+    },
+    "Touch": {
+      "status": "tbd",
+      "accept": false,
+      "family": "f5-unsupported",
+      "caption": "触摸",
+      "doc": "09-widgets/f5-touch.md",
+      "order": "TBD",
+      "fields": []
+    }
+  }
+}

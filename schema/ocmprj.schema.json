@@ -1,0 +1,145 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://ocm.local/schema/ocmprj.schema.json",
+  "title": "Visual OCM .ocmprj structure descriptor (XML -> JSON view)",
+  "description": "Not a JSON instance schema of the XML file; a machine-readable description of the required XML structure/order. See also ocmprj.xsd for XSD validation. Constraint ids refer to 03-constraints.md.",
+  "type": "object",
+  "required": ["Project"],
+  "properties": {
+    "Project": {
+      "type": "object",
+      "required": ["@VerMinor", "@VerMajor", "@Target", "Settings", "Pages"],
+      "properties": {
+        "@VerMinor": { "const": "5", "description": "[C-204]" },
+        "@VerMajor": { "const": "3", "description": "[C-204]" },
+        "@Target": { "type": "string", "description": "Must exist in models/*.xml [C-201]" },
+        "Settings": {
+          "type": "object",
+          "required": ["Rotation", "Name", "StartupPage", "JpegQuality", "JpegMinLength", "Grid"],
+          "order": ["Rotation", "Name", "StartupPage", "JpegQuality", "JpegMinLength", "Grid"],
+          "properties": {
+            "Rotation": { "type": "integer", "default": 0, "description": "[C-302] only 0 verified" },
+            "Name": { "type": "string" },
+            "StartupPage": { "type": "integer", "description": "[C-303] valid page ID or -1" },
+            "JpegQuality": { "type": "integer", "default": 85, "description": "[C-304] range TBD" },
+            "JpegMinLength": { "type": "integer", "default": 3000, "description": "[C-304] range TBD" },
+            "Grid": {
+              "type": "object",
+              "required": ["Color", "Width", "Height"],
+              "order": ["Color", "Width", "Height"],
+              "properties": {
+                "Color": { "type": "string", "pattern": "^0x[0-9A-Fa-f]{8}$" },
+                "Width": { "type": "integer", "minimum": 1 },
+                "Height": { "type": "integer", "minimum": 1 }
+              }
+            }
+          }
+        },
+        "Pages": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["Page"],
+            "properties": {
+              "Page": {
+                "type": "object",
+                "required": ["Prop", "Items"],
+                "properties": {
+                  "Prop": {
+                    "type": "object",
+                    "required": ["ID", "DefaultItem", "LCID", "Name", "Bk"],
+                    "order": ["ID", "DefaultItem", "LCID", "Name", "Bk", "OnShow?", "OnHide?"],
+                    "properties": {
+                      "ID": { "type": "integer", "description": "unique among pages [C-401]" },
+                      "DefaultItem": { "type": "integer", "default": -1 },
+                      "LCID": { "type": "string", "pattern": "^0[xX][0-9A-Fa-f]+$" },
+                      "Name": { "type": "string" },
+                      "Bk": { "type": "object", "required": ["Color"], "properties": { "Color": { "type": "string", "pattern": "^0x[0-9A-Fa-f]{8}$" }, "Image": { "type": "object", "description": "unverified [D-02]" } } },
+                      "OnShow": { "$ref": "#/definitions/UserData" },
+                      "OnHide": { "$ref": "#/definitions/UserData" }
+                    }
+                  },
+                  "Items": {
+                    "type": "object",
+                    "properties": {
+                      "Item": { "type": "array", "items": { "$ref": "#/definitions/Item" } }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "Keyboards": { "type": "object", "description": "See 12-keyboards-menus.md" },
+        "Menus": { "type": "object", "description": "See 12-keyboards-menus.md" },
+        "Regs": {
+          "type": "object",
+          "properties": {
+            "Reg": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["Addr", "Readable", "Writable", "Notify", "Type", "Ini"],
+                "order": ["Addr", "Name", "Comment", "Readable", "Writable", "Notify", "Type", "Min", "Max", "Ini", "LCID"],
+                "properties": {
+                  "Addr": { "type": "integer" },
+                  "Name": { "type": "string" },
+                  "Comment": { "type": "string" },
+                  "Readable": { "type": "boolean" },
+                  "Writable": { "type": "boolean" },
+                  "Notify": { "type": "boolean" },
+                  "Type": { "type": "string", "enum": ["U8", "U16", "STR"] },
+                  "Min": { "type": "integer" },
+                  "Max": { "type": "integer" },
+                  "Ini": { "type": "string" },
+                  "LCID": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "Images": {
+          "type": "object",
+          "properties": {
+            "Image": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["ID", "Checked", "Src", "Width", "Height"],
+                "order": ["ID", "Checked", "Src", "Width", "Height"],
+                "properties": {
+                  "ID": { "type": "integer" },
+                  "Checked": { "type": "boolean" },
+                  "Src": { "type": "string" },
+                  "Width": { "type": "integer", "minimum": 1 },
+                  "Height": { "type": "integer", "minimum": 1 }
+                }
+              }
+            }
+          }
+        }
+      },
+      "order": ["Settings", "Pages", "Keyboards?", "Menus?", "Regs?", "Images?"]
+    }
+  },
+  "definitions": {
+    "Item": {
+      "type": "object",
+      "required": ["@Type"],
+      "properties": {
+        "@Type": { "type": "string", "description": "One of 32 accepted types; see 08-widgets-common.md [C-501]" }
+      },
+      "additionalProperties": true,
+      "description": "Fields depend on @Type; see templates in ocm-knowledge.json and docs in 09-widgets/."
+    },
+    "UserData": {
+      "type": "object",
+      "required": ["Type", "Data"],
+      "properties": {
+        "Type": { "type": "string", "enum": ["Unk", "Bin", "Serial", "Script", "Static"] },
+        "Data": { "type": "string" }
+      }
+    }
+  }
+}
