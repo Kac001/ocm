@@ -106,7 +106,19 @@
 <BkColor>0xFF000000</BkColor>  <!-- 仅 BkMode=Color 时样本出现 -->
 ```
 
-`Align` 样本枚举：`TopLeft`、`TopCenter`、`TopRight`；完整 9 值（含 `Middle*`/`Bottom*`/`Center`）来自 schema，可按需使用（需实测）。
+`Align` 样本枚举（顶层文本类）：`TopLeft`、`TopCenter`、`TopRight`；完整 9 值来自 schema，但生成时**只用样本已验证的 `Top*` 三值**，除非用户明确要求并验证。
+
+**`[C-515]` 对齐方式必填规则**：所有带 `Align` 的控件与 `LookAndFeel/*/Text/Effect/Align` **必须写非空合法值**，不能省略。选择依据：
+
+| 场景 | 控件/字段 | 推荐值 |
+|---|---|---|
+| 普通标签、说明文字、多行文本 | `Text`/`Input` 顶层 `Align` | `TopLeft` |
+| 卡片/面板标题、居中提示 | `Text` 顶层 `Align` | `TopCenter` |
+| 顶栏时间、右侧状态/右对齐数值 | `Clock`/`Text`/`Input` | `TopRight` |
+| 数值输入框（居中显示） | `Input` 顶层 `Align` | `TopCenter` |
+| 普通按钮文字 | `LookAndFeel/*/Text/Effect/Align` | `Center` |
+| 菜单/列表项文字 | `LookAndFeel/*/Text/Effect/Align` | `MiddleLeft`（样本出现） |
+| 无法判断的兜底 | 文本 / 输入 / 按钮 | `TopLeft` / `TopCenter` / `Center` |
 
 `BkMode`：`Trans`（透明）、`Color`（纯色背景）、`Image`（背景图，结构见 `10-images-fonts.md`，样本极少）。
 

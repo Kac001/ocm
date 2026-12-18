@@ -98,6 +98,13 @@
 }
 ```
 
+## 4.1 对齐字段（Align）特别约定
+
+- `Text`、`Input`、`Clock`、`KbInput`、`KbLimits`、`TextScrolling` 的 `Align` 为**必填**，不得为空。
+- 按钮外观 `LookAndFeel/Normal|Pressed/Text/Effect/Align` 若该状态含 `Text`/`Effect`，必须写非空值（普通按钮 `Center`，菜单项 `MiddleLeft`）。
+- 生成器/表单应在 UI 中默认选中：文本 `TopLeft`、输入 `TopCenter`、按钮 `Center`；不允许出现空白下拉。
+- 机器校验应把空 `Align` 视为错误（见 `[C-515]`）。
+
 ## 5. 必填与条件规则
 
 - 公共必填：`Locked`、`Name`、`ID`、`X`、`Y`、`Width`、`Height`（`Line` 例外；`Name` 可为空但元素需存在，`verify` 按样本）。

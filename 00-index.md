@@ -66,6 +66,7 @@
 7. 是否已包含 `config/`（来自 `assets/config/`）、`fonts/`（来自 `assets/fonts/`）、`output/` 空目录，并按 zip 规则打包（`[C-707]`、`[C-807]`、`[C-808]`）？
 7a. 是否默认包含至少 1 张图片并登记 `<Images>`，且所有参数/交互控件都是真实控件而非图片替代（`[C-710]`、`[C-712]`）？
 7b. 是否按 z-order 输出 `<Items>`：交互控件/文字在前、面板/背景在后、全屏背景图最后；没有把 `RoundRect/Rect` 写在按钮/文字前面（`[C-520]`–`[C-523]`）？可运行 `tools/check_zorder.py` 审计。
+7c. 所有带 `Align` 的控件与 `LookAndFeel/*/Text/Effect/Align` 是否写了非空且符合 UI/交互语义的值（`[C-515]`）？可运行 `tools/check_align.py` 审计。
 8. 是否不包含 `tools/`、`preview/` 等非工程内容（`[C-809]`）？
 9. 交付是否包含 `README_generated.md` 的假设清单与未验证项（`[C-106]`）？
 

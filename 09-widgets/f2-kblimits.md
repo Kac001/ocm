@@ -9,7 +9,7 @@
 
 ## 必填字段
 
-`Locked`、`Name`、`ID`、`X`、`Y`、`Width`、`Height`
+`Locked`、`Name`、`ID`、`X`、`Y`、`Width`、`Height`、`Align`
 
 ## 字段表（按 XML 顺序）
 
@@ -27,7 +27,7 @@
 | 10 | `MarginV` | 垂直边距 | `number` | 否 | 0 | - |
 | 11 | `LineGap` | 行间距 | `number` | 否 | 0 | - |
 | 12 | `CharGap` | 字符间距 | `number` | 否 | 0 | - |
-| 13 | `Align` | 对齐 | `enum` | 否 | TopLeft / TopCenter / TopRight / MiddleLeft / Center / MiddleRight / BottomLeft / BottomCenter / BottomRight | - |
+| 13 | `Align` | 对齐 | `enum` | 是 | TopLeft / TopCenter / TopRight | 必填非空；按 UI/交互选择（C-515） |
 | 14 | `BkMode` | 背景模式 | `enum` | 否 | Trans / Color / Image | - |
 | 15 | `Color` | 颜色 | `color` | 否 | 0xFF000000 | - |
 | 16 | `BkColor` | 背景色 | `color` | 否 | - | 条件: BkMode=Color |

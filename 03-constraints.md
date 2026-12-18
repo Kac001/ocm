@@ -68,6 +68,13 @@
 - **[C-512]** `LookAndFeel` 可为自闭合 `<LookAndFeel />` 或含 `Normal`/`Pressed` 的完整结构；字段顺序按 `08-widgets-common.md`。`样本`
 - **[C-513]** 每个控件的字段仅可使用其自身文档列出的字段（`09-widgets/`）；未见字段标 `TBD`，禁止臆造。`样本/逆向`
 - **[C-514]** 文本类默认 `BkMode=Trans`；`BkMode=Color` 时须提供 `BkColor`（样本一致）。`样本`
+- **[C-515]** **对齐方式必填且不得为空**：所有带 `Align` 字段的控件（`Text`、`Input`、`Clock`、`KbInput`、`KbLimits`、`TextScrolling`）以及按钮 `LookAndFeel/*/Text/Effect/Align` 必须写出合法的非空值；不得省略、不得留空。按 UI/交互语义选择：
+  - 文本框类（控件顶层 `Align`，样本已验证值）：普通标签/说明/多行文本用 `TopLeft`；卡片/面板标题、居中提示用 `TopCenter`；右上角时间/状态/右对齐数值用 `TopRight`。
+  - 输入类 `Input`：数值输入框用 `TopCenter`；左对齐文本输入用 `TopLeft`；右对齐金额/状态用 `TopRight`。
+  - 按钮/菜单外观（`LookAndFeel`）：普通按钮标签用 `Center`；菜单/列表项用 `MiddleLeft`；特殊顶部/底部标签可用 `TopCenter`/`BottomCenter`（样本出现值）；不得留空。
+  - `Clock`：顶栏时间用 `TopRight`（或 `TopCenter`）；不得留空。
+  - `Progress` 的文本位置使用 `<Text><Pos>Center|Follow</Pos></Text>`（不是 `Align`）；若生成 `Text` 子结构则 `Pos` 必须非空。
+  - 无法判断时默认：文本 `TopLeft`、按钮 `Center`、输入 `TopCenter`，并在 `README_generated.md` 记录。`规则/样本`
 - **[C-520]** **z-order 方向（OCM 专属）**：`<Items>` 子元素顺序即绘制与触摸命中的层级——**先写的在上层/前景，后写的在下层/背景**。真实样本中背景图/背景形状通常位于列表末尾；与竞品“后写在上层”相反，禁止照搬竞品方向。`样本`
 - **[C-521]** **图层输出顺序（前景→背景）**：L0 弹窗/报警浮层（人工指定） → L1 交互/动态控件 → L2 `Text`/`Clock` → L3 图标/装饰图片（非全屏 `Image`/`ImageDyn`） → L4 面板/形状（`Rect`/`RoundRect`/`Ellipse`/`Line`） → L5 全屏背景图（必须为该页**最后一项**）。`规则`
   - L1：`Input`、`SpinBtn`、`CheckBtn`、`BitButton`、`LinkBtn`、`MenuBtn`、`MenuItem`、`Slider`、`Pointer`、`Progress`、`Timer1`、`InchingBtn`、`AssignBtn`、`KeyBtn`、`TrendChart`、`Bar`、`BitLamp`、`BitFieldMultiStatusLamp`、`Canvas`、`QRCode`、`TextScrolling`、`ImageSwipe`、`KbInput`、`KbLimits`。
@@ -129,6 +136,6 @@
 
 ## C-95 交付
 
-- **[C-951]** 生成后必须执行机器校验：型号存在、Type 在 32 类内、必填字段齐全、ID 唯一、寄存器引用存在、图片/字体引用存在，`fonts/fonts.xml` 与所有被引用 `.bin` 存在；默认检查 `images/` 至少有 1 张图片且已登记 `<Images>`（`[C-710]`），并确认参数类控件不是图片替代（`[C-712]`）。`规则`
+- **[C-951]** 生成后必须执行机器校验：型号存在、Type 在 32 类内、必填字段齐全、ID 唯一、寄存器引用存在、图片/字体引用存在，`fonts/fonts.xml` 与所有被引用 `.bin` 存在；默认检查 `images/` 至少有 1 张图片且已登记 `<Images>`（`[C-710]`），并确认参数类控件不是图片替代（`[C-712]`）、所有 `Align` 非空且合法（`[C-515]`）。`规则`
 - **[C-952]** 任何“原版完全一致/100% 一样”的表述禁止在未逐项回归前使用；差异见 `21-discrepancies.md`。`规则`
 - **[C-953]** 未经用户明确指令，不得执行 git commit/push；生成物放入独立目录，默认不覆盖仓库源码。`规则`

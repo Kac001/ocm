@@ -9,6 +9,8 @@
 
 > 参数/交互控件约束：必须使用本真实控件，不得用图片代替（`[C-712]`）。
 
+> 对齐约束：`LookAndFeel/Normal|Pressed/Text/Effect/Align` 若存在 Text/Effect，必须写非空值（普通按钮 `Center`，菜单项 `MiddleLeft`；`[C-515]`）。
+
 相关差异/未验证项：[D-04]（见 `21-discrepancies.md`）。
 
 ## 必填字段
@@ -30,7 +32,7 @@
 | 9 | `Ctrl` | 链接控制 | `number` | 是 | - | - |
 | 10 | `Target` | 链接目标 | `page-ref` | 是 | - | - |
 | 11 | `Data` | 数据 | `userdata` | 否 | - | Bin: 父文本紧凑HEX + <Type>Bin</Type> + <Data>空格HEX</Data> |
-| 12 | `LookAndFeel` | 外观 | `struct` | 否 | - | 可选；可为空 <LookAndFeel />；含 Normal/Pressed → Image(image-ref) + Text{Label,Padding{Left,Top,Right,Bottom},Effect(Class=".solid"){Vertical,RightToLeft,Align,Font{Size,Style,Unit,Family},Color}} |
+| 12 | `LookAndFeel` | 外观 | `struct` | 否 | - | 可选；可为空 <LookAndFeel />；含 Normal/Pressed → Image(image-ref) + Text{Label,Padding{Left,Top,Right,Bottom},Effect(Class=".solid"){Vertical,RightToLeft,Align(必填非空),Font{Size,Style,Unit,Family},Color}}；按钮标签 Align=Center，菜单项 MiddleLeft |
 
 ## XML 字段顺序
 

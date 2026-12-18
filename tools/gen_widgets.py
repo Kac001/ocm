@@ -51,7 +51,7 @@ def text_fields(with_text=True):
         F('MarginV','垂直边距','number',value=0,group=g),
         F('LineGap','行间距','number',value=0,group=g),
         F('CharGap','字符间距','number',value=0,group=g),
-        F('Align','对齐','enum',options=ALIGN9,value='TopLeft',group=g),
+        F('Align','对齐','enum',options=['TopLeft','TopCenter','TopRight'],value='TopLeft',req=True,group=g,desc='必填非空；按 UI/交互选择（C-515）'),
         F('BkMode','背景模式','enum',options=['Trans','Color','Image'],value='Trans',group='背景'),
         F('Color','颜色','color',value='0xFF000000',group=g),
     ]
@@ -70,7 +70,7 @@ def bk_extra():
 def lookfeel(status='verified'):
     g = '外观'
     return [F('LookAndFeel','外观','struct',group=g,status=status,
-              desc='可选；可为空 <LookAndFeel />；含 Normal/Pressed → Image(image-ref) + Text{Label,Padding{Left,Top,Right,Bottom},Effect(Class=".solid"){Vertical,RightToLeft,Align,Font{Size,Style,Unit,Family},Color}}')]
+              desc='可选；可为空 <LookAndFeel />；含 Normal/Pressed → Image(image-ref) + Text{Label,Padding{Left,Top,Right,Bottom},Effect(Class=".solid"){Vertical,RightToLeft,Align(必填非空),Font{Size,Style,Unit,Family},Color}}；按钮标签 Align=Center，菜单项 MiddleLeft')]
 
 PARAM_TYPES = {'Input','SpinBtn','CheckBtn','BitButton','Slider','Progress','Timer1','InchingBtn','AssignBtn','KeyBtn','LinkBtn','MenuBtn','MenuItem'}
 
@@ -483,6 +483,22 @@ knowledge['zOrder']=OrderedDict([
     ]),
     ('constraints',['C-520','C-521','C-522','C-523']),
 ])
+knowledge['alignmentPolicy']=OrderedDict([
+    ('required',True),
+    ('constraint','C-515'),
+    ('topLevelTypes',['Text','Input','Clock','KbInput','KbLimits','TextScrolling']),
+    ('topLevelAllowed',['TopLeft','TopCenter','TopRight']),
+    ('lookAndFeelTypes',['AssignBtn','BitButton','CheckBtn','InchingBtn','KeyBtn','LinkBtn','MenuBtn','MenuItem','SpinBtn']),
+    ('lookAndFeelAllowed',['Center','MiddleLeft','TopCenter','BottomCenter','TopLeft','TopRight','MiddleCenter','BottomLeft','BottomRight']),
+    ('guidance',{
+        'Text':{'default':'TopLeft','label':'TopLeft','title':'TopCenter','rightStatus':'TopRight'},
+        'Input':{'default':'TopCenter','number':'TopCenter','text':'TopLeft','rightAligned':'TopRight'},
+        'Clock':{'default':'TopRight'},
+        'LookAndFeel':{'button':'Center','menuItem':'MiddleLeft','fallback':'Center'},
+        'Progress':{'textPos':'Center|Follow (non-empty if Text present)'}
+    }),
+    ('allowEmpty',False),
+])
 knowledge['templates']=templates
 
 with open(os.path.join(ROOT,'ocm-knowledge.json'),'w',encoding='utf-8') as f:
@@ -517,6 +533,9 @@ for t,w in WIDGETS.items():
     lines.append('')
     if t in PARAM_TYPES:
         lines.append('> 参数/交互控件约束：必须使用本真实控件，不得用图片代替（`[C-712]`）。')
+        lines.append('')
+    if any(f['NAME']=='LookAndFeel' for f in w['fields']):
+        lines.append('> 对齐约束：`LookAndFeel/Normal|Pressed/Text/Effect/Align` 若存在 Text/Effect，必须写非空值（普通按钮 `Center`，菜单项 `MiddleLeft`；`[C-515]`）。')
         lines.append('')
     if w['constraints']:
         lines.append('相关差异/未验证项：' + '、'.join('[%s]'%c for c in w['constraints']) + '（见 `21-discrepancies.md`）。')
