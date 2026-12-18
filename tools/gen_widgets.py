@@ -46,7 +46,7 @@ ALIGN_CN = {'TopLeft':'左上','TopCenter':'中上','TopRight':'右上','MiddleL
 def text_fields(with_text=True):
     g = '文本'
     fs = [
-        F('Font','字体','font-ref',value=16,group=g),
+        F('Font','字体','font-ref',value=16,req=True,group=g,desc='必须引用 fonts.xml 中 Checked=true 的字体 ID（C-518）'),
         F('MarginH','水平边距','number',value=0,group=g),
         F('MarginV','垂直边距','number',value=0,group=g),
         F('LineGap','行间距','number',value=0,group=g),
@@ -149,7 +149,7 @@ W('AssignBtn','f3-button','赋值按钮','f3-assignbtn.md',desc='点击时把静
     F('SrcStatic','静态值','text',status='schema',cond='SrcType=Static',group='数据'),
   ]+lookfeel(),
   order='Locked,Name,ID,X,Y,Width,Height,Reg,SrcType,SrcInput,SrcReg,SrcStatic,LookAndFeel',
-  notes=['样本中 SrcType=Input 时只出现 SrcInput；SrcReg/SrcStatic 来自 pcl/schema，使用前需实测（D-07）。'])
+  notes=['样本中 SrcType=Input 时只出现 SrcInput；SrcReg/SrcStatic 来自 pcl/schema，使用前需实测（D-07）。','SrcStatic 必须匹配目标寄存器类型（数值寄存器写整数；C-516）。'])
 W('BitButton','f3-button','位按钮','f3-bitbutton.md',desc='点击翻转/设置寄存器中指定位（Mask）。',
   fields=base()+[F('Type','类型','number',value=2,group='数据'),F('Reg','寄存器','register-ref',req=True,group='数据'),F('Mask','位掩码','hex',value='0x1',group='数据')]+lookfeel(),
   order='Locked,Name,ID,X,Y,Width,Height,Type,Reg,Mask,LookAndFeel')
@@ -188,7 +188,7 @@ W('MenuItem','f3-button','菜单项','f3-menuitem.md',desc='菜单内部条目�
     F('SrcReg','源寄存器','register-ref',status='schema',cond='SrcType=Reg',group='数据'),
   ]+lookfeel(),
   order='Locked,Name,ID,X,Y,Width,Height,Reg,SrcType,SrcReg,SrcStatic,LookAndFeel',
-  notes=['样本 MenuItem 使用 Reg + SrcType + SrcStatic。'])
+  notes=['样本 MenuItem 使用 Reg + SrcType + SrcStatic。','SrcStatic 是写入寄存器的值：数值寄存器（U8/U16）必须写整数（如 1/2/3，满足 Min/Max），不能写显示文案；显示文案放 LookAndFeel/*/Text/Label（C-516）。'])
 W('SpinBtn','f3-button','步进按钮','f3-spinbtn.md',desc='点击使寄存器值增加/减少 Delta。',
   fields=base()+[F('Wrap','回绕','bool',value=False,group='数据'),F('Delta','增量','text',value='+1',group='数据',desc='样本出现 2、-2、+1；按字符串写入'),F('Reg','寄存器','register-ref',req=True,group='数据')]+lookfeel(),
   order='Locked,Name,ID,X,Y,Width,Height,Wrap,Delta,Reg,LookAndFeel')
@@ -222,7 +222,7 @@ W('BitFieldMultiStatusLamp','f4-display','位域多状态灯','f4-bitfieldmultis
   ], order='TBD', constraints=['D-06','D-07'])
 W('Canvas','f4-display','画布','f4-canvas.md',status='tbd',desc='画布/曲线绘制区域（样本未出现）。',
   fields=base()+[F('Addr','地址','number',status='schema',group='数据')], order='TBD', constraints=['D-07'])
-W('Image','f4-display','静态图片','f4-image.md',desc='显示一张静态图片；<File> 指向 Images 条目。',
+W('Image','f4-display','静态图片','f4-image.md',desc='显示一张静态图片；<File> 指向图像文件（Src）；File.ID 为独立引用 ID（建议≥8193），不得复用 <Images> 图片库 ID（C-517）。',
   fields=base()+[F('File','图片','image-ref',group='外观',desc='结构：<ID>/<Checked>/<Src>；可为空 <File />')],
   order='Locked,Name,ID,X,Y,Width,Height,File')
 W('ImageDyn','f4-display','动态图片','f4-imagedyn.md',desc='按寄存器值从 IDBase 起的连续图片 ID 中选择显示。',
@@ -358,7 +358,8 @@ knowledge['projectFormat']={'rootTag':'Project','verMajor':'3','verMinor':'5','e
 knowledge['sources']=['3 real .ocmprj samples (T500-5D 82p, jinpeng 20p, monitor 54p)','suite models/*.xml, fonts/, keyboards_pinyin/, configs/helper.ocmfav','reverse engineering of builder.exe/buildext.dll/mfg.exe/firmware.exe/rup.exe']
 knowledge['models']=models
 knowledge['types']=types_meta
-knowledge['registers']={'types':['U8','U16','STR'],'fields':['Addr','Name','Comment','Readable','Writable','Notify','Type','Min','Max','Ini','LCID'],'sysregs_range_sample':'0xFF00-0xFF19','address_note':'sample project regs 0-655; custom regs avoid 0xFF00+ (TBD)'}
+knowledge['registers']={'types':['U8','U16','STR'],'fields':['Addr','Name','Comment','Readable','Writable','Notify','Type','Min','Max','Ini','LCID'],'strRequiresLcid':True,'sysregs_range_sample':'0xFF00-0xFF19','address_note':'sample project regs 0-655; custom regs avoid 0xFF00+ (TBD)'}
+knowledge['staticValueRule']={'constraint':'C-516','numericRegisterTypes':['U8','U16'],'numericMustBeIntegerInRange':True,'displayTextLocation':'LookAndFeel/*/Text/Label'}
 knowledge['protocol']=OrderedDict([
  ('ocmFrame',{'header':'A5 5A','len':'u16 BE = 1 + params.length','body':'cmd(1B) + params','sample':'A5 5A 00 04 82 00 01 05','cmd':{'set_page':'0x80','write_reg':'0x81','query':'0x82','read_reg':'0x83','touch_config':'0x85','curve_data':'0x90'},'crc_ack':'controlled by config/initparams.xml [Comm] CmdCRC/CmdACK/CmdHdr/CmdVarLE'}),
  ('rup',{'frame':'A5 5A | len_be16 | payload | crc16_be','len':'payload.length + 2','crc16':'Modbus poly 0xA001 init 0xFFFF over payload','crc32':'standard CRC32 big-endian','baud':'115200 default (230400/460800/921600)'}),
@@ -411,6 +412,7 @@ if os.path.exists(font_xml):
         if f.findtext('MBCFile'): item['mbcFile']=f.findtext('MBCFile')
         fonts_meta.append(item)
 knowledge['fonts']=OrderedDict([
+    ('useOnlyChecked',True),
     ('assetsPath','assets/fonts/'),
     ('projectPath','fonts/'),
     ('count',len(fonts_meta)),
@@ -465,6 +467,8 @@ knowledge['imagePolicy']=OrderedDict([
     ('forbidTextInImages',True),
     ('themesPath','assets/themes/'),
     ('themesCount',len(theme_files)),
+    ('imageControlFileIdMin',8193),
+    ('fileIdMustNotEqualLibraryId',True),
 ])
 # ---------- z-order metadata ----------
 knowledge['zOrder']=OrderedDict([

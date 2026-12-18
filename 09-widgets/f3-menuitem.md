@@ -118,6 +118,7 @@ Locked,Name,ID,X,Y,Width,Height,Reg,SrcType,SrcReg,SrcStatic,LookAndFeel
 ## 注意
 
 - 样本 MenuItem 使用 Reg + SrcType + SrcStatic。
+- SrcStatic 是写入寄存器的值：数值寄存器（U8/U16）必须写整数（如 1/2/3，满足 Min/Max），不能写显示文案；显示文案放 LookAndFeel/*/Text/Label（C-516）。
 
 ## 关联
 

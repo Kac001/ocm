@@ -84,6 +84,10 @@ if os.path.exists(os.path.join(cfg_dir,'sysregs.xml')):
     except Exception as e:
         err('config assets check failed: %s'%e)
 if not K.get('packaging',{}).get('outputDirRequired'): err('knowledge packaging.outputDirRequired must be true')
+if not K.get('fonts',{}).get('useOnlyChecked'): err('knowledge fonts.useOnlyChecked must be true')
+if not K.get('registers',{}).get('strRequiresLcid'): err('knowledge registers.strRequiresLcid must be true')
+if K.get('imagePolicy',{}).get('imageControlFileIdMin')!=8193: err('knowledge imagePolicy.imageControlFileIdMin must be 8193')
+if not K.get('imagePolicy',{}).get('fileIdMustNotEqualLibraryId'): err('knowledge imagePolicy.fileIdMustNotEqualLibraryId must be true')
 ap=K.get('alignmentPolicy',{})
 if not ap.get('required'): err('knowledge alignmentPolicy.required must be true')
 if ap.get('allowEmpty') is not False: err('knowledge alignmentPolicy.allowEmpty must be false')
@@ -116,7 +120,7 @@ else:
 
 # 4. C-xxx / D-xx references resolve
 constraint_ids=set(re.findall(r'\*\*\[(C-\d+)\]\*\*', open(os.path.join(ROOT,'03-constraints.md'),encoding='utf-8').read()))
-for cid in ('C-515','C-520','C-521','C-522','C-523','C-707','C-710','C-711','C-712','C-713','C-714','C-715','C-807','C-808','C-809'):
+for cid in ('C-515','C-516','C-517','C-518','C-519','C-520','C-521','C-522','C-523','C-707','C-710','C-711','C-712','C-713','C-714','C-715','C-807','C-808','C-809'):
     if cid not in constraint_ids: err('missing constraint %s'%cid)
 disc_ids=set(re.findall(r'\*\*(D-\d+)\*\*', open(os.path.join(ROOT,'21-discrepancies.md'),encoding='utf-8').read()))
 for md in glob.glob(os.path.join(ROOT,'**','*.md'),recursive=True):

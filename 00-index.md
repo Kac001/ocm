@@ -67,6 +67,7 @@
 7a. 是否默认包含至少 1 张图片并登记 `<Images>`，且所有参数/交互控件都是真实控件而非图片替代（`[C-710]`、`[C-712]`）？
 7b. 是否按 z-order 输出 `<Items>`：交互控件/文字在前、面板/背景在后、全屏背景图最后；没有把 `RoundRect/Rect` 写在按钮/文字前面（`[C-520]`–`[C-523]`）？可运行 `tools/check_zorder.py` 审计。
 7c. 所有带 `Align` 的控件与 `LookAndFeel/*/Text/Effect/Align` 是否写了非空且符合 UI/交互语义的值（`[C-515]`）？可运行 `tools/check_align.py` 审计。
+7d. 是否满足编译语义：Image 的 `File.ID` 不复用图片库 ID（`[C-517]`）、引用字体 `Checked=true`（`[C-518]`）、STR 寄存器有 `LCID`（`[C-519]`）、`SrcStatic` 匹配寄存器类型（`[C-516]`）？可运行 `tools/check_refs.py` 审计。
 8. 是否不包含 `tools/`、`preview/` 等非工程内容（`[C-809]`）？
 9. 交付是否包含 `README_generated.md` 的假设清单与未验证项（`[C-106]`）？
 

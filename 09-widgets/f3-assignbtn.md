@@ -62,6 +62,7 @@ Locked,Name,ID,X,Y,Width,Height,Reg,SrcType,SrcInput,SrcReg,SrcStatic,LookAndFee
 ## 注意
 
 - 样本中 SrcType=Input 时只出现 SrcInput；SrcReg/SrcStatic 来自 pcl/schema，使用前需实测（D-07）。
+- SrcStatic 必须匹配目标寄存器类型（数值寄存器写整数；C-516）。
 
 ## 关联
 

@@ -11,7 +11,7 @@
 
 ## 必填字段
 
-`Locked`、`Name`、`ID`、`X`、`Y`、`Width`、`Height`、`Align`、`Reg`
+`Locked`、`Name`、`ID`、`X`、`Y`、`Width`、`Height`、`Font`、`Align`、`Reg`
 
 ## 字段表（按 XML 顺序）
 
@@ -24,7 +24,7 @@
 | 5 | `Y` | Y | `number` | 是 | - | - |
 | 6 | `Width` | 宽度 | `number` | 是 | - | - |
 | 7 | `Height` | 高度 | `number` | 是 | - | - |
-| 8 | `Font` | 字体 | `font-ref` | 否 | 16 | - |
+| 8 | `Font` | 字体 | `font-ref` | 是 | 16 | 必须引用 fonts.xml 中 Checked=true 的字体 ID（C-518） |
 | 9 | `MarginH` | 水平边距 | `number` | 否 | 0 | - |
 | 10 | `MarginV` | 垂直边距 | `number` | 否 | 0 | - |
 | 11 | `LineGap` | 行间距 | `number` | 否 | 0 | - |

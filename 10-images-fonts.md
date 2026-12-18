@@ -32,6 +32,8 @@
 
 字段顺序 `[C-701]`；`ID` 唯一；`Src` 与磁盘文件逐字符/大小写一致（`[C-702]`）；`Width/Height` 与图片实际像素尺寸一致（`[C-703]`）。
 
+> **注意 `[C-517]`**：`<Images><Image><ID>` 是图片库 ID（0..N）；但 `Item Type="Image"` 的 `<File><ID>` 是独立引用 ID（建议 ≥8193），**不要写成与图片库相同的 ID**（如库 ID=0 时 File.ID 写 8193 而非 0），否则 builder 报“没有有效的图像文件”。
+
 ### 1.3 引用方式
 
 控件字段可能是：
@@ -49,8 +51,11 @@
 引用结构：
 
 ```xml
-<File><ID>58</ID><Checked>true</Checked><Src>曲线背景图.BMP</Src></File>
+<!-- 图片库条目：ID=58（示例） -->
+<File><ID>8193</ID><Checked>true</Checked><Src>曲线背景图.BMP</Src></File>
 ```
+
+> `File.ID` 是独立引用 ID（建议 8193+），不等于图片库 ID。
 
 - 可空写成 `<File />`；此时控件不显示图片。
 - 生成器应在写 XML 前确认被引用的 `Src` 确实存在，并同步写入 `<Images>`（若缺失则报错或按 `[C-102]` 默认省略）。
@@ -171,6 +176,7 @@ clean edges, enough padding, 512x512.
 
 ### 2.2 字体文件
 
+- 被控件引用的字体必须 `Checked=true`（`[C-518]`）；未勾选字体会被 builder 判为“没有指定字体或字体无效”。
 - 每个 `<Font>` 的 `SBCFile`/`MBCFile` 指向 `fonts/` 下 `.bin` 文件；
 - 不要引用不存在的文件；不要只写 `fonts.xml` 而不复制 `.bin`；
 - 默认 `.bin` 全集在 `assets/fonts/`（16 个，其中 `gb2312_24x24.bin` 未在 `fonts.xml` 注册但原版保留），直接复制整套最稳妥。

@@ -131,7 +131,7 @@
         <Item Type="Image">
           <Locked>false</Locked><Name /><ID>102</ID>
           <X>16</X><Y>104</Y><Width>32</Width><Height>32</Height>
-          <File><ID>0</ID><Checked>true</Checked><Src>icon.png</Src></File>
+          <File><ID>8193</ID><Checked>true</Checked><Src>icon.png</Src></File>
         </Item>
         <Item Type="Rect">
           <Locked>false</Locked><Name /><ID>100</ID>
@@ -153,4 +153,4 @@
 </Project>
 ```
 
-> 该示例按 z-order 前景在前、背景在后排列：`Text` → `Image` → `Rect`（背景 `Rect` 最后）。交付前必须按 [C-801] 从 `assets/config/` 复制 `config/`、从 `assets/fonts/` 复制 `fonts/`（含 `fonts.xml` 与全部 `.bin`），生成 `images/icon.png` 并登记到 `<Images>`，保留空目录 `output/`。AI 只写文件/生成素材，不运行目标软件；是否与原版兼容由用户侧验证。
+> 注意：`Image` 的 `File.ID=8193` 是独立引用 ID，`<Images>` 条目 ID=0 是图片库 ID（`[C-517]`）。该示例按 z-order 前景在前、背景在后排列：`Text` → `Image` → `Rect`（背景 `Rect` 最后）。交付前必须按 [C-801] 从 `assets/config/` 复制 `config/`、从 `assets/fonts/` 复制 `fonts/`（含 `fonts.xml` 与全部 `.bin`），生成 `images/icon.png` 并登记到 `<Images>`，保留空目录 `output/`。AI 只写文件/生成素材，不运行目标软件；是否与原版兼容由用户侧验证。

@@ -162,7 +162,8 @@
 <File><ID>58</ID><Checked>true</Checked><Src>曲线背景图.BMP</Src></File>
 ```
 
-- `ID` 应为 `<Images>` 中对应条目 ID；`Checked` 通常 `true`；`Src` 为 `images/` 下文件名。
+- **`Item Type="Image"` 的 `File.ID`（`[C-517]`）**：独立图像引用 ID，建议从 `8193`（0x2001）起；**不要复用 `<Images>` 的图片库 ID**（相同且 <8192 会报“没有有效的图像文件”）。`Checked` 通常 `true`；`Src` 为 `images/` 下文件名。
+- `LookAndFeel/*/Image` 的 `ID` 可使用 `<Images>` 中对应条目 ID（已验证），也可用 ≥8193 的高 ID（样本）；`Images` 条目 ID 仍保持 0..N 即可。
 - 空引用样本表现为 `<File />`（`Image` 样本中 297 个均为空）。
 - 具体字段名按控件不同：`File`（Image）、`Image`（ImageSwipe/BkImage）、`PointerImage`（Pointer）、`ImageOn`/`ImageOff`（BitLamp）、`BkImage`/`BkImageActive`。
 

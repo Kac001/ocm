@@ -68,6 +68,7 @@
 - **[C-512]** `LookAndFeel` 可为自闭合 `<LookAndFeel />` 或含 `Normal`/`Pressed` 的完整结构；字段顺序按 `08-widgets-common.md`。`样本`
 - **[C-513]** 每个控件的字段仅可使用其自身文档列出的字段（`09-widgets/`）；未见字段标 `TBD`，禁止臆造。`样本/逆向`
 - **[C-514]** 文本类默认 `BkMode=Trans`；`BkMode=Color` 时须提供 `BkColor`（样本一致）。`样本`
+- **[C-516]** **静态写入值必须匹配目标寄存器类型**：`SrcStatic` / `Value` / `Data` 等写入寄存器的静态数据必须按 `Reg` 的 `Type` 校验——`U8`/`U16`（以及其他数值型）只能是范围内的十进制整数（如 `U8` 0–255，且满足 `Min`/`Max`）；只有 `STR` 才可写文本。`MenuItem`、`AssignBtn` 等控件的显示文案必须放在 `LookAndFeel/*/Text/Label`，`SrcStatic` 只放写入值；数值寄存器的 `SrcStatic` 写中文/非数字会被 builder 判为“未能将静态数据转换成无符号整数”。`样本/逆向`
 - **[C-515]** **对齐方式必填且不得为空**：所有带 `Align` 字段的控件（`Text`、`Input`、`Clock`、`KbInput`、`KbLimits`、`TextScrolling`）以及按钮 `LookAndFeel/*/Text/Effect/Align` 必须写出合法的非空值；不得省略、不得留空。按 UI/交互语义选择：
   - 文本框类（控件顶层 `Align`，样本已验证值）：普通标签/说明/多行文本用 `TopLeft`；卡片/面板标题、居中提示用 `TopCenter`；右上角时间/状态/右对齐数值用 `TopRight`。
   - 输入类 `Input`：数值输入框用 `TopCenter`；左对齐文本输入用 `TopLeft`；右对齐金额/状态用 `TopRight`。
@@ -95,6 +96,7 @@
 - **[C-605]** `Readable` / `Writable` / `Notify` 为布尔；`Notify=true` 表示变化上报（样本中存在）。`样本`
 - **[C-606]** 控件 `Reg` 引用应为地址数值（十进制），地址范围参考 `06-protocol.md`；未分配地址由生成器顺序分配并记录。`样本`
 - **[C-607]** 地址模式：样本存在 `0–`（数据寄存器）与 `65280+`（`0xFF00+`，系统/保留区）两类；自定义寄存器建议避开 `0xFF00+`。`样本/TBD`
+- **[C-519]** **`STR` 寄存器必须写 `<LCID>`**（样本为 `0x804`，位于 `Ini` 之后）：缺少 `LCID` 的 STR 寄存器定义无效，绑定的 `Input` 控件会被 builder 报“没有指定寄存器”。数值型 U8/U16 样本无 LCID，可不写。`样本/逆向`
 
 ## C-70 图片、字体、资源
 
@@ -105,7 +107,9 @@
 - **[C-705]** 字体文件（`*.bin`）与 `fonts.xml` 中文件名必须一致；不得引用未提供的字体。`样本`
 - **[C-706]** `images/files.xml` 是图片哈希索引（`Src` + MD5），可选生成；缺省不影响打开，但重新生成时建议同步。`样本`
 - **[C-707]** 默认字库位于仓库 `assets/fonts/`：AI **必须**将 `assets/fonts/fonts.xml` 与 `.bin` 复制到 `<project>/fonts/`（15 个注册字体 + 16 个 bin）；即使工程没有文本类控件，也必须带 `fonts/fonts.xml` 与默认 `.bin`。`规则`
-- **[C-708]** 控件 `Font` 必须引用工程 `fonts/fonts.xml` 中存在的 ID；未指定时优先用默认勾选 ID `15`/`16`/`17`（或 `11`）并在假设中记录。`规则`
+- **[C-708]** 控件 `Font` 必须引用工程 `fonts/fonts.xml` 中**存在且 `Checked=true`** 的字体 ID；未指定时只用默认勾选 ID `15`/`16`/`17`（不要用 `11`，默认字库中它未勾选）。`规则`
+- **[C-517]** **`Item Type="Image"` 的 `<File><ID>` 规则**：必须使用独立的图像引用 ID（建议 `8193`/`0x2001` 起且唯一），**不得复用 `<Images><Image><ID>` 的图片库 ID**（实验：库 ID 与 File.ID 相同且 <8192 时 builder 报“没有有效的图像文件”；File.ID ≥8193 或与库 ID 不同时通过）。`<Images>` 条目 ID 可保持 0..N；`LookAndFeel/*/Image` 的 ID 可引用图片库 ID（已验证），也可用样本中的高 ID。`逆向/样本`
+- **[C-518]** 字体 ID 是否有效取决于 `fonts/fonts.xml` 的 `Checked`：被控件引用的字体必须 `Checked=true`；`Checked=false` 的字体即使存在也会被 builder 判为“没有指定字体或字体无效”。需要 12px 等未勾选字体时，必须先把对应 `<Font>` 的 `Checked` 改为 `true`（或改用已勾选 ID 15/16/17）。`逆向/样本`
 - **[C-710]** **默认必须有图片**：除用户明确要求纯色/无图界面外，`images/` 与 `<Images>` 必须至少含 1 张实际 PNG/BMP 图片并登记；空 `images/`（仅 `.keep`）不得作为默认交付。`规则`
 - **[C-711]** **图片生成优先级**：用户提供素材 > AI 图像生成（图标/插图/背景） > 程序化绘制（精确尺寸几何/图标） > 仓库 `assets/themes/` 素材；任一方式都必须产出实际文件并登记到 `<Images>`。`规则`
 - **[C-712]** **参数/交互控件必须使用真实控件，不能用图片代替**：`Input`、`SpinBtn`、`CheckBtn`、`BitButton`、`Slider`、`Progress`、`Timer1`、`InchingBtn`、`AssignBtn`、`KeyBtn`、`LinkBtn`、`MenuBtn`、`MenuItem` 等必须保留真实 `Item Type` 与行为字段（`Reg`/`Value`/`Delta`/`Link` 等）；图片只能作为装饰、图标、背景或 `LookAndFeel` 外观，禁止用 `Image`/`ImageDyn`/静态图片冒充输入、滑块、按钮、进度条、参数显示或报警操作。`规则`
@@ -136,6 +140,6 @@
 
 ## C-95 交付
 
-- **[C-951]** 生成后必须执行机器校验：型号存在、Type 在 32 类内、必填字段齐全、ID 唯一、寄存器引用存在、图片/字体引用存在，`fonts/fonts.xml` 与所有被引用 `.bin` 存在；默认检查 `images/` 至少有 1 张图片且已登记 `<Images>`（`[C-710]`），并确认参数类控件不是图片替代（`[C-712]`）、所有 `Align` 非空且合法（`[C-515]`）。`规则`
+- **[C-951]** 生成后必须执行机器校验：型号存在、Type 在 32 类内、必填字段齐全、ID 唯一、寄存器引用存在、图片/字体引用存在，`fonts/fonts.xml` 与所有被引用 `.bin` 存在；默认检查 `images/` 至少有 1 张图片且已登记 `<Images>`（`[C-710]`），并确认参数类控件不是图片替代（`[C-712]`）、所有 `Align` 非空且合法（`[C-515]`）、静态写入值匹配寄存器类型（`[C-516]`）、`Image` 的 `File.ID` 不复用图片库 ID（`[C-517]`）、引用字体为 `Checked=true`（`[C-518]`）、STR 寄存器带 `LCID`（`[C-519]`）。`规则`
 - **[C-952]** 任何“原版完全一致/100% 一样”的表述禁止在未逐项回归前使用；差异见 `21-discrepancies.md`。`规则`
 - **[C-953]** 未经用户明确指令，不得执行 git commit/push；生成物放入独立目录，默认不覆盖仓库源码。`规则`

@@ -716,8 +716,18 @@
       "Ini",
       "LCID"
     ],
+    "strRequiresLcid": true,
     "sysregs_range_sample": "0xFF00-0xFF19",
     "address_note": "sample project regs 0-655; custom regs avoid 0xFF00+ (TBD)"
+  },
+  "staticValueRule": {
+    "constraint": "C-516",
+    "numericRegisterTypes": [
+      "U8",
+      "U16"
+    ],
+    "numericMustBeIntegerInRange": true,
+    "displayTextLocation": "LookAndFeel/*/Text/Label"
   },
   "protocol": {
     "ocmFrame": {
@@ -784,9 +794,11 @@
         "CAPTION": "字体",
         "CTYPE": "font-ref",
         "XML": "./Font",
+        "REQUIRED": true,
         "VALUE": 16,
         "STATUS": "verified",
-        "GROUP": "文本"
+        "GROUP": "文本",
+        "DESC": "必须引用 fonts.xml 中 Checked=true 的字体 ID（C-518）"
       },
       {
         "NAME": "MarginH",
@@ -1126,6 +1138,11 @@
       "source": "样本"
     },
     {
+      "id": "C-516",
+      "title": "**静态写入值必须匹配目标寄存器类型**：`SrcStatic` / `Value` / `Data` 等写入寄存器的静态数据必须按 `Reg` 的 `Type` 校验——`U8`/`U16`（以及其他数值型）只能是范围内的十进制整数（如 `U8` 0–255，且满足 `Min`/`Max`）；只有 `STR` 才可写",
+      "source": "样本/逆向"
+    },
+    {
       "id": "C-515",
       "title": "**对齐方式必填且不得为空**：所有带 `Align` 字段的控件（`Text`、`Input`、`Clock`、`KbInput`、`KbLimits`、`TextScrolling`）以及按钮 `LookAndFeel/*/Text/Effect/Align` 必须写出合法的非空值；不得省略、不得留空。按 UI/交",
       "source": ""
@@ -1186,6 +1203,11 @@
       "source": "样本/TBD"
     },
     {
+      "id": "C-519",
+      "title": "**`STR` 寄存器必须写 `<LCID>`**（样本为 `0x804`，位于 `Ini` 之后）：缺少 `LCID` 的 STR 寄存器定义无效，绑定的 `Input` 控件会被 builder 报“没有指定寄存器”。数值型 U8/U16 样本无 LCID，可不写。",
+      "source": "样本/逆向"
+    },
+    {
       "id": "C-701",
       "title": "`<Images><Image>` 字段顺序：`ID`、`Checked`、`Src`、`Width`、`Height`；`ID` 工程内唯一。",
       "source": "样本"
@@ -1222,8 +1244,18 @@
     },
     {
       "id": "C-708",
-      "title": "控件 `Font` 必须引用工程 `fonts/fonts.xml` 中存在的 ID；未指定时优先用默认勾选 ID `15`/`16`/`17`（或 `11`）并在假设中记录。",
+      "title": "控件 `Font` 必须引用工程 `fonts/fonts.xml` 中**存在且 `Checked=true`** 的字体 ID；未指定时只用默认勾选 ID `15`/`16`/`17`（不要用 `11`，默认字库中它未勾选）。",
       "source": "规则"
+    },
+    {
+      "id": "C-517",
+      "title": "**`Item Type=\"Image\"` 的 `<File><ID>` 规则**：必须使用独立的图像引用 ID（建议 `8193`/`0x2001` 起且唯一），**不得复用 `<Images><Image><ID>` 的图片库 ID**（实验：库 ID 与 File.ID 相同且 <8192 时 builder 报",
+      "source": "逆向/样本"
+    },
+    {
+      "id": "C-518",
+      "title": "字体 ID 是否有效取决于 `fonts/fonts.xml` 的 `Checked`：被控件引用的字体必须 `Checked=true`；`Checked=false` 的字体即使存在也会被 builder 判为“没有指定字体或字体无效”。需要 12px 等未勾选字体时，必须先把对应 `<Font>` 的 `Chec",
+      "source": "逆向/样本"
     },
     {
       "id": "C-710",
@@ -1421,6 +1453,7 @@
     }
   ],
   "fonts": {
+    "useOnlyChecked": true,
     "assetsPath": "assets/fonts/",
     "projectPath": "fonts/",
     "count": 15,
@@ -1655,7 +1688,9 @@
     ],
     "forbidTextInImages": true,
     "themesPath": "assets/themes/",
-    "themesCount": 65
+    "themesCount": 65,
+    "imageControlFileIdMin": 8193,
+    "fileIdMustNotEqualLibraryId": true
   },
   "zOrder": {
     "direction": "first-is-top",
@@ -2245,9 +2280,11 @@
           "CAPTION": "字体",
           "CTYPE": "font-ref",
           "XML": "./Font",
+          "REQUIRED": true,
           "VALUE": 16,
           "STATUS": "verified",
-          "GROUP": "文本"
+          "GROUP": "文本",
+          "DESC": "必须引用 fonts.xml 中 Checked=true 的字体 ID（C-518）"
         },
         {
           "NAME": "MarginH",
@@ -2420,9 +2457,11 @@
           "CAPTION": "字体",
           "CTYPE": "font-ref",
           "XML": "./Font",
+          "REQUIRED": true,
           "VALUE": 16,
           "STATUS": "verified",
-          "GROUP": "文本"
+          "GROUP": "文本",
+          "DESC": "必须引用 fonts.xml 中 Checked=true 的字体 ID（C-518）"
         },
         {
           "NAME": "MarginH",
@@ -2666,9 +2705,11 @@
           "CAPTION": "字体",
           "CTYPE": "font-ref",
           "XML": "./Font",
+          "REQUIRED": true,
           "VALUE": 16,
           "STATUS": "verified",
-          "GROUP": "文本"
+          "GROUP": "文本",
+          "DESC": "必须引用 fonts.xml 中 Checked=true 的字体 ID（C-518）"
         },
         {
           "NAME": "MarginH",
@@ -2887,9 +2928,11 @@
           "CAPTION": "字体",
           "CTYPE": "font-ref",
           "XML": "./Font",
+          "REQUIRED": true,
           "VALUE": 16,
           "STATUS": "verified",
-          "GROUP": "文本"
+          "GROUP": "文本",
+          "DESC": "必须引用 fonts.xml 中 Checked=true 的字体 ID（C-518）"
         },
         {
           "NAME": "MarginH",
@@ -3053,9 +3096,11 @@
           "CAPTION": "字体",
           "CTYPE": "font-ref",
           "XML": "./Font",
+          "REQUIRED": true,
           "VALUE": 16,
           "STATUS": "verified",
-          "GROUP": "文本"
+          "GROUP": "文本",
+          "DESC": "必须引用 fonts.xml 中 Checked=true 的字体 ID（C-518）"
         },
         {
           "NAME": "MarginH",
@@ -3228,9 +3273,11 @@
           "CAPTION": "字体",
           "CTYPE": "font-ref",
           "XML": "./Font",
+          "REQUIRED": true,
           "VALUE": 16,
           "STATUS": "verified",
-          "GROUP": "文本"
+          "GROUP": "文本",
+          "DESC": "必须引用 fonts.xml 中 Checked=true 的字体 ID（C-518）"
         },
         {
           "NAME": "MarginH",
