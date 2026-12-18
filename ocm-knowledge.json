@@ -941,12 +941,12 @@
     },
     {
       "id": "C-101",
-      "title": "以下缺失时**必须**向用户确认，不得静默假设：设备型号、页面与核心功能、寄存器/通信、图片/字体素材、交付级别（仅源文件 / 需同时直接生成二进制产物）。",
+      "title": "以下缺失时**必须**向用户确认，不得静默假设：设备型号、页面与核心功能、寄存器/通信、图片素材、交付级别（仅源文件 / 需同时直接生成二进制产物）；字体默认使用仓库 `assets/fonts/`，无需询问。",
       "source": ""
     },
     {
       "id": "C-102",
-      "title": "可自动采用默认值并在交付中标注：主题色、字体 ID、启动页、LCID、网格、控件默认尺寸、自动分配的控件 ID 与寄存器地址、输出目录。",
+      "title": "可自动采用默认值并在交付中标注：主题色、字体 ID（默认 `assets/fonts/fonts.xml`，默认勾选 15/16/17）、启动页、LCID、网格、控件默认尺寸、自动分配的控件 ID 与寄存器地址、输出目录。",
       "source": ""
     },
     {
@@ -1186,7 +1186,7 @@
     },
     {
       "id": "C-705",
-      "title": "字体文件（`*.bin`）与 `fonts.xml` 中文件名必须一致；不得引用套件目录外的未提供字体。",
+      "title": "字体文件（`*.bin`）与 `fonts.xml` 中文件名必须一致；不得引用未提供的字体。",
       "source": "样本"
     },
     {
@@ -1195,8 +1195,18 @@
       "source": "样本"
     },
     {
+      "id": "C-707",
+      "title": "默认字库位于仓库 `assets/fonts/`：AI **必须**将 `assets/fonts/fonts.xml` 与 `.bin` 复制到 `<project>/fonts/`（15 个注册字体 + 16 个 bin）；即使工程没有文本类控件，也必须带 `fonts/fonts.xml` 与默认 `.bin`。",
+      "source": "规则"
+    },
+    {
+      "id": "C-708",
+      "title": "控件 `Font` 必须引用工程 `fonts/fonts.xml` 中存在的 ID；未指定时优先用默认勾选 ID `15`/`16`/`17`（或 `11`）并在假设中记录。",
+      "source": "规则"
+    },
+    {
       "id": "C-801",
-      "title": "工程源文件目录建议：`project.ocmprj`、`config/initparams.xml`、`config/sysregs.xml`、`fonts/`（含 `fonts.xml` 与 `.bin`）、`images/`、`README_generated.md`；`output/` 仅在交付二进制产物时创建；",
+      "title": "工程源文件目录**必须**包含：`project.ocmprj`、`config/initparams.xml`、`config/sysregs.xml`、`fonts/`（`fonts.xml` + `.bin`，来源于 `assets/fonts/`）、`images/`（可为空目录）、`README_genera",
       "source": "规则"
     },
     {
@@ -1256,7 +1266,7 @@
     },
     {
       "id": "C-951",
-      "title": "生成后必须执行机器校验：型号存在、Type 在 32 类内、必填字段齐全、ID 唯一、寄存器引用存在、图片/字体引用存在。",
+      "title": "生成后必须执行机器校验：型号存在、Type 在 32 类内、必填字段齐全、ID 唯一、寄存器引用存在、图片/字体引用存在，且 `fonts/fonts.xml` 与所有被引用 `.bin` 存在。",
       "source": "规则"
     },
     {
@@ -1344,6 +1354,148 @@
       "title": "PC property panel parity not 100%"
     }
   ],
+  "fonts": {
+    "assetsPath": "assets/fonts/",
+    "projectPath": "fonts/",
+    "count": 15,
+    "defaultChecked": [
+      15,
+      16,
+      17
+    ],
+    "required": true,
+    "constraint": "C-707",
+    "items": [
+      {
+        "id": 0,
+        "name": "ascii_8x12",
+        "type": "cp1252",
+        "height": 12,
+        "checked": false,
+        "sbcFile": "ascii_8x12.bin"
+      },
+      {
+        "id": 1,
+        "name": "ascii_8x16",
+        "type": "cp1252",
+        "height": 16,
+        "checked": false,
+        "sbcFile": "ascii_8x16.bin"
+      },
+      {
+        "id": 2,
+        "name": "ascii_12x24",
+        "type": "cp1252",
+        "height": 24,
+        "checked": false,
+        "sbcFile": "ascii_12x24.bin"
+      },
+      {
+        "id": 3,
+        "name": "ascii_16x32",
+        "type": "cp1252",
+        "height": 32,
+        "checked": false,
+        "sbcFile": "ascii_16x32.bin"
+      },
+      {
+        "id": 4,
+        "name": "ascii_24x48",
+        "type": "cp1252",
+        "height": 48,
+        "checked": false,
+        "sbcFile": "ascii_24x48.bin"
+      },
+      {
+        "id": 5,
+        "name": "ascii_32x64",
+        "type": "cp1252",
+        "height": 64,
+        "checked": false,
+        "sbcFile": "ascii_32x64.bin"
+      },
+      {
+        "id": 6,
+        "name": "ascii_led_32x32",
+        "type": "cp1252",
+        "height": 32,
+        "checked": false,
+        "sbcFile": "ascii_led_32x32.bin"
+      },
+      {
+        "id": 10,
+        "name": "gb2312_16x16",
+        "type": "gb2312",
+        "height": 16,
+        "checked": false,
+        "sbcFile": "ascii_8x16.bin",
+        "mbcFile": "gb2312_16x16.bin"
+      },
+      {
+        "id": 11,
+        "name": "gb2312_32x32",
+        "type": "gb2312",
+        "height": 32,
+        "checked": false,
+        "sbcFile": "ascii_16x32.bin",
+        "mbcFile": "gb2312_32x32.bin"
+      },
+      {
+        "id": 12,
+        "name": "gb2312_48x48",
+        "type": "gb2312",
+        "height": 48,
+        "checked": false,
+        "sbcFile": "ascii_24x48.bin",
+        "mbcFile": "gb2312_48x48.bin"
+      },
+      {
+        "id": 13,
+        "name": "gb2312_64x64",
+        "type": "gb2312",
+        "height": 64,
+        "checked": false,
+        "sbcFile": "ascii_32x64.bin",
+        "mbcFile": "gb2312_64x64.bin"
+      },
+      {
+        "id": 14,
+        "name": "gbk_12x12",
+        "type": "gbk",
+        "height": 12,
+        "checked": false,
+        "sbcFile": "ascii_8x12.bin",
+        "mbcFile": "gbk_12x12.bin"
+      },
+      {
+        "id": 15,
+        "name": "gbk_16x16",
+        "type": "gbk",
+        "height": 16,
+        "checked": true,
+        "sbcFile": "ascii_8x16.bin",
+        "mbcFile": "gbk_16x16.bin"
+      },
+      {
+        "id": 16,
+        "name": "gbk_24x24",
+        "type": "gbk",
+        "height": 24,
+        "checked": true,
+        "sbcFile": "ascii_12x24.bin",
+        "mbcFile": "gbk_24x24.bin"
+      },
+      {
+        "id": 17,
+        "name": "gbk_32x32",
+        "type": "gbk",
+        "height": 32,
+        "checked": true,
+        "sbcFile": "ascii_16x32.bin",
+        "mbcFile": "gbk_32x32.bin"
+      }
+    ]
+  },
   "templates": {
     "Rect": {
       "status": "verified",

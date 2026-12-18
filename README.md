@@ -42,6 +42,7 @@
 | `14-protocol-reference.md` | 固件文件/协议格式参考（非操作指南、非生成步骤） |
 | `20-template-schema.md` | 属性模板契约（字段元数据约定） |
 | `21-discrepancies.md` | `[D-xx]` 已知差异/未验证项，禁止当事实使用 |
+| `assets/fonts/` | **默认字库**：`fonts.xml` + 16 个 `.bin`（生成工程时复制到 `fonts/`） |
 | `schema/` | 机器可校验 Schema（工程结构、模板项、知识文件） |
 | `ocm-knowledge.json` | 机器可读知识：57 型号、34 类型、字段、枚举、约束 ID |
 | `tools/` | **仅维护本分档包**用的生成/校验脚本，不是工程生成器 |
@@ -61,8 +62,19 @@
 ├── images/                 # 必需；可空目录，引用图片时必须有对应文件
 ├── config/initparams.xml   # 必需（与套件兼容）
 ├── config/sysregs.xml      # 必需（与套件兼容）
-├── fonts/                  # 必需（fonts.xml + *.bin）
+├── fonts/                  # 必需：从 assets/fonts/ 复制（fonts.xml + *.bin）
 └── README_generated.md     # 假设、清单、未验证项
 ```
 
 > 生成后必须附带 `README_generated.md`：写明需求、型号、页面/寄存器/控件清单、**假设**、**未验证项**、所用约束版本（见 `02-clarify.md` 与 `[C-106]`）。
+
+## 仓库自带资源
+
+```text
+assets/fonts/
+├── fonts.xml     # 默认 15 个字体（ID 0–6、10–17；默认 Checked 15/16/17）
+├── *.bin         # 16 个点阵字体文件（含未注册的 gb2312_24x24.bin）
+└── SHA256SUMS
+```
+
+生成工程时必须把 `assets/fonts/fonts.xml` 与 `.bin` 复制到 `<project>/fonts/`（`[C-707]`）。

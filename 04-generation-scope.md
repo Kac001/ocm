@@ -30,7 +30,7 @@ AI **不得**为了使生成工作而启动、调用、自动化、驱动或依�
 ├── images/                 # 引用到的图片（来自仓库/用户提供/占位图）
 ├── config/initparams.xml   # AI 直接写出或复用默认配置文本
 ├── config/sysregs.xml      # AI 直接写出
-├── fonts/                  # 字库文件 + fonts.xml（来自套件/用户提供）
+├── fonts/                  # 必须从仓库 assets/fonts/ 复制（fonts.xml + *.bin）
 ├── output/                 # 可选：仅当需放置二进制产物文件
 └── README_generated.md     # 假设、清单、未验证项
 ```
@@ -45,7 +45,7 @@ AI **不得**为了使生成工作而启动、调用、自动化、驱动或依�
 
 ## 5. 允许的辅助行为（不涉及操控软件）
 
-- 读取文档、仓库文本、图片尺寸/格式信息；
+- 读取文档、仓库文本、图片尺寸/格式信息，以及仓库自带的 `assets/fonts/` 字体资源；
 - 解析/校验 AI 自己写出的 XML（例如按 `schema/ocmprj.xsd` 或 `ocm-knowledge.json` 自检）；
 - 用纯阅读方式检查图片是否存在、字体 ID 是否在 `fonts.xml` 中；
 - 输出文件内容让用户自行保存（若 AI 无文件写入能力）。

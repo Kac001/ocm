@@ -90,15 +90,34 @@
 </Fonts>
 ```
 
-- 样本 15 个字体；字段顺序 `[C-704]`。
-- 套件 `fonts/` 可直接复用（`ascii_*.bin`、`gb2312_*.bin`、`gbk_*.bin` 等）。
-- 控件 `Font` 字段必须是存在的字体 `ID`（`[C-705]`）。
-- 生成器默认字体建议使用样本中常见 ID（如 `11`、`15`、`16`，取决于工程字体表）并在假设中注明。
+- 完整 15 项字体表与可复制文件：**`assets/fonts/fonts.xml`**（配套 16 个 `.bin`）。
+- 生成工程时必须把 `assets/fonts/fonts.xml` 与 `.bin` 复制到 `<project>/fonts/`（`[C-707]`）。
+- 字段顺序 `[C-704]`；默认 `Checked=true` 的 ID 为 `15`（gbk_16x16）、`16`（gbk_24x24）、`17`（gbk_32x32）。
+- 控件 `Font` 必须是 `fonts.xml` 中存在的 ID（`[C-705]`/`[C-708]`）；未指定时优先用 `15`/`16`/`17` 或 `11`。
+
+| ID | Name | Type | Height | SBCFile | MBCFile |
+|---|---|---|---|---|---|
+| 0 | ascii_8x12 | cp1252 | 12 | ascii_8x12.bin | - |
+| 1 | ascii_8x16 | cp1252 | 16 | ascii_8x16.bin | - |
+| 2 | ascii_12x24 | cp1252 | 24 | ascii_12x24.bin | - |
+| 3 | ascii_16x32 | cp1252 | 32 | ascii_16x32.bin | - |
+| 4 | ascii_24x48 | cp1252 | 48 | ascii_24x48.bin | - |
+| 5 | ascii_32x64 | cp1252 | 64 | ascii_32x64.bin | - |
+| 6 | ascii_led_32x32 | cp1252 | 32 | ascii_led_32x32.bin | - |
+| 10 | gb2312_16x16 | gb2312 | 16 | ascii_8x16.bin | gb2312_16x16.bin |
+| 11 | gb2312_32x32 | gb2312 | 32 | ascii_16x32.bin | gb2312_32x32.bin |
+| 12 | gb2312_48x48 | gb2312 | 48 | ascii_24x48.bin | gb2312_48x48.bin |
+| 13 | gb2312_64x64 | gb2312 | 64 | ascii_32x64.bin | gb2312_64x64.bin |
+| 14 | gbk_12x12 | gbk | 12 | ascii_8x12.bin | gbk_12x12.bin |
+| 15 | gbk_16x16 | gbk | 16 | ascii_8x16.bin | gbk_16x16.bin |
+| 16 | gbk_24x24 | gbk | 24 | ascii_12x24.bin | gbk_24x24.bin |
+| 17 | gbk_32x32 | gbk | 32 | ascii_16x32.bin | gbk_32x32.bin |
 
 ### 2.2 字体文件
 
 - 每个 `<Font>` 的 `SBCFile`/`MBCFile` 指向 `fonts/` 下 `.bin` 文件；
-- 不要引用不存在的文件；不要只写 `fonts.xml` 而不复制 `.bin`。
+- 不要引用不存在的文件；不要只写 `fonts.xml` 而不复制 `.bin`；
+- 默认 `.bin` 全集在 `assets/fonts/`（16 个，其中 `gb2312_24x24.bin` 未在 `fonts.xml` 注册但原版保留），直接复制整套最稳妥。
 
 ## 3. 主题 / 键盘库 / 全局字体（套件资源）
 

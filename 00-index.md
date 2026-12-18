@@ -17,6 +17,7 @@
 4) 02-clarify.md           ← 需求不完整/模糊时加载（先澄清再生成）
 5) 01-file-format.md       ← 写 XML 前
 6) 05-project.md + 07-screens.md + 08-widgets-common.md  ← 组装工程前
+   └─ 生成前从仓库 assets/fonts/ 复制 fonts/（[C-707]）
 7) 09-widgets/<家族>.md    ← 仅加载实际使用的控件类型
 8) 06-protocol.md / 11-events-userdata.md / 12-keyboards-menus.md / 10-images-fonts.md  ← 按需
 9) 13-binary-formats.md    ← 仅当用户明确要求直接生成二进制产物时（默认不生成）
@@ -38,7 +39,7 @@
 | 页面/菜单/键盘 | `07-screens.md` | 页面结构与页面事件 |
 | 控件公共规则 | `08-widgets-common.md` | 任何控件 |
 | 单控件字段 | `09-widgets/f*.md` | 使用某类型控件 |
-| 图片/字体 | `10-images-fonts.md` | 引用图片/配置字库 |
+| 图片/字体 | `10-images-fonts.md` | 引用图片/复制默认字库（`assets/fonts/`） |
 | 用户数据/事件 | `11-events-userdata.md` | OnShow/OnHide、按钮 Data |
 | 键盘/菜单 | `12-keyboards-menus.md` | 键盘/菜单页 |
 | 可选二进制格式 | `13-binary-formats.md` | 需要 AI 直接写 `.ocmbin`/`.ocmmfg` 时（默认不生成） |

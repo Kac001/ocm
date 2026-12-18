@@ -392,6 +392,31 @@ knowledge['discrepancies']=[
  {'id':'D-17','title':'sysregs vs project regs address space unverified'},
  {'id':'D-18','title':'PC property panel parity not 100%'},
 ]
+# ---------- default fonts (assets/fonts) ----------
+fonts_meta=[]
+font_dir=os.path.join(ROOT,'assets','fonts')
+font_xml=os.path.join(font_dir,'fonts.xml')
+if os.path.exists(font_xml):
+    fr=ET.parse(font_xml).getroot()
+    for f in fr.findall('Font'):
+        item=OrderedDict()
+        item['id']=int(f.findtext('ID'))
+        item['name']=f.findtext('Name') or ''
+        item['type']=f.findtext('Type') or ''
+        item['height']=int(f.findtext('Height') or 0)
+        item['checked']=(f.findtext('Checked') or '').lower()=='true'
+        item['sbcFile']=f.findtext('SBCFile') or ''
+        if f.findtext('MBCFile'): item['mbcFile']=f.findtext('MBCFile')
+        fonts_meta.append(item)
+knowledge['fonts']=OrderedDict([
+    ('assetsPath','assets/fonts/'),
+    ('projectPath','fonts/'),
+    ('count',len(fonts_meta)),
+    ('defaultChecked',[x['id'] for x in fonts_meta if x['checked']]),
+    ('required',True),
+    ('constraint','C-707'),
+    ('items',fonts_meta),
+])
 knowledge['templates']=templates
 
 with open(os.path.join(ROOT,'ocm-knowledge.json'),'w',encoding='utf-8') as f:

@@ -10,7 +10,7 @@
 ├── images/                 # 可选图片 + files.xml
 ├── config/initparams.xml   # 设备参数（工程配套）
 ├── config/sysregs.xml      # 系统寄存器（工程配套）
-├── fonts/fonts.xml + *.bin # 字库（工程配套）
+├── fonts/fonts.xml + *.bin # 字库（必须，从 assets/fonts/ 复制）
 └── output/                 # 可选：仅直接写二进制产物时创建
 ```
 
@@ -126,6 +126,12 @@
           <X>0</X><Y>0</Y><Width>800</Width><Height>48</Height>
           <Filled>true</Filled><Color>0xFF202020</Color>
         </Item>
+        <Item Type="Text">
+          <Locked>false</Locked><Name /><ID>101</ID>
+          <X>16</X><Y>60</Y><Width>400</Width><Height>32</Height>
+          <Font>16</Font><MarginH>0</MarginH><MarginV>0</MarginV><LineGap>0</LineGap><CharGap>0</CharGap>
+          <Align>TopLeft</Align><BkMode>Trans</BkMode><Color>0xFFFFFFFF</Color><Text>Hello</Text>
+        </Item>
       </Items>
     </Page>
   </Pages>
@@ -139,4 +145,4 @@
 </Project>
 ```
 
-> 该示例只含结构；交付前需按 [C-801] 补齐 `config/`、`fonts/`；`output/` 仅在直接生成二进制产物时创建。AI 只写文件，不运行任何软件；是否与原版兼容由用户侧验证。
+> 该示例含 1 个 `Rect` 与 1 个 `Text`（`Font=16`）；交付前必须按 [C-801] 补齐 `config/`、并从 `assets/fonts/` 复制 `fonts/`（含 `fonts.xml` 与全部 `.bin`）。`output/` 仅在直接生成二进制产物时创建。AI 只写文件，不运行任何软件；是否与原版兼容由用户侧验证。

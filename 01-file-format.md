@@ -100,7 +100,7 @@
 ├── config/
 │   ├── initparams.xml      # 设备初始化参数（工程配套）
 │   └── sysregs.xml         # 系统寄存器（工程配套）
-├── fonts/
+├── fonts/                  # 从 assets/fonts/ 复制
 │   ├── fonts.xml
 │   └── *.bin               # 字体点阵
 └── output/                 # 可选：仅直接写二进制产物时创建

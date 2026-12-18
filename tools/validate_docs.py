@@ -43,6 +43,31 @@ for t in types:
         if f.get('CTYPE') not in valid_ctypes: err('%s field %s bad CTYPE %s'%(t,f.get('NAME'),f.get('CTYPE')))
         if f.get('STATUS') and f['STATUS'] not in ('verified','schema','tbd'): err('bad status %s'%f)
 
+# 3b. default fonts assets
+font_dir=os.path.join(ROOT,'assets','fonts')
+font_xml=os.path.join(font_dir,'fonts.xml')
+if not os.path.exists(font_xml):
+    err('missing assets/fonts/fonts.xml')
+else:
+    try:
+        fr=ET.parse(font_xml).getroot()
+        fids=[f.findtext('ID') for f in fr.findall('Font')]
+        if len(fids)!=15: err('expected 15 fonts in assets/fonts/fonts.xml, got %d'%len(fids))
+        if len(set(fids))!=len(fids): err('duplicate font IDs')
+        for f in fr.findall('Font'):
+            for tag in ('SBCFile','MBCFile'):
+                fn=f.findtext(tag)
+                if fn and not os.path.exists(os.path.join(font_dir,fn)):
+                    err('missing font file assets/fonts/%s'%fn)
+        bins=[x for x in os.listdir(font_dir) if x.endswith('.bin')]
+        if len(bins)!=16: err('expected 16 .bin files in assets/fonts, got %d'%len(bins))
+        kf=K.get('fonts',{})
+        if kf.get('count')!=len(fids): err('knowledge fonts count mismatch')
+        if [x['id'] for x in kf.get('items',[])]!=[int(x) for x in fids]: err('knowledge font ids mismatch assets fonts.xml')
+        if not kf.get('required'): err('knowledge fonts.required must be true')
+    except Exception as e:
+        err('font assets check failed: %s'%e)
+
 # 4. C-xxx / D-xx references resolve
 constraint_ids=set(re.findall(r'\*\*\[(C-\d+)\]\*\*', open(os.path.join(ROOT,'03-constraints.md'),encoding='utf-8').read()))
 disc_ids=set(re.findall(r'\*\*(D-\d+)\*\*', open(os.path.join(ROOT,'21-discrepancies.md'),encoding='utf-8').read()))
