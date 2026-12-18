@@ -1130,6 +1130,26 @@
       "source": "样本"
     },
     {
+      "id": "C-520",
+      "title": "**z-order 方向（OCM 专属）**：`<Items>` 子元素顺序即绘制与触摸命中的层级——**先写的在上层/前景，后写的在下层/背景**。真实样本中背景图/背景形状通常位于列表末尾；与竞品“后写在上层”相反，禁止照搬竞品方向。",
+      "source": "样本"
+    },
+    {
+      "id": "C-521",
+      "title": "**图层输出顺序（前景→背景）**：L0 弹窗/报警浮层（人工指定） → L1 交互/动态控件 → L2 `Text`/`Clock` → L3 图标/装饰图片（非全屏 `Image`/`ImageDyn`） → L4 面板/形状（`Rect`/`RoundRect`/`Ellipse`/`Line`） → L5 全屏",
+      "source": "规则"
+    },
+    {
+      "id": "C-522",
+      "title": "**分层排序规则**：生成页面时必须按 `[C-521]` 图层做**稳定排序**（同层保持原有逻辑顺序）；禁止按控件 ID、XML 创建顺序或“所有类型分组”随意输出。背景/卡片必须在控件与文字之后，全屏背景图必须是该页最后一个 Item。",
+      "source": "规则"
+    },
+    {
+      "id": "C-523",
+      "title": "**z-order 自检**：",
+      "source": ""
+    },
+    {
       "id": "C-601",
       "title": "`<Regs><Reg>` 的 `Addr` 在工程内唯一，且不与 `config/sysregs.xml` 中系统寄存器地址冲突（若需共存）。",
       "source": "样本"
@@ -1635,6 +1655,99 @@
     "forbidTextInImages": true,
     "themesPath": "assets/themes/",
     "themesCount": 65
+  },
+  "zOrder": {
+    "direction": "first-is-top",
+    "rule": "<Items> order = draw/hit order: earlier item is on top/front; later items are lower/background. Opposite of VisualHMI.",
+    "sampleEvidence": "T500 sample: full-page background images are last; background shapes usually come after foreground controls.",
+    "stableSort": true,
+    "fullPageImage": {
+      "minWidthRatio": 0.8,
+      "minHeightRatio": 0.8,
+      "mustBeLast": true
+    },
+    "layers": [
+      {
+        "rank": 0,
+        "name": "overlay",
+        "caption": "弹窗/报警浮层（人工指定，最前）",
+        "types": []
+      },
+      {
+        "rank": 1,
+        "name": "interactive",
+        "caption": "交互/动态控件",
+        "types": [
+          "Input",
+          "SpinBtn",
+          "CheckBtn",
+          "BitButton",
+          "LinkBtn",
+          "MenuBtn",
+          "MenuItem",
+          "Slider",
+          "Pointer",
+          "Progress",
+          "Timer1",
+          "InchingBtn",
+          "AssignBtn",
+          "KeyBtn",
+          "TrendChart",
+          "Bar",
+          "BitLamp",
+          "BitFieldMultiStatusLamp",
+          "Canvas",
+          "QRCode",
+          "TextScrolling",
+          "ImageSwipe",
+          "KbInput",
+          "KbLimits"
+        ]
+      },
+      {
+        "rank": 2,
+        "name": "text",
+        "caption": "文本/时钟",
+        "types": [
+          "Text",
+          "Clock"
+        ]
+      },
+      {
+        "rank": 3,
+        "name": "image",
+        "caption": "图标/装饰图片（非全屏）",
+        "types": [
+          "Image",
+          "ImageDyn"
+        ]
+      },
+      {
+        "rank": 4,
+        "name": "shape",
+        "caption": "面板/形状",
+        "types": [
+          "Rect",
+          "RoundRect",
+          "Ellipse",
+          "Line"
+        ]
+      },
+      {
+        "rank": 5,
+        "name": "page-background",
+        "caption": "全屏背景图（必须最后）",
+        "types": [
+          "Image"
+        ]
+      }
+    ],
+    "constraints": [
+      "C-520",
+      "C-521",
+      "C-522",
+      "C-523"
+    ]
   },
   "templates": {
     "Rect": {

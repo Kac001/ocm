@@ -37,7 +37,7 @@
 | 约束（唯一事实源） | `03-constraints.md` | **每次生成前必读** |
 | 工程/型号/Settings | `05-project.md` | 建工程、选型号、换型号 |
 | 通信/寄存器 | `06-protocol.md` | 寄存器、串口指令、协议数据 |
-| 页面/菜单/键盘 | `07-screens.md` | 页面结构与页面事件 |
+| 页面/菜单/键盘 | `07-screens.md` | 页面结构、页面事件、**z-order 层级顺序** |
 | 控件公共规则 | `08-widgets-common.md` | 任何控件 |
 | 单控件字段 | `09-widgets/f*.md` | 使用某类型控件 |
 | 图片/字体 | `10-images-fonts.md` | **默认必读**：生成图片、引用图片、复制默认字库；参数控件禁止图片替代 |
@@ -65,6 +65,7 @@
 6. 生成后是否读取 `schema/ocmprj.xsd` 或 `ocm-knowledge.json` 做自检（纯读文件）？
 7. 是否已包含 `config/`（来自 `assets/config/`）、`fonts/`（来自 `assets/fonts/`）、`output/` 空目录，并按 zip 规则打包（`[C-707]`、`[C-807]`、`[C-808]`）？
 7a. 是否默认包含至少 1 张图片并登记 `<Images>`，且所有参数/交互控件都是真实控件而非图片替代（`[C-710]`、`[C-712]`）？
+7b. 是否按 z-order 输出 `<Items>`：交互控件/文字在前、面板/背景在后、全屏背景图最后；没有把 `RoundRect/Rect` 写在按钮/文字前面（`[C-520]`–`[C-523]`）？可运行 `tools/check_zorder.py` 审计。
 8. 是否不包含 `tools/`、`preview/` 等非工程内容（`[C-809]`）？
 9. 交付是否包含 `README_generated.md` 的假设清单与未验证项（`[C-106]`）？
 

@@ -55,6 +55,48 @@
 - 样本出现过的控件类型与计数（供参考，不代表必须使用）：
   `ImageDyn`、`Input`、`LinkBtn`、`Rect`、`Image`、`Text`、`CheckBtn`、`RoundRect`、`SpinBtn`、`Progress`、`Timer1`、`Clock`、`BitButton`、`Line`、`InchingBtn`、`Ellipse`、`TrendChart`、`Pointer`、`AssignBtn`、`MenuBtn`、`KeyBtn`。
 
+### 3.1 控件顺序与层级（z-order，必须遵守）
+
+- **`[C-520]` OCM 的方向**：`<Items>` 的顺序就是绘制/命中层级——**先写的在上层（前景），后写的在下层（背景）**。
+  - 注意：竞品 VisualHMI 是“后写在上层”，**方向相反，不得照搬**。
+  - 真实样本依据：T500 工程的背景图（如 800×480 `首页-ZW3.png`）位于页面 Items 的最后一项；背景形状通常出现在前景控件之后。
+- **`[C-521]` 输出顺序（从前景到背景）**：
+  1. **L0** 弹窗/报警浮层（如需要，人工指定放最前）
+  2. **L1** 交互/动态控件：`Input`、`SpinBtn`、`CheckBtn`、`BitButton`、`LinkBtn`、`MenuBtn`、`MenuItem`、`Slider`、`Pointer`、`Progress`、`Timer1`、`InchingBtn`、`AssignBtn`、`KeyBtn`、`TrendChart`、`Bar`、`BitLamp`、`BitFieldMultiStatusLamp`、`Canvas`、`QRCode`、`TextScrolling`、`ImageSwipe`、`KbInput`、`KbLimits`
+  3. **L2** 文本/时钟：`Text`、`Clock`
+  4. **L3** 图标/装饰图片：非全屏 `Image`、`ImageDyn`
+  5. **L4** 面板/形状：`Rect`、`RoundRect`、`Ellipse`、`Line`
+  6. **L5** 全屏背景 `Image`：**必须是该页最后一项**
+- **`[C-522]` 排序方式**：按上述图层做稳定排序（同层保持逻辑顺序）；**不要**按 ID 排序，也**不要**把背景/卡片写在按钮和文字前面。
+- **`[C-523]` 自检**：
+  - 全屏背景 `Image` 不是最后一项 → 错误；
+  - 背景 `Rect/RoundRect/Ellipse` 包含其他控件时，若排在控件前面 → 错误（会盖住控件）；
+  - 同一位置多个交互控件时，期望点击的控件必须更靠前。
+
+**正确示例（前景在前，背景在后）：**
+
+```xml
+<Items>
+  <Item Type="CheckBtn"> ...卡片按钮... </Item>   <!-- L1 前景 -->
+  <Item Type="Text"> ...按钮说明文字... </Item>   <!-- L2 -->
+  <Item Type="RoundRect"> ...卡片底图... </Item>  <!-- L4 背景，排在控件之后 -->
+</Items>
+```
+
+**错误示例（会盖住内容）：**
+
+```xml
+<Items>
+  <Item Type="RoundRect"> ...卡片底图... </Item>  <!-- 背景先写 → 在顶层，盖住按钮/文字 -->
+  <Item Type="CheckBtn"> ... </Item>
+  <Item Type="Text"> ... </Item>
+</Items>
+```
+
+> 键盘 `Keyboards/*/Items` 与菜单 `Menus/*/Items` 同样遵循该顺序（先前景后背景）。
+>
+> 可用 `tools/check_zorder.py <工程目录>` 做只读层级审计（启发式，检查全屏背景位置与形状/控件包含关系）。
+
 ## 4. 页面命名与编号建议
 
 - 页面 `ID` 由生成器顺序分配并保证唯一；样本中 `ID` 与控件 ID 可重复（页面 0 与控件 0 同时存在），但为可读性建议分开号段。

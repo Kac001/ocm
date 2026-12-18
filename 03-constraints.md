@@ -68,6 +68,16 @@
 - **[C-512]** `LookAndFeel` 可为自闭合 `<LookAndFeel />` 或含 `Normal`/`Pressed` 的完整结构；字段顺序按 `08-widgets-common.md`。`样本`
 - **[C-513]** 每个控件的字段仅可使用其自身文档列出的字段（`09-widgets/`）；未见字段标 `TBD`，禁止臆造。`样本/逆向`
 - **[C-514]** 文本类默认 `BkMode=Trans`；`BkMode=Color` 时须提供 `BkColor`（样本一致）。`样本`
+- **[C-520]** **z-order 方向（OCM 专属）**：`<Items>` 子元素顺序即绘制与触摸命中的层级——**先写的在上层/前景，后写的在下层/背景**。真实样本中背景图/背景形状通常位于列表末尾；与竞品“后写在上层”相反，禁止照搬竞品方向。`样本`
+- **[C-521]** **图层输出顺序（前景→背景）**：L0 弹窗/报警浮层（人工指定） → L1 交互/动态控件 → L2 `Text`/`Clock` → L3 图标/装饰图片（非全屏 `Image`/`ImageDyn`） → L4 面板/形状（`Rect`/`RoundRect`/`Ellipse`/`Line`） → L5 全屏背景图（必须为该页**最后一项**）。`规则`
+  - L1：`Input`、`SpinBtn`、`CheckBtn`、`BitButton`、`LinkBtn`、`MenuBtn`、`MenuItem`、`Slider`、`Pointer`、`Progress`、`Timer1`、`InchingBtn`、`AssignBtn`、`KeyBtn`、`TrendChart`、`Bar`、`BitLamp`、`BitFieldMultiStatusLamp`、`Canvas`、`QRCode`、`TextScrolling`、`ImageSwipe`、`KbInput`、`KbLimits`。
+  - 全屏背景图判定：`Image` 的宽 ≥ 页面宽×0.8 且高 ≥ 页面高×0.8（或 `X≤0,Y≤0,Width≥页宽,Height≥页高`）。
+- **[C-522]** **分层排序规则**：生成页面时必须按 `[C-521]` 图层做**稳定排序**（同层保持原有逻辑顺序）；禁止按控件 ID、XML 创建顺序或“所有类型分组”随意输出。背景/卡片必须在控件与文字之后，全屏背景图必须是该页最后一个 Item。`规则`
+- **[C-523]** **z-order 自检**：
+  1. 全屏背景 `Image` 若存在，必须是该页最后一项；
+  2. 若 `Rect`/`RoundRect`/`Ellipse`（`Filled=true`）或大图包含其他 Item 中心点且面积明显更大，则其索引必须**大于**被包含的前景 Item（即排在后面）；
+  3. 同一位置有多个交互控件时，期望被点击的控件必须更靠前；
+  4. 不满足时不得交付，先按 `[C-522]` 重新排序并记录在 `README_generated.md`。`规则`
 
 ## C-60 寄存器
 

@@ -466,6 +466,23 @@ knowledge['imagePolicy']=OrderedDict([
     ('themesPath','assets/themes/'),
     ('themesCount',len(theme_files)),
 ])
+# ---------- z-order metadata ----------
+knowledge['zOrder']=OrderedDict([
+    ('direction','first-is-top'),
+    ('rule','<Items> order = draw/hit order: earlier item is on top/front; later items are lower/background. Opposite of VisualHMI.'),
+    ('sampleEvidence','T500 sample: full-page background images are last; background shapes usually come after foreground controls.'),
+    ('stableSort',True),
+    ('fullPageImage',{'minWidthRatio':0.8,'minHeightRatio':0.8,'mustBeLast':True}),
+    ('layers',[
+        {'rank':0,'name':'overlay','caption':'弹窗/报警浮层（人工指定，最前）','types':[]},
+        {'rank':1,'name':'interactive','caption':'交互/动态控件','types':['Input','SpinBtn','CheckBtn','BitButton','LinkBtn','MenuBtn','MenuItem','Slider','Pointer','Progress','Timer1','InchingBtn','AssignBtn','KeyBtn','TrendChart','Bar','BitLamp','BitFieldMultiStatusLamp','Canvas','QRCode','TextScrolling','ImageSwipe','KbInput','KbLimits']},
+        {'rank':2,'name':'text','caption':'文本/时钟','types':['Text','Clock']},
+        {'rank':3,'name':'image','caption':'图标/装饰图片（非全屏）','types':['Image','ImageDyn']},
+        {'rank':4,'name':'shape','caption':'面板/形状','types':['Rect','RoundRect','Ellipse','Line']},
+        {'rank':5,'name':'page-background','caption':'全屏背景图（必须最后）','types':['Image']},
+    ]),
+    ('constraints',['C-520','C-521','C-522','C-523']),
+])
 knowledge['templates']=templates
 
 with open(os.path.join(ROOT,'ocm-knowledge.json'),'w',encoding='utf-8') as f:

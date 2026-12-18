@@ -121,11 +121,7 @@
         <Bk><Color>0xFF000000</Color></Bk>
       </Prop>
       <Items>
-        <Item Type="Rect">
-          <Locked>false</Locked><Name /><ID>100</ID>
-          <X>0</X><Y>0</Y><Width>800</Width><Height>48</Height>
-          <Filled>true</Filled><Color>0xFF202020</Color>
-        </Item>
+        <!-- z-order: 先写前景，后写背景（[C-520]~[C-523]） -->
         <Item Type="Text">
           <Locked>false</Locked><Name /><ID>101</ID>
           <X>16</X><Y>60</Y><Width>400</Width><Height>32</Height>
@@ -136,6 +132,11 @@
           <Locked>false</Locked><Name /><ID>102</ID>
           <X>16</X><Y>104</Y><Width>32</Width><Height>32</Height>
           <File><ID>0</ID><Checked>true</Checked><Src>icon.png</Src></File>
+        </Item>
+        <Item Type="Rect">
+          <Locked>false</Locked><Name /><ID>100</ID>
+          <X>0</X><Y>0</Y><Width>800</Width><Height>48</Height>
+          <Filled>true</Filled><Color>0xFF202020</Color>
         </Item>
       </Items>
     </Page>
@@ -152,4 +153,4 @@
 </Project>
 ```
 
-> 该示例含 `Rect`、`Text`（`Font=16`）与 `Image`（`icon.png`，32×32）；交付前必须按 [C-801] 从 `assets/config/` 复制 `config/`、从 `assets/fonts/` 复制 `fonts/`（含 `fonts.xml` 与全部 `.bin`），生成 `images/icon.png` 并登记到 `<Images>`，保留空目录 `output/`。AI 只写文件/生成素材，不运行目标软件；是否与原版兼容由用户侧验证。
+> 该示例按 z-order 前景在前、背景在后排列：`Text` → `Image` → `Rect`（背景 `Rect` 最后）。交付前必须按 [C-801] 从 `assets/config/` 复制 `config/`、从 `assets/fonts/` 复制 `fonts/`（含 `fonts.xml` 与全部 `.bin`），生成 `images/icon.png` 并登记到 `<Images>`，保留空目录 `output/`。AI 只写文件/生成素材，不运行目标软件；是否与原版兼容由用户侧验证。

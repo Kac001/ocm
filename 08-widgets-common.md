@@ -154,6 +154,15 @@
 - 空引用样本表现为 `<File />`（`Image` 样本中 297 个均为空）。
 - 具体字段名按控件不同：`File`（Image）、`Image`（ImageSwipe/BkImage）、`PointerImage`（Pointer）、`ImageOn`/`ImageOff`（BitLamp）、`BkImage`/`BkImageActive`。
 
+## 7a. 控件层级顺序（z-order）
+
+- **`[C-520]`**：`<Items>` 顺序 = 层级；**先写的在上层（前景），后写的在下层（背景）**（OCM 与 VisualHMI 相反，禁止照搬“后写在上层”）。
+- **`[C-521]` 从前景到背景的推荐层序**：
+  `L0 浮层/弹窗` → `L1 交互/动态控件` → `L2 Text/Clock` → `L3 图标/装饰 Image` → `L4 Rect/RoundRect/Ellipse/Line` → `L5 全屏背景 Image（最后一项）`
+- **`[C-522]`**：按层稳定排序，不按 ID 排序；背景必须写在控件/文字之后。
+- **`[C-523]`**：全屏背景必须是最后一项；被 `Rect/RoundRect/Ellipse` 包含的控件不得排在该形状之前。
+- 常见错误：`RoundRect 卡片背景 → CheckBtn → Text`（背景在最前会盖住按钮和文字）。正确：`CheckBtn → Text → RoundRect`。
+
 ## 7b. 参数控件不能由图片替代
 
 - **硬约束 `[C-712]`**：`Input`、`SpinBtn`、`CheckBtn`、`BitButton`、`Slider`、`Progress`、`Timer1`、`InchingBtn`、`AssignBtn`、`KeyBtn`、`LinkBtn`、`MenuBtn`、`MenuItem` 等参数/交互控件必须使用真实控件并保留 `Reg`/`Value`/`Delta`/`Link` 等行为字段。

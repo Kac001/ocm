@@ -84,6 +84,16 @@ if os.path.exists(os.path.join(cfg_dir,'sysregs.xml')):
     except Exception as e:
         err('config assets check failed: %s'%e)
 if not K.get('packaging',{}).get('outputDirRequired'): err('knowledge packaging.outputDirRequired must be true')
+# z-order metadata
+zo=K.get('zOrder',{})
+if zo.get('direction')!='first-is-top': err('knowledge zOrder.direction must be first-is-top')
+if not zo.get('stableSort'): err('knowledge zOrder.stableSort must be true')
+ztypes=set()
+for layer in zo.get('layers',[]):
+    ztypes.update(layer.get('types',[]))
+acc_types=set(acc)
+if not acc_types.issubset(ztypes): err('zOrder layers missing types: %s'%(sorted(acc_types-ztypes)))
+if not zo.get('fullPageImage',{}).get('mustBeLast'): err('knowledge zOrder.fullPageImage.mustBeLast must be true')
 # 3d. image policy + themes assets
 ip=K.get('imagePolicy',{})
 if not ip.get('requireImageByDefault'): err('knowledge imagePolicy.requireImageByDefault must be true')
@@ -101,7 +111,7 @@ else:
 
 # 4. C-xxx / D-xx references resolve
 constraint_ids=set(re.findall(r'\*\*\[(C-\d+)\]\*\*', open(os.path.join(ROOT,'03-constraints.md'),encoding='utf-8').read()))
-for cid in ('C-707','C-710','C-711','C-712','C-713','C-714','C-715','C-807','C-808','C-809'):
+for cid in ('C-520','C-521','C-522','C-523','C-707','C-710','C-711','C-712','C-713','C-714','C-715','C-807','C-808','C-809'):
     if cid not in constraint_ids: err('missing constraint %s'%cid)
 disc_ids=set(re.findall(r'\*\*(D-\d+)\*\*', open(os.path.join(ROOT,'21-discrepancies.md'),encoding='utf-8').read()))
 for md in glob.glob(os.path.join(ROOT,'**','*.md'),recursive=True):
