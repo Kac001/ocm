@@ -92,12 +92,15 @@
 
 ## C-80 可选二进制产物（默认不生成）
 
-- **[C-801]** 工程源文件目录**必须**包含：`project.ocmprj`、`config/initparams.xml`、`config/sysregs.xml`、`fonts/`（`fonts.xml` + `.bin`，来源于 `assets/fonts/`）、`images/`（可为空目录）、`README_generated.md`；`output/` 仅在交付二进制产物时创建；AI 不运行任何编译/生成软件。`规则`
+- **[C-801]** 工程源文件目录**必须**包含：`project.ocmprj`、`config/initparams.xml`、`config/sysregs.xml`（来源于 `assets/config/`）、`fonts/`（`fonts.xml` + `.bin`，来源于 `assets/fonts/`）、`images/`（可为空目录）、`output/`（**必须存在的空目录**，供原版编译写入 `output/project.ocmbin`）、`README_generated.md`；AI 不运行任何编译/生成软件。`规则`
 - **[C-802]** 生成方式：AI 直接写文件；禁止启动/调用/自动化任何软件来生成工程文件或二进制产物。原版程序名称仅用于格式来源/兼容性说明。`规则`
 - **[C-803]** 若用户明确要求二进制产物：只能按 `13-binary-formats.md` 直接写文件；`.ocmmfg` 命名为 `output/<工程名>.ocmmfg`；`.ocmbin` 仅部分格式已知，不承诺可完整生成，必须标 TBD。`规则`
 - **[C-804]** `.ocmmfg` 头 `0x168` 字节，magic `4F 43 4D 00 4D 46 47 00`；9 条 16 字节段记录；数据段按 type 1..9 存放，偏移按 `offset += offset & 0x1ff` 对齐；CRC32 为标准 CRC32。`逆向`
 - **[C-805]** `.ocmbin` 头/段表仅部分已知（`$PRJBIN$`、段描述符表等）；缺失字段不得臆造，禁止通过运行外部软件补全。`规则/TBD`
 - **[C-806]** `.ocmbin` 的 magic 为 `$PRJBIN$`；头/段表细节见 `13-binary-formats.md`；不得伪造“生成成功”的结论。`逆向`
+- **[C-807]** 默认设备配置位于仓库 `assets/config/{initparams.xml,sysregs.xml}`：AI 必须复制到 `<project>/config/`，不得自行编造 `CurveBuf`/系统寄存器；该模板来自 `OCM800480T500-5D` 样本，跨型号时按型号确认并在假设中标注（TBD）。`规则`
+- **[C-808]** 交付 zip 时：必须保留 `output/`、`images/` 等目录项（空目录也要写入 zip，或放 `.keep` 占位，解压后 `output/` 必须存在）；非 ASCII 文件名必须写 UTF-8 标志（避免 GBK 未标记导致乱码），建议预览等文件用 ASCII 名。`规则`
+- **[C-809]** 默认交付只含标准工程目录与 `README_generated.md`；不包含 `tools/`、`preview/`、生成脚本等非工程内容（用户明确要求保留时除外，且需在 README 说明）。`规则`
 
 ## C-90 通信与固件
 

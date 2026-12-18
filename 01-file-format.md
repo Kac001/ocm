@@ -98,12 +98,12 @@
 ├── project.ocmprj          # 本文件
 ├── images/                 # 图片文件；可选 images/files.xml
 ├── config/
-│   ├── initparams.xml      # 设备初始化参数（工程配套）
-│   └── sysregs.xml         # 系统寄存器（工程配套）
+│   ├── initparams.xml      # 设备初始化参数（从 assets/config/ 复制）
+│   └── sysregs.xml         # 系统寄存器（从 assets/config/ 复制）
 ├── fonts/                  # 从 assets/fonts/ 复制
 │   ├── fonts.xml
 │   └── *.bin               # 字体点阵
-└── output/                 # 可选：仅直接写二进制产物时创建
+└── output/                 # 必须存在的空目录（原版编译写入 project.ocmbin）
 ```
 
 目录与必需项见 `[C-801]`；`config`、`fonts`、`images` 的字段见 `05-project.md`、`10-images-fonts.md`。

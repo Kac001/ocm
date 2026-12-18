@@ -1206,7 +1206,7 @@
     },
     {
       "id": "C-801",
-      "title": "工程源文件目录**必须**包含：`project.ocmprj`、`config/initparams.xml`、`config/sysregs.xml`、`fonts/`（`fonts.xml` + `.bin`，来源于 `assets/fonts/`）、`images/`（可为空目录）、`README_genera",
+      "title": "工程源文件目录**必须**包含：`project.ocmprj`、`config/initparams.xml`、`config/sysregs.xml`（来源于 `assets/config/`）、`fonts/`（`fonts.xml` + `.bin`，来源于 `assets/fonts/`）、`images/`",
       "source": "规则"
     },
     {
@@ -1233,6 +1233,21 @@
       "id": "C-806",
       "title": "`.ocmbin` 的 magic 为 `$PRJBIN$`；头/段表细节见 `13-binary-formats.md`；不得伪造“生成成功”的结论。",
       "source": "逆向"
+    },
+    {
+      "id": "C-807",
+      "title": "默认设备配置位于仓库 `assets/config/{initparams.xml,sysregs.xml}`：AI 必须复制到 `<project>/config/`，不得自行编造 `CurveBuf`/系统寄存器；该模板来自 `OCM800480T500-5D` 样本，跨型号时按型号确认并在假设中标注（TBD）。",
+      "source": "规则"
+    },
+    {
+      "id": "C-808",
+      "title": "交付 zip 时：必须保留 `output/`、`images/` 等目录项（空目录也要写入 zip，或放 `.keep` 占位，解压后 `output/` 必须存在）；非 ASCII 文件名必须写 UTF-8 标志（避免 GBK 未标记导致乱码），建议预览等文件用 ASCII 名。",
+      "source": "规则"
+    },
+    {
+      "id": "C-809",
+      "title": "默认交付只含标准工程目录与 `README_generated.md`；不包含 `tools/`、`preview/`、生成脚本等非工程内容（用户明确要求保留时除外，且需在 README 说明）。",
+      "source": "规则"
     },
     {
       "id": "C-901",
@@ -1494,6 +1509,46 @@
         "sbcFile": "ascii_16x32.bin",
         "mbcFile": "gbk_32x32.bin"
       }
+    ]
+  },
+  "config": {
+    "assetsPath": "assets/config/",
+    "projectPath": "config/",
+    "files": [
+      "initparams.xml",
+      "sysregs.xml"
+    ],
+    "required": true,
+    "constraint": "C-807",
+    "sourceModel": "OCM800480T500-5D",
+    "note": "Default template from T500-5D sample; other models may need different CurveBuf/sysregs (TBD).",
+    "sysregsCount": 26,
+    "sysregsFirstAddr": 65280,
+    "sysregsLastAddr": 65305,
+    "curveBuf": [
+      780,
+      780,
+      780,
+      780,
+      476,
+      476,
+      476,
+      476
+    ]
+  },
+  "packaging": {
+    "requiredDirs": [
+      "output/",
+      "images/",
+      "fonts/",
+      "config/"
+    ],
+    "outputDirRequired": true,
+    "zipRules": [
+      "include directory entry output/ (empty allowed) or placeholder file",
+      "non-ASCII filenames require UTF-8 flag; prefer ASCII names",
+      "default package excludes tools/ and preview/",
+      "constraints: C-808, C-809"
     ]
   },
   "templates": {

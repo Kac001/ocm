@@ -417,6 +417,34 @@ knowledge['fonts']=OrderedDict([
     ('constraint','C-707'),
     ('items',fonts_meta),
 ])
+# ---------- default config (assets/config) ----------
+cfg_meta=OrderedDict()
+cfg_dir=os.path.join(ROOT,'assets','config')
+cfg_meta['assetsPath']='assets/config/'
+cfg_meta['projectPath']='config/'
+cfg_meta['files']=['initparams.xml','sysregs.xml']
+cfg_meta['required']=True
+cfg_meta['constraint']='C-807'
+cfg_meta['sourceModel']='OCM800480T500-5D'
+cfg_meta['note']='Default template from T500-5D sample; other models may need different CurveBuf/sysregs (TBD).'
+if os.path.exists(os.path.join(cfg_dir,'sysregs.xml')):
+    sr=ET.parse(os.path.join(cfg_dir,'sysregs.xml')).getroot()
+    regs=sr.findall('.//Reg')
+    cfg_meta['sysregsCount']=len(regs)
+    cfg_meta['sysregsFirstAddr']=int(regs[0].findtext('Addr')) if regs else None
+    cfg_meta['sysregsLastAddr']=int(regs[-1].findtext('Addr')) if regs else None
+if os.path.exists(os.path.join(cfg_dir,'initparams.xml')):
+    ir=ET.parse(os.path.join(cfg_dir,'initparams.xml')).getroot()
+    buf=ir.find('CurveBuf')
+    if buf is not None:
+        cfg_meta['curveBuf']=[int(e.text) for e in buf]
+knowledge['config']=cfg_meta
+
+knowledge['packaging']=OrderedDict([
+    ('requiredDirs',['output/','images/','fonts/','config/']),
+    ('outputDirRequired',True),
+    ('zipRules',['include directory entry output/ (empty allowed) or placeholder file','non-ASCII filenames require UTF-8 flag; prefer ASCII names','default package excludes tools/ and preview/','constraints: C-808, C-809']),
+])
 knowledge['templates']=templates
 
 with open(os.path.join(ROOT,'ocm-knowledge.json'),'w',encoding='utf-8') as f:

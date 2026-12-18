@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Doc Schema="44">
+  <Power>
+    <StandbyTime>0</StandbyTime>
+  </Power>
+  <Screen>
+    <Rotation>None</Rotation>
+    <UpdateInterval>200</UpdateInterval>
+    <NormalBrightness>122</NormalBrightness>
+    <StandbyBrightness>5</StandbyBrightness>
+  </Screen>
+  <Touch>
+    <TouchEnable>true</TouchEnable>
+    <TouchNotify>Disabled</TouchNotify>
+  </Touch>
+  <Sound>
+    <SoundEnable>true</SoundEnable>
+    <SoundAlert>HitControl</SoundAlert>
+  </Sound>
+  <Comm>
+    <Baudrate>57600</Baudrate>
+    <CmdCRC>false</CmdCRC>
+    <CmdACK>false</CmdACK>
+    <CmdHdr>A55A</CmdHdr>
+    <CmdVarLE>false</CmdVarLE>
+  </Comm>
+  <CurveBuf>
+    <buf0>780</buf0>
+    <buf1>780</buf1>
+    <buf2>780</buf2>
+    <buf3>780</buf3>
+    <buf4>476</buf4>
+    <buf5>476</buf5>
+    <buf6>476</buf6>
+    <buf7>476</buf7>
+  </CurveBuf>
+</Doc>

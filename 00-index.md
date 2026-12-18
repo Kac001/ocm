@@ -62,13 +62,15 @@
 4. 是否检查 `21-discrepancies.md` 中与当前版本/控件相关项？
 5. 是否只做“直接写文件”，没有计划调用/依赖任何软件？
 6. 生成后是否读取 `schema/ocmprj.xsd` 或 `ocm-knowledge.json` 做自检（纯读文件）？
-7. 交付是否包含 `README_generated.md` 的假设清单与未验证项（`[C-106]`）？
+7. 是否已包含 `config/`（来自 `assets/config/`）、`fonts/`（来自 `assets/fonts/`）、`output/` 空目录，并按 zip 规则打包（`[C-707]`、`[C-807]`、`[C-808]`）？
+8. 是否不包含 `tools/`、`preview/` 等非工程内容（`[C-809]`）？
+9. 交付是否包含 `README_generated.md` 的假设清单与未验证项（`[C-106]`）？
 
 ## 5. 术语
 
 | 术语 | 含义 |
 |---|---|
-| 工程 / project | `.ocmprj` XML 文件及其所在目录（images/config/fonts） |
+| 工程 / project | `.ocmprj` XML 文件及其所在目录（images/config/fonts/output） |
 | 页面 / page | `<Pages><Page>`，含 `<Prop>` 与 `<Items>` |
 | 控件 / widget / item | `<Item Type="...">`，本版共 34 种 Type（`08-widgets-common.md`） |
 | 键盘 / 菜单 | `<Keyboards><Keyboard>` / `<Menus><Menu>`，结构同 Page（Prop+Items） |

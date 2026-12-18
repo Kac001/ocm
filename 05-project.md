@@ -8,10 +8,10 @@
 <project>/
 ├── project.ocmprj
 ├── images/                 # 可选图片 + files.xml
-├── config/initparams.xml   # 设备参数（工程配套）
-├── config/sysregs.xml      # 系统寄存器（工程配套）
+├── config/initparams.xml   # 设备参数（从 assets/config/ 复制）
+├── config/sysregs.xml      # 系统寄存器（从 assets/config/ 复制）
 ├── fonts/fonts.xml + *.bin # 字库（必须，从 assets/fonts/ 复制）
-└── output/                 # 可选：仅直接写二进制产物时创建
+└── output/                 # 必须存在的空目录（原版编译写入 project.ocmbin）
 ```
 
 见 `[C-801]`。
@@ -83,7 +83,7 @@
 ```
 
 - 枚举取值：`Rotation=None`（其他值 TBD）、`TouchNotify=Disabled`、`SoundAlert=HitControl`（其他值 TBD）。
-- 若工程没有特殊硬件参数，直接复制套件/样本 `config/` 默认文件，避免手写错误。
+- 默认配置模板在仓库 `assets/config/`（`initparams.xml` + `sysregs.xml`，来自 T500-5D 样本）：生成时必须直接复制到 `<project>/config/`（`[C-807]`），不得自行编造 `CurveBuf` 或系统寄存器。
 - `Comm` 字段直接决定 `06-protocol.md` 的指令帧是否带 CRC/ACK 及字节序。
 
 ## 5. 系统寄存器 `config/sysregs.xml`
@@ -145,4 +145,4 @@
 </Project>
 ```
 
-> 该示例含 1 个 `Rect` 与 1 个 `Text`（`Font=16`）；交付前必须按 [C-801] 补齐 `config/`、并从 `assets/fonts/` 复制 `fonts/`（含 `fonts.xml` 与全部 `.bin`）。`output/` 仅在直接生成二进制产物时创建。AI 只写文件，不运行任何软件；是否与原版兼容由用户侧验证。
+> 该示例含 1 个 `Rect` 与 1 个 `Text`（`Font=16`）；交付前必须按 [C-801] 从 `assets/config/` 复制 `config/`、从 `assets/fonts/` 复制 `fonts/`（含 `fonts.xml` 与全部 `.bin`），并保留空目录 `output/`。AI 只写文件，不运行任何软件；是否与原版兼容由用户侧验证。

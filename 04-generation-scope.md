@@ -28,14 +28,21 @@ AI **不得**为了使生成工作而启动、调用、自动化、驱动或依�
 <output>/
 ├── project.ocmprj          # AI 直接写出的 XML
 ├── images/                 # 引用到的图片（来自仓库/用户提供/占位图）
-├── config/initparams.xml   # AI 直接写出或复用默认配置文本
-├── config/sysregs.xml      # AI 直接写出
+├── config/
+│   ├── initparams.xml      # 必须从仓库 assets/config/ 复制
+│   └── sysregs.xml         # 必须从仓库 assets/config/ 复制
 ├── fonts/                  # 必须从仓库 assets/fonts/ 复制（fonts.xml + *.bin）
-├── output/                 # 可选：仅当需放置二进制产物文件
+├── output/                 # 必须保留的空目录（原版编译写入 project.ocmbin）
 └── README_generated.md     # 假设、清单、未验证项
 ```
 
-`output/` 仅在用户要求直接生成二进制产物时创建；AI 不运行编译器。
+`output/` 即使为空也**必须存在**：原版编译会向 `output/project.ocmbin` 写入，目录缺失会报“创建输出文件失败，系统找不到指定的路径”。AI 不运行编译器。
+
+### 3.1 zip 打包规则
+
+- 必须把 `output/` 作为目录项写入 zip（空目录也不能丢）；或者放一个占位文件（如 `output/.keep`），保证解压后 `output/` 存在。
+- 非 ASCII 文件名必须在 zip 中设置 UTF-8 标志，建议 `preview/` 等文件名用 ASCII（如 `page0_home.png`），避免 GBK 未标记造成乱码。
+- 默认只打包标准工程目录 + `README_generated.md`，不包含 `tools/`、`preview/` 等非工程内容（`[C-808]`、`[C-809]`）。
 
 ## 4. 可选二进制产物
 
@@ -45,9 +52,9 @@ AI **不得**为了使生成工作而启动、调用、自动化、驱动或依�
 
 ## 5. 允许的辅助行为（不涉及操控软件）
 
-- 读取文档、仓库文本、图片尺寸/格式信息，以及仓库自带的 `assets/fonts/` 字体资源；
+- 读取文档、仓库文本、图片尺寸/格式信息，以及仓库自带的 `assets/fonts/`、`assets/config/` 资源；
 - 解析/校验 AI 自己写出的 XML（例如按 `schema/ocmprj.xsd` 或 `ocm-knowledge.json` 自检）；
-- 用纯阅读方式检查图片是否存在、字体 ID 是否在 `fonts.xml` 中；
+- 用纯阅读方式检查图片是否存在、字体 ID 是否在 `fonts.xml` 中、`output/` 空目录是否保留；
 - 输出文件内容让用户自行保存（若 AI 无文件写入能力）。
 
 ## 6. 验证与责任边界

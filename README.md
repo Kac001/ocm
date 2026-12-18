@@ -43,6 +43,7 @@
 | `20-template-schema.md` | 属性模板契约（字段元数据约定） |
 | `21-discrepancies.md` | `[D-xx]` 已知差异/未验证项，禁止当事实使用 |
 | `assets/fonts/` | **默认字库**：`fonts.xml` + 16 个 `.bin`（生成工程时复制到 `fonts/`） |
+| `assets/config/` | **默认设备配置**：`initparams.xml` + `sysregs.xml`（复制到 `config/`） |
 | `schema/` | 机器可校验 Schema（工程结构、模板项、知识文件） |
 | `ocm-knowledge.json` | 机器可读知识：57 型号、34 类型、字段、枚举、约束 ID |
 | `tools/` | **仅维护本分档包**用的生成/校验脚本，不是工程生成器 |
@@ -60,9 +61,10 @@
 <output>/
 ├── project.ocmprj          # 必需（C-201 / C-204）
 ├── images/                 # 必需；可空目录，引用图片时必须有对应文件
-├── config/initparams.xml   # 必需（与套件兼容）
-├── config/sysregs.xml      # 必需（与套件兼容）
+├── config/initparams.xml   # 必需：从 assets/config/ 复制
+├── config/sysregs.xml      # 必需：从 assets/config/ 复制
 ├── fonts/                  # 必需：从 assets/fonts/ 复制（fonts.xml + *.bin）
+├── output/                 # 必需：空目录（原版编译写入 project.ocmbin）
 └── README_generated.md     # 假设、清单、未验证项
 ```
 
@@ -71,10 +73,15 @@
 ## 仓库自带资源
 
 ```text
-assets/fonts/
-├── fonts.xml     # 默认 15 个字体（ID 0–6、10–17；默认 Checked 15/16/17）
-├── *.bin         # 16 个点阵字体文件（含未注册的 gb2312_24x24.bin）
-└── SHA256SUMS
+assets/
+├── config/
+│   ├── initparams.xml   # 默认设备参数（T500-5D 样本）
+│   ├── sysregs.xml      # 系统寄存器 0xFF00–0xFF19（26 个）
+│   └── SHA256SUMS
+└── fonts/
+    ├── fonts.xml        # 默认 15 个字体（ID 0–6、10–17；默认 Checked 15/16/17）
+    ├── *.bin            # 16 个点阵字体文件（含未注册的 gb2312_24x24.bin）
+    └── SHA256SUMS
 ```
 
-生成工程时必须把 `assets/fonts/fonts.xml` 与 `.bin` 复制到 `<project>/fonts/`（`[C-707]`）。
+生成工程时必须把 `assets/fonts/*` 复制到 `<project>/fonts/`、`assets/config/*.xml` 复制到 `<project>/config/`，并创建空目录 `output/`（`[C-707]`、`[C-807]`、`[C-801]`）。
