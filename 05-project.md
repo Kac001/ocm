@@ -132,6 +132,11 @@
           <Font>16</Font><MarginH>0</MarginH><MarginV>0</MarginV><LineGap>0</LineGap><CharGap>0</CharGap>
           <Align>TopLeft</Align><BkMode>Trans</BkMode><Color>0xFFFFFFFF</Color><Text>Hello</Text>
         </Item>
+        <Item Type="Image">
+          <Locked>false</Locked><Name /><ID>102</ID>
+          <X>16</X><Y>104</Y><Width>32</Width><Height>32</Height>
+          <File><ID>0</ID><Checked>true</Checked><Src>icon.png</Src></File>
+        </Item>
       </Items>
     </Page>
   </Pages>
@@ -141,8 +146,10 @@
       <Notify>false</Notify><Type>U16</Type><Min>0</Min><Max>65535</Max><Ini>0</Ini>
     </Reg>
   </Regs>
-  <Images />
+  <Images>
+    <Image><ID>0</ID><Checked>true</Checked><Src>icon.png</Src><Width>32</Width><Height>32</Height></Image>
+  </Images>
 </Project>
 ```
 
-> 该示例含 1 个 `Rect` 与 1 个 `Text`（`Font=16`）；交付前必须按 [C-801] 从 `assets/config/` 复制 `config/`、从 `assets/fonts/` 复制 `fonts/`（含 `fonts.xml` 与全部 `.bin`），并保留空目录 `output/`。AI 只写文件，不运行任何软件；是否与原版兼容由用户侧验证。
+> 该示例含 `Rect`、`Text`（`Font=16`）与 `Image`（`icon.png`，32×32）；交付前必须按 [C-801] 从 `assets/config/` 复制 `config/`、从 `assets/fonts/` 复制 `fonts/`（含 `fonts.xml` 与全部 `.bin`），生成 `images/icon.png` 并登记到 `<Images>`，保留空目录 `output/`。AI 只写文件/生成素材，不运行目标软件；是否与原版兼容由用户侧验证。

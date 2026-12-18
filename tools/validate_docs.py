@@ -84,10 +84,24 @@ if os.path.exists(os.path.join(cfg_dir,'sysregs.xml')):
     except Exception as e:
         err('config assets check failed: %s'%e)
 if not K.get('packaging',{}).get('outputDirRequired'): err('knowledge packaging.outputDirRequired must be true')
+# 3d. image policy + themes assets
+ip=K.get('imagePolicy',{})
+if not ip.get('requireImageByDefault'): err('knowledge imagePolicy.requireImageByDefault must be true')
+if not ip.get('realControlsMustBeReal'): err('knowledge imagePolicy.realControlsMustBeReal must be true')
+theme_dir=os.path.join(ROOT,'assets','themes')
+if not os.path.isdir(theme_dir):
+    err('missing assets/themes directory')
+else:
+    theme_imgs=[]
+    for dp,dn,fn in os.walk(theme_dir):
+        for x in fn:
+            if x.lower().endswith(('.png','.bmp')): theme_imgs.append(x)
+    if len(theme_imgs)!=65: err('expected 65 theme images, got %d'%len(theme_imgs))
+    if ip.get('themesCount')!=len(theme_imgs): err('knowledge imagePolicy.themesCount mismatch')
 
 # 4. C-xxx / D-xx references resolve
 constraint_ids=set(re.findall(r'\*\*\[(C-\d+)\]\*\*', open(os.path.join(ROOT,'03-constraints.md'),encoding='utf-8').read()))
-for cid in ('C-707','C-807','C-808','C-809'):
+for cid in ('C-707','C-710','C-711','C-712','C-713','C-714','C-715','C-807','C-808','C-809'):
     if cid not in constraint_ids: err('missing constraint %s'%cid)
 disc_ids=set(re.findall(r'\*\*(D-\d+)\*\*', open(os.path.join(ROOT,'21-discrepancies.md'),encoding='utf-8').read()))
 for md in glob.glob(os.path.join(ROOT,'**','*.md'),recursive=True):

@@ -154,6 +154,12 @@
 - 空引用样本表现为 `<File />`（`Image` 样本中 297 个均为空）。
 - 具体字段名按控件不同：`File`（Image）、`Image`（ImageSwipe/BkImage）、`PointerImage`（Pointer）、`ImageOn`/`ImageOff`（BitLamp）、`BkImage`/`BkImageActive`。
 
+## 7b. 参数控件不能由图片替代
+
+- **硬约束 `[C-712]`**：`Input`、`SpinBtn`、`CheckBtn`、`BitButton`、`Slider`、`Progress`、`Timer1`、`InchingBtn`、`AssignBtn`、`KeyBtn`、`LinkBtn`、`MenuBtn`、`MenuItem` 等参数/交互控件必须使用真实控件并保留 `Reg`/`Value`/`Delta`/`Link` 等行为字段。
+- 图片只能用作装饰、图标、背景或 `LookAndFeel` 的 `Normal`/`Pressed` 外观；不能生成一张带按钮/输入框的图片来代替真实控件。
+- 静态 `Image`/`ImageDyn` 只适合展示图片素材；参数显示（数值/文本/进度/选择）必须用对应的真实控件。
+
 ## 8. 生成顺序建议
 
 1. 从 `ocm-knowledge.json` 选 `model`；

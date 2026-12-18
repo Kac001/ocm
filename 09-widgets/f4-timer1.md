@@ -7,6 +7,8 @@
 
 周期定时修改寄存器值（Interval ms）。
 
+> 参数/交互控件约束：必须使用本真实控件，不得用图片代替（`[C-712]`）。
+
 ## 必填字段
 
 `Locked`、`Name`、`ID`、`X`、`Y`、`Width`、`Height`、`Reg`、`Interval`

@@ -15,9 +15,10 @@
 
 1. **先读约束**：任何写入前必须加载 `00-index.md` 与 `03-constraints.md`；边界见 `04-generation-scope.md`。
 2. **需求不清先引导**：按 `02-clarify.md` 向用户确认必问项，或走默认模板并输出假设清单。
-3. **按类型写控件**：查 `09-widgets/` 对应控件文档，字段必须来自已记录字段。
-4. **自检**：用 `schema/*.schema.json`、`schema/ocmprj.xsd` 与 `ocm-knowledge.json` 校验型号、类型、字段、ID、寄存器、图片；全部由 AI 读文件完成。
-5. **交付文件**：默认输出工程源文件包 + `README_generated.md`，无需任何外部程序。
+3. **按类型写控件**：查 `09-widgets/` 对应控件文档，字段必须来自已记录字段；**参数/交互控件必须是真实控件，不能用图片代替**（`[C-712]`）。
+4. **生成/选取图片**：没有图片素材时按 `10-images-fonts.md` 生成（图像生成/程序化绘制）或取 `assets/themes/`，并登记 `<Images>`（`[C-710]`–`[C-715]`）。
+5. **自检**：用 `schema/*.schema.json`、`schema/ocmprj.xsd` 与 `ocm-knowledge.json` 校验型号、类型、字段、ID、寄存器、图片；全部由 AI 读文件完成。
+6. **交付文件**：默认输出工程源文件包 + `README_generated.md`，无需任何目标工程软件。
 
 > 可选二进制产物（`.ocmbin`/`.ocmmfg`）只能由 AI **直接按格式写文件**；不通过运行原版软件生成，格式未明确处必须标 TBD（见 `13-binary-formats.md`）。
 
@@ -44,6 +45,7 @@
 | `21-discrepancies.md` | `[D-xx]` 已知差异/未验证项，禁止当事实使用 |
 | `assets/fonts/` | **默认字库**：`fonts.xml` + 16 个 `.bin`（生成工程时复制到 `fonts/`） |
 | `assets/config/` | **默认设备配置**：`initparams.xml` + `sysregs.xml`（复制到 `config/`） |
+| `assets/themes/` | **主题素材库**：65 张 PNG（按钮/滑块/指针/背景素材），作为图片兜底 |
 | `schema/` | 机器可校验 Schema（工程结构、模板项、知识文件） |
 | `ocm-knowledge.json` | 机器可读知识：57 型号、34 类型、字段、枚举、约束 ID |
 | `tools/` | **仅维护本分档包**用的生成/校验脚本，不是工程生成器 |
@@ -60,7 +62,7 @@
 ```text
 <output>/
 ├── project.ocmprj          # 必需（C-201 / C-204）
-├── images/                 # 必需；可空目录，引用图片时必须有对应文件
+├── images/                 # 必需；默认至少 1 张图片并登记 <Images>（[C-710]）
 ├── config/initparams.xml   # 必需：从 assets/config/ 复制
 ├── config/sysregs.xml      # 必需：从 assets/config/ 复制
 ├── fonts/                  # 必需：从 assets/fonts/ 复制（fonts.xml + *.bin）
@@ -78,6 +80,7 @@ assets/
 │   ├── initparams.xml   # 默认设备参数（T500-5D 样本）
 │   ├── sysregs.xml      # 系统寄存器 0xFF00–0xFF19（26 个）
 │   └── SHA256SUMS
+├── themes/              # 65 张主题 PNG（图片兜底，[C-711]）
 └── fonts/
     ├── fonts.xml        # 默认 15 个字体（ID 0–6、10–17；默认 Checked 15/16/17）
     ├── *.bin            # 16 个点阵字体文件（含未注册的 gb2312_24x24.bin）

@@ -1,6 +1,6 @@
 # 10 · 图片、字体与资源
 
-> 约束见 `03-constraints.md` 的 `[C-70x]`。
+> 约束见 `03-constraints.md` 的 `[C-70x]`、`[C-71x]` 与 `04-generation-scope.md`。
 
 ## 1. 图片库（`images/` + `<Images>`）
 
@@ -60,6 +60,62 @@
 - 格式：样本含 BMP、PNG；JPEG 由工程内 `JpegQuality/JpegMinLength` 相关（是否内嵌压缩 **TBD**）。
 - 最大尺寸：由型号分辨率决定（`[C-202]`），超出屏幕不一定报错但会裁剪（TBD）。
 - 动态图（`ImageDyn`/`ImageSwipe`/`BitFieldMultiStatusLamp`）：使用 `IDBase` 连续 ID 指向一组图片；具体偏移/匹配规则需按样本实测（`D-06`）。
+
+### 1.5 图片生成策略（AI 必须执行）
+
+默认生成的工程**必须有图片**（`[C-710]`）；只有用户明确要求“纯色/无图界面”时才允许 `images/` 为空。生成优先级见 `[C-711]`：
+
+| 优先级 | 方式 | 适用 | 要点 |
+|---|---|---|---|
+| 1 | 用户提供图片 | 有素材 | 直接复制到 `images/`，按实际尺寸登记 |
+| 2 | AI 图像生成 | 图标、插图、背景、卡片视觉 | 仅生成图形素材，**不要烘焙文字/数值/中文**；文字用 `Text`/`Input` 控件 |
+| 3 | 程序化绘制 | 按钮态、面板、色块、进度底、简单图标 | 精确像素尺寸、颜色与主题一致、可复现；用内置绘图/Pillow/Canvas 直接写 PNG |
+| 4 | 仓库 `assets/themes/` 素材 | 兜底 | 65 张 PNG（button/image/pointer/slider），见 `assets/themes/README.md` |
+
+**AI 图像生成提示建议（可给图像模型）：**
+
+```text
+Flat UI icon for an industrial coffee machine touch screen, single centered object,
+simple vector style, no text, no letters, no numbers, no watermark, consistent warm
+brown/amber palette, transparent or solid #16110E background, square 1:1 composition,
+clean edges, enough padding, 512x512.
+```
+
+**后处理与登记流程：**
+
+1. 生成/绘制 → 裁剪/缩放为目标控件或图片尺寸（PNG/BMP）；
+2. 文件名使用 ASCII 小写（如 `icon_bean_64.png`、`card_americano_228x152.png`）；
+3. 复制到 `<project>/images/`；
+4. 写入 `<Images><Image>`（`ID` 唯一、`Checked=true`、`Src` 大小写一致、`Width/Height`=实际像素）；
+5. 如生成 `images/files.xml`，写入实际 MD5；
+6. 在 `README_generated.md` 列出来源（用户提供 / AI 生成 / 程序化绘制 / 仓库主题素材）与用途（`[C-714]`）。
+
+**示例：生成一个 64×64 咖啡豆图标并用于真实按钮（背景图仅作为外观）：**
+
+```xml
+<Images>
+  <Image><ID>0</ID><Checked>true</Checked><Src>icon_bean_64.png</Src><Width>64</Width><Height>64</Height></Image>
+</Images>
+```
+
+按钮仍然必须是真实 `CheckBtn`（带 `Reg`/`Value`），只把图标放到 `LookAndFeel/Normal/Image` 中；不得用 `Image` 控件冒充按钮（`[C-712]`）。
+
+### 1.6 参数控件必须使用真实控件（禁止图片替代）
+
+`[C-712]` 为硬约束：**涉及参数/交互的控件必须是真实控件**，不能只用图片代替。
+
+| 场景 | 必须使用 | 禁止做法 |
+|---|---|---|
+| 数值/文本显示与输入 | `Input`（可配合 `SpinBtn`） | 用 `Image`/`ImageDyn`/`Text` 冒充可输入参数 |
+| 增减/步进 | `SpinBtn`（`Reg`+`Delta`） | 用贴图按钮 + 无效点击区域 |
+| 选项/开关 | `CheckBtn`、`BitButton` | 用 `Image` 冒充复选/位按钮 |
+| 拖动/滑块 | `Slider`（`RegPos` 等；字段 TBD） | 用图片画滑块 |
+| 进度/百分比 | `Progress`（`Reg`） | 用 `ImageDyn` 切换多张进度图 |
+| 页面跳转/菜单 | `LinkBtn`、`MenuBtn`、`MenuItem` | 用 `Image` 当成按钮 |
+| 定时动作 | `Timer1`（`Reg`） | 用动画图片替代 |
+| 参数类按钮 | `AssignBtn`/`InchingBtn`/`KeyBtn` 等 | 用 `Image` 或 `Text` 冒充 |
+
+允许的图片用途：页面装饰背景、面板/卡片底图、图标、插图、按钮 `LookAndFeel` 外观（`Normal`/`Pressed` 的 `Image`）、`Image`/`ImageDyn` 静态或动态展示（非参数输入替代）。判断标准：**该控件是否需要写寄存器/接收触摸输入/显示动态参数；是则必须是真实控件。**
 
 ## 2. 字体（`fonts/`）
 
@@ -127,8 +183,9 @@
 
 ## 4. 生成检查
 
-1. `Src` 文件存在且大小写一致；
-2. `<Images>` 与 `<Image>` 结构完整、ID 唯一；
-3. 字体 ID 存在于 `fonts.xml`；
-4. 字体文件与 `fonts.xml` 一致；
-5. 不要复制与工程无关的图片（控制体积，但样本 T500 有 169 张仍可接受）。
+1. `Src` 文件存在且大小写一致，`Width/Height` 与实际像素一致；
+2. `<Images>` 与 `<Image>` 结构完整、ID 唯一；默认至少有 1 张已登记图片（`[C-710]`）；
+3. 参数/交互控件均为真实控件，未被 `Image`/`ImageDyn` 替代（`[C-712]`）；
+4. 字体 ID 存在于 `fonts.xml`；
+5. 字体文件与 `fonts.xml` 一致；
+6. 不要复制与工程无关的图片（控制体积，但样本 T500 有 169 张仍可接受）。

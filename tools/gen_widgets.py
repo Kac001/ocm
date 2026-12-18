@@ -72,6 +72,8 @@ def lookfeel(status='verified'):
     return [F('LookAndFeel','外观','struct',group=g,status=status,
               desc='可选；可为空 <LookAndFeel />；含 Normal/Pressed → Image(image-ref) + Text{Label,Padding{Left,Top,Right,Bottom},Effect(Class=".solid"){Vertical,RightToLeft,Align,Font{Size,Style,Unit,Family},Color}}')]
 
+PARAM_TYPES = {'Input','SpinBtn','CheckBtn','BitButton','Slider','Progress','Timer1','InchingBtn','AssignBtn','KeyBtn','LinkBtn','MenuBtn','MenuItem'}
+
 WIDGETS = OrderedDict()
 def W(t, family, caption, doc, status='verified', accept=True, desc='', fields=None, order=None, constraints=None, notes=None):
     WIDGETS[t] = dict(type=t, family=family, caption=caption, doc=doc, status=status, accept=accept,
@@ -445,6 +447,25 @@ knowledge['packaging']=OrderedDict([
     ('outputDirRequired',True),
     ('zipRules',['include directory entry output/ (empty allowed) or placeholder file','non-ASCII filenames require UTF-8 flag; prefer ASCII names','default package excludes tools/ and preview/','constraints: C-808, C-809']),
 ])
+# ---------- image policy ----------
+theme_dir=os.path.join(ROOT,'assets','themes')
+theme_files=[]
+if os.path.isdir(theme_dir):
+    for dp,dn,fn in os.walk(theme_dir):
+        for x in fn:
+            if x.lower().endswith(('.png','.bmp')): theme_files.append(os.path.relpath(os.path.join(dp,x),theme_dir))
+knowledge['imagePolicy']=OrderedDict([
+    ('requireImageByDefault',True),
+    ('constraints',['C-710','C-711','C-712','C-713','C-714','C-715']),
+    ('priorities',['user-provided','ai-image-generation','programmatic-drawing','assets/themes']),
+    ('realControlsMustBeReal',True),
+    ('parameterControlTypes',sorted(PARAM_TYPES)),
+    ('forbiddenReplacements',{'Input':'Image/ImageDyn/Text','SpinBtn':'Image/ImageDyn','CheckBtn':'Image/ImageDyn','BitButton':'Image/ImageDyn','Slider':'Image/ImageDyn','Progress':'Image/ImageDyn','Timer1':'Image/ImageDyn','LinkBtn':'Image/ImageDyn','MenuBtn':'Image/ImageDyn','MenuItem':'Image/ImageDyn'}),
+    ('allowedImageUses',['background','panel/card background','icon/illustration','LookAndFeel Normal/Pressed image','static Image/ImageDyn display']),
+    ('forbidTextInImages',True),
+    ('themesPath','assets/themes/'),
+    ('themesCount',len(theme_files)),
+])
 knowledge['templates']=templates
 
 with open(os.path.join(ROOT,'ocm-knowledge.json'),'w',encoding='utf-8') as f:
@@ -477,6 +498,9 @@ for t,w in WIDGETS.items():
     lines.append('')
     lines.append(w['desc'])
     lines.append('')
+    if t in PARAM_TYPES:
+        lines.append('> 参数/交互控件约束：必须使用本真实控件，不得用图片代替（`[C-712]`）。')
+        lines.append('')
     if w['constraints']:
         lines.append('相关差异/未验证项：' + '、'.join('[%s]'%c for c in w['constraints']) + '（见 `21-discrepancies.md`）。')
         lines.append('')

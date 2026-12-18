@@ -8,7 +8,7 @@
 
 - 输入：用户的一句话需求 / 仓库资料 / 设备型号；
 - 输出：可直接落到磁盘的工程文件（默认 `project.ocmprj` + `images/` + `config/` + `fonts/` + `README_generated.md`）；
-- AI 的“生成动作”就是**读取文档 → 推理 → 写出文本/二进制文件**，不经过任何外部程序。
+- AI 的“生成动作”就是**读取文档 → 推理 → 写出文本/二进制文件**（含用自身图像生成/绘制能力产出 PNG/BMP 素材），不经过目标工程软件。
 
 ## 2. 明确禁止（生成目的下）
 
@@ -22,12 +22,14 @@ AI **不得**为了使生成工作而启动、调用、自动化、驱动或依�
 
 文档中出现的原版程序/模块名称（如 builder、mfg、pcl）**只用于说明字段来源、格式兼容性或历史验证结论**，不是操作步骤。看到名称不代表要运行它。
 
+**允许的素材创作**：AI 可以使用自身具备的图像生成工具或程序化绘制库（Pillow/Canvas 等）直接生成 PNG/BMP 图片文件并写入 `images/`（`[C-715]`）；这属于生成工程素材，不属于调用 Visual OCM/builder 等目标软件。
+
 ## 3. 默认交付物（不需要任何软件）
 
 ```text
 <output>/
 ├── project.ocmprj          # AI 直接写出的 XML
-├── images/                 # 引用到的图片（来自仓库/用户提供/占位图）
+├── images/                 # 默认必须有图片：AI 生成/绘制或取 assets/themes，并登记 <Images>（[C-710]）
 ├── config/
 │   ├── initparams.xml      # 必须从仓库 assets/config/ 复制
 │   └── sysregs.xml         # 必须从仓库 assets/config/ 复制
@@ -52,8 +54,9 @@ AI **不得**为了使生成工作而启动、调用、自动化、驱动或依�
 
 ## 5. 允许的辅助行为（不涉及操控软件）
 
-- 读取文档、仓库文本、图片尺寸/格式信息，以及仓库自带的 `assets/fonts/`、`assets/config/` 资源；
+- 读取文档、仓库文本、图片尺寸/格式信息，以及仓库自带的 `assets/fonts/`、`assets/config/`、`assets/themes/` 资源；
 - 解析/校验 AI 自己写出的 XML（例如按 `schema/ocmprj.xsd` 或 `ocm-knowledge.json` 自检）；
+- 使用自身图像生成/绘制能力直接产出图片（PNG/BMP）并写入 `images/`；
 - 用纯阅读方式检查图片是否存在、字体 ID 是否在 `fonts.xml` 中、`output/` 空目录是否保留；
 - 输出文件内容让用户自行保存（若 AI 无文件写入能力）。
 

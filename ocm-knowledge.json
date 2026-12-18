@@ -931,7 +931,7 @@
     },
     {
       "id": "C-007",
-      "title": "AI 的生成方式是**直接写工程文件**；不得为了生成而启动、调用、自动化、驱动或依赖任何软件（Visual OCM、builder、mfg、firmware、Web 服务、Wine、GUI/CLI 等）。",
+      "title": "AI 的生成方式是**直接写工程文件**（允许使用自身图像生成/绘制能力直接产出 PNG/BMP 素材，见 `[C-715]`）；不得为了生成而启动、调用、自动化、驱动或依赖任何目标工程软件（Visual OCM、builder、mfg、firmware、Web 服务、Wine、GUI/CLI 等）。",
       "source": "规则"
     },
     {
@@ -941,12 +941,12 @@
     },
     {
       "id": "C-101",
-      "title": "以下缺失时**必须**向用户确认，不得静默假设：设备型号、页面与核心功能、寄存器/通信、图片素材、交付级别（仅源文件 / 需同时直接生成二进制产物）；字体默认使用仓库 `assets/fonts/`，无需询问。",
-      "source": ""
+      "title": "以下缺失时**必须**向用户确认，不得静默假设：设备型号、页面与核心功能、寄存器/通信、交付级别（仅源文件 / 需同时直接生成二进制产物）。字体默认使用仓库 `assets/fonts/`，无需询问；图片素材若用户未提供，按 `[C-710]`/`[C-711]` 默认生成或取用仓库素材，不因此阻塞生成（仅需在交付说明",
+      "source": "规则"
     },
     {
       "id": "C-102",
-      "title": "可自动采用默认值并在交付中标注：主题色、字体 ID（默认 `assets/fonts/fonts.xml`，默认勾选 15/16/17）、启动页、LCID、网格、控件默认尺寸、自动分配的控件 ID 与寄存器地址、输出目录。",
+      "title": "可自动采用默认值并在交付中标注：主题色、字体 ID（默认 `assets/fonts/fonts.xml`，默认勾选 15/16/17）、图片生成策略（默认生成/绘制或取 `assets/themes/`）、启动页、LCID、网格、控件默认尺寸、自动分配的控件 ID 与寄存器地址、输出目录。",
       "source": ""
     },
     {
@@ -1205,13 +1205,43 @@
       "source": "规则"
     },
     {
+      "id": "C-710",
+      "title": "**默认必须有图片**：除用户明确要求纯色/无图界面外，`images/` 与 `<Images>` 必须至少含 1 张实际 PNG/BMP 图片并登记；空 `images/`（仅 `.keep`）不得作为默认交付。",
+      "source": "规则"
+    },
+    {
+      "id": "C-711",
+      "title": "**图片生成优先级**：用户提供素材 > AI 图像生成（图标/插图/背景） > 程序化绘制（精确尺寸几何/图标） > 仓库 `assets/themes/` 素材；任一方式都必须产出实际文件并登记到 `<Images>`。",
+      "source": "规则"
+    },
+    {
+      "id": "C-712",
+      "title": "**参数/交互控件必须使用真实控件，不能用图片代替**：`Input`、`SpinBtn`、`CheckBtn`、`BitButton`、`Slider`、`Progress`、`Timer1`、`InchingBtn`、`AssignBtn`、`KeyBtn`、`LinkBtn`、`MenuBtn`、`MenuIte",
+      "source": "规则"
+    },
+    {
+      "id": "C-713",
+      "title": "图片规格：PNG/BMP；放到 `images/`，`Src` 大小写一致、建议 ASCII 文件名；`<Images>` 中 `Width/Height` 必须等于实际像素；图片中不得烘焙会动态变化的文字/数值（文字用 `Text`/`Input`）；动态图 `IDBase` 连续规则见 `[D-06]`。",
+      "source": "规则"
+    },
+    {
+      "id": "C-714",
+      "title": "`README_generated.md` 必须列出每张图片的来源（用户提供 / AI 生成 / 程序化绘制 / 仓库 `assets/themes`）与用途，并标注显示效果未经真机验证。",
+      "source": "规则"
+    },
+    {
+      "id": "C-715",
+      "title": "允许 AI 使用**自身具备的图像生成或绘制能力**直接产出 PNG/BMP 文件并写入工程；这属于素材创作/写文件，不属于被禁止的“操控目标软件生成工程”。仍禁止调用 Visual OCM、builder、mfg、firmware、Web 服务、Wine、GUI/CLI 等。",
+      "source": "规则"
+    },
+    {
       "id": "C-801",
       "title": "工程源文件目录**必须**包含：`project.ocmprj`、`config/initparams.xml`、`config/sysregs.xml`（来源于 `assets/config/`）、`fonts/`（`fonts.xml` + `.bin`，来源于 `assets/fonts/`）、`images/`",
       "source": "规则"
     },
     {
       "id": "C-802",
-      "title": "生成方式：AI 直接写文件；禁止启动/调用/自动化任何软件来生成工程文件或二进制产物。原版程序名称仅用于格式来源/兼容性说明。",
+      "title": "生成方式：AI 直接写文件；禁止启动/调用/自动化任何目标工程软件（Visual OCM、builder、mfg、firmware、Web 服务等）来生成工程文件或二进制产物；AI 自身图像生成/绘制能力见 `[C-715]`。原版程序名称仅用于格式来源/兼容性说明。",
       "source": "规则"
     },
     {
@@ -1281,7 +1311,7 @@
     },
     {
       "id": "C-951",
-      "title": "生成后必须执行机器校验：型号存在、Type 在 32 类内、必填字段齐全、ID 唯一、寄存器引用存在、图片/字体引用存在，且 `fonts/fonts.xml` 与所有被引用 `.bin` 存在。",
+      "title": "生成后必须执行机器校验：型号存在、Type 在 32 类内、必填字段齐全、ID 唯一、寄存器引用存在、图片/字体引用存在，`fonts/fonts.xml` 与所有被引用 `.bin` 存在；默认检查 `images/` 至少有 1 张图片且已登记 `<Images>`（`[C-710]`），并确认参数类控件不是图片替",
       "source": "规则"
     },
     {
@@ -1550,6 +1580,61 @@
       "default package excludes tools/ and preview/",
       "constraints: C-808, C-809"
     ]
+  },
+  "imagePolicy": {
+    "requireImageByDefault": true,
+    "constraints": [
+      "C-710",
+      "C-711",
+      "C-712",
+      "C-713",
+      "C-714",
+      "C-715"
+    ],
+    "priorities": [
+      "user-provided",
+      "ai-image-generation",
+      "programmatic-drawing",
+      "assets/themes"
+    ],
+    "realControlsMustBeReal": true,
+    "parameterControlTypes": [
+      "AssignBtn",
+      "BitButton",
+      "CheckBtn",
+      "InchingBtn",
+      "Input",
+      "KeyBtn",
+      "LinkBtn",
+      "MenuBtn",
+      "MenuItem",
+      "Progress",
+      "Slider",
+      "SpinBtn",
+      "Timer1"
+    ],
+    "forbiddenReplacements": {
+      "Input": "Image/ImageDyn/Text",
+      "SpinBtn": "Image/ImageDyn",
+      "CheckBtn": "Image/ImageDyn",
+      "BitButton": "Image/ImageDyn",
+      "Slider": "Image/ImageDyn",
+      "Progress": "Image/ImageDyn",
+      "Timer1": "Image/ImageDyn",
+      "LinkBtn": "Image/ImageDyn",
+      "MenuBtn": "Image/ImageDyn",
+      "MenuItem": "Image/ImageDyn"
+    },
+    "allowedImageUses": [
+      "background",
+      "panel/card background",
+      "icon/illustration",
+      "LookAndFeel Normal/Pressed image",
+      "static Image/ImageDyn display"
+    ],
+    "forbidTextInImages": true,
+    "themesPath": "assets/themes/",
+    "themesCount": 65
   },
   "templates": {
     "Rect": {
