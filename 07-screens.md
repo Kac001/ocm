@@ -39,13 +39,13 @@
 <Bk><Color>0xFFBCEE11</Color></Bk>
 ```
 
-> 真实旧工程样本中可见 `<Bk><Image>…</Image></Bk>`（多参数/金鹏工程），但当前 v35 builder 对页面 `Bk` 图片/寄存器形式的接受度未验证，列于 `21-discrepancies.md`（`D-02`）。生成时默认只写 `<Color>`。
+> 真实旧工程样本中可见 `<Bk><Image>…</Image></Bk>`（多参数/金鹏工程），但本版对页面 `Bk` 图片/寄存器形式的兼容性未验证，列于 `21-discrepancies.md`（`D-02`）。生成时默认只写 `<Color>`。
 
 ## 2. 页面事件
 
 - `OnShow`：页面显示时触发；`OnHide`：离开页面时触发。
 - 结构遵循 `11-events-userdata.md`（`<Type>` + `<Data>`；`Bin` 时父文本为紧凑 HEX）。
-- 已经由 builder 编译验证可写入 `.ocmbin`。
+- 历史验证显示该结构可写入 `.ocmbin`；AI 不运行编译软件，仅按结构写文件。
 
 ## 3. 页面内控件
 

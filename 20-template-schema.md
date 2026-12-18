@@ -22,7 +22,7 @@
 | `UNIT` | string | — | 单位（如 `px`、`ms`、`%`） |
 | `CONDITION` | string | — | 显示/必填条件（如 `BkMode=Color`） |
 | `SINCE` | string | — | 支持版本或来源标注（如 `v35`、`TBD`） |
-| `STATUS` | enum | — | `verified`（样本/编译实测）｜`schema`（仅逆向/schema）｜`tbd`（未验证） |
+| `STATUS` | enum | — | `verified`（样本/历史实测）｜`schema`（仅逆向/schema）｜`tbd`（未验证） |
 
 ## 2. CTYPE（编辑控件类型）
 
@@ -46,7 +46,7 @@
 | `struct` | 复合结构（子字段） | `Bk`、`LookAndFeel`、`Link`、`Ticks`、`Thumb`、`Channels` |
 | `readonly` | 只读派生 | 由生成器计算的字段 |
 
-> 该 CTYPE 表为本包定义（不依赖 Web 版实现）；若下游 UI 有自己的控件类型，可按上表映射。
+> 该 CTYPE 表为本包定义（独立于任何具体实现）；若下游 UI 有自己的控件类型，可按上表映射。
 
 ## 3. 复合结构约定
 

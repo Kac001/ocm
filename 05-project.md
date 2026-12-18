@@ -8,10 +8,10 @@
 <project>/
 ├── project.ocmprj
 ├── images/                 # 可选图片 + files.xml
-├── config/initparams.xml   # 设备参数（编译必需）
-├── config/sysregs.xml      # 系统寄存器（编译必需）
-├── fonts/fonts.xml + *.bin # 字库（编译必需）
-└── output/                 # 编译输出（编译前创建）
+├── config/initparams.xml   # 设备参数（工程配套）
+├── config/sysregs.xml      # 系统寄存器（工程配套）
+├── fonts/fonts.xml + *.bin # 字库（工程配套）
+└── output/                 # 可选：仅直接写二进制产物时创建
 ```
 
 见 `[C-801]`。
@@ -34,7 +34,7 @@
 ### 3.1 型号来源
 `<套件>/models/2d.xml`、`3d.xml`、`4d.xml`、`5d.xml`，共 **57** 个型号：
 - `-2D` 12 个，`-3D` 15 个，`-4D` 15 个，`-5D` 15 个；
-- 每个型号定义 `ID`、`Series`、`PixelFormat`（`16bppRGB565`）、`HorzRes`、`VertRes`，以及编辑器/编译/仿真/下载/固件/量产模块名。
+- 每个型号定义 `ID`、`Series`、`PixelFormat`（`16bppRGB565`）、`HorzRes`、`VertRes`，以及套件内各模块配置名（仅作型号元数据，不代表生成时运行它们）。
 
 生成前读取：`modelId → {w, h, series}`。**不得**凭空写型号或分辨率（`[C-201]`/`[C-202]`）。
 
@@ -51,7 +51,7 @@
 
 ### 3.2 换型号（转换设备）
 - 禁止仅修改 `Target`（`[C-203]`）。
-- 正确流程：读取旧型号宽高 → 计算缩放/重排策略 → 更新 `Target` → 调整每页/每控件坐标与尺寸 → 更新图片尺寸引用 → 编译验证。
+- 正确流程：读取旧型号宽高 → 计算缩放/重排策略 → 更新 `Target` → 调整每页/每控件坐标与尺寸 → 更新图片尺寸引用 → 按 `schema` 自检。
 - 对超出新屏幕的控件：完全超出属错误，部分超出属警告（`[C-510]`）；新生成工程应避免越界。
 
 ## 4. 设备配置 `config/initparams.xml`
@@ -139,4 +139,4 @@
 </Project>
 ```
 
-> 该示例只含结构；编译前仍需补齐 `config/`、`fonts/`、`output/`。是否被当前 builder 接受，请用 `13-compile-mfg.md` 验证。
+> 该示例只含结构；交付前需按 [C-801] 补齐 `config/`、`fonts/`；`output/` 仅在直接生成二进制产物时创建。AI 只写文件，不运行任何软件；是否与原版兼容由用户侧验证。

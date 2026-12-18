@@ -1,6 +1,6 @@
 # Progress · 进度条
 
-> 家族：显示（f4-display） ｜ 状态：**verified** ｜ builder 可用：**是**
+> 家族：显示（f4-display） ｜ 状态：**verified** ｜ AI 可生成：**是**
 > 先读 `03-constraints.md`（`[C-50x]`）与 `08-widgets-common.md`。
 
 ## 说明

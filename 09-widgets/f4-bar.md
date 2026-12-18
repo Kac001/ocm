@@ -1,6 +1,6 @@
 # Bar · 条形图
 
-> 家族：显示（f4-display） ｜ 状态：**tbd** ｜ builder 可用：**是**
+> 家族：显示（f4-display） ｜ 状态：**tbd** ｜ AI 可生成：**是**
 > 先读 `03-constraints.md`（`[C-50x]`）与 `08-widgets-common.md`。
 
 ## 说明
@@ -69,7 +69,7 @@ Locked,Name,ID,X,Y,Width,Height,RegFillColor,RegFillPos1,RegFillPos2,BkColor,BkM
 
 ## 注意
 
-- pcl Tag: BkColor,BkMode,Horz,RegFillColor,RegFillPos1,RegFillPos2；Web schema 还含 FillColor/FillPos1/FillPos2。
+- pcl Tag: BkColor,BkMode,Horz,RegFillColor,RegFillPos1,RegFillPos2；历史 schema 还含 FillColor/FillPos1/FillPos2。
 
 ## 关联
 

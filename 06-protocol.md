@@ -1,6 +1,6 @@
 # 06 · 协议与寄存器
 
-> 先读 `03-constraints.md`（`[C-60x]`、`[C-90x]`）。协议细节来自 `helper.ocmfav`、`rup.exe`、`firmware.exe`、`firmver.exe` 逆向与样本；**真机行为未验证**（`[C-906]`）。
+> 先读 `03-constraints.md`（`[C-60x]`、`[C-90x]`）与 `04-generation-scope.md`。协议细节来自历史逆向与样本，**只作为数据/帧格式参考**；不包含运行任何软件的操作步骤；真机行为未验证（`[C-906]`）。
 
 ## 1. 寄存器模型
 
@@ -51,7 +51,7 @@
 
 ## 2. 设备串口指令帧（Helper / 运行时）
 
-来源：`configs/helper.ocmfav` 样本与 `server/routes/serial.js` 既有实现。
+来源：`configs/helper.ocmfav` 样本与真实工程数据。
 
 ```text
 A5 5A | len_be16 | cmd(1B) | params... | [crc/ack?]
@@ -85,7 +85,7 @@ len = 1 + params.length
 
 ## 4. RUP 串口资源更新
 
-来源：`rup.exe` 逆向 + `server/services/rupProtocol.js`；串口 8N1，默认 115200（可选 230400/460800/921600）。
+来源：历史协议逆向结论（仅格式参考）；串口 8N1，默认 115200（可选 230400/460800/921600）。
 
 ```text
 帧: A5 5A | len_be16 | payload | crc16_be
@@ -107,9 +107,9 @@ CRC32 = 标准 CRC32，大端写出
 
 > 未接真机验证（`[C-906]`）。
 
-## 5. 固件升级（firmware.exe 串口）
+## 5. 固件升级帧（数据格式参考）
 
-见 `14-firmware-rup.md` 的完整帧与流程；摘要：
+见 `14-protocol-reference.md` 的完整帧格式；摘要（仅数据格式，不涉及工具操作）：
 
 - 握手：`A5 5A 00 09 80 FF 00 "update"` → 期待 `C3 3C A5 5A`
 - 固件头：`A5 5A 3C C3 | size_be32 | crc32_be32` → 期待 `0xFC`
@@ -118,8 +118,8 @@ CRC32 = 标准 CRC32，大端写出
 ## 6. USB
 
 - `CProjUsb` 设备：VID `0x0ADC`、PID `0x0021`（`[C-905]`）。
-- `firmver.exe` 读取固件版本命令：`0xF014`/`0xF015`（`OCMReadStringW`）；USB 读写层细节未接入，**TBD**。
-- `uploader.exe`（工程下载）仅走 USB，协议未还原，**TBD**。
+- 固件版本读取命令：`0xF014`/`0xF015`（历史记录）；协议细节未完整确认，**TBD**。
+- USB 工程下载协议未还原，**TBD**。
 
 ## 7. 真机回归清单
 
@@ -127,4 +127,4 @@ CRC32 = 标准 CRC32，大端写出
 2. `CmdCRC=true`/`CmdACK=true`/`CmdVarLE=true` 的帧格式；
 3. RUP 各步骤时序、块大小与超时；
 4. 固件升级握手/擦写/校验/重启完整流程；
-5. USB 版本读取与工程下载（`firmver.exe`/`uploader.exe`）。
+5. USB 版本读取与工程下载协议（均 **TBD**）。

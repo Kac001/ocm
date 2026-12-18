@@ -98,12 +98,12 @@
 ├── project.ocmprj          # 本文件
 ├── images/                 # 图片文件；可选 images/files.xml
 ├── config/
-│   ├── initparams.xml      # 设备初始化参数（编译必需）
-│   └── sysregs.xml         # 系统寄存器（编译必需）
+│   ├── initparams.xml      # 设备初始化参数（工程配套）
+│   └── sysregs.xml         # 系统寄存器（工程配套）
 ├── fonts/
 │   ├── fonts.xml
 │   └── *.bin               # 字体点阵
-└── output/                 # 编译输出目录（编译前需存在）
+└── output/                 # 可选：仅直接写二进制产物时创建
 ```
 
 目录与必需项见 `[C-801]`；`config`、`fonts`、`images` 的字段见 `05-project.md`、`10-images-fonts.md`。
@@ -117,8 +117,8 @@
 | 错误 | 后果 | 修复 |
 |---|---|---|
 | 颜色写 `#RRGGBB` | 解析失败/颜色错 | 改 `0xFFRRGGBB` |
-| `Src` 与磁盘文件大小写不一致 | 编译/打开缺图 | 逐字符一致（Linux 大小写敏感） |
-| 引用不存在的字体 ID | 编译失败/显示异常 | 用 `fonts.xml` 中已有 ID |
+| `Src` 与磁盘文件大小写不一致 | 打开缺图 | 逐字符一致（Linux 大小写敏感） |
+| 引用不存在的字体 ID | 显示异常/不被接受 | 用 `fonts.xml` 中已有 ID |
 | `StartupPage` 指向不存在页 | 启动异常 | 改为有效页 ID 或 `-1` |
-| 使用了 `Animation`/`Touch` | builder 不接受（`[D-01]`） | 改用 32 类之一 |
+| 使用了 `Animation`/`Touch` | 本版不支持（`[D-01]`） | 改用 32 类之一 |
 | 页面缺少 `<Bk>` 或 `<Items>` | 结构不完整 | 补全 |

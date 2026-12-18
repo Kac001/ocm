@@ -41,7 +41,7 @@
 | 不支持 | `Animation` | 动画 | ❌ 本版不接受（`[D-01]`） | `09-widgets/f5-animation.md` |
 | 不支持 | `Touch` | 触摸 | ❌ 本版不接受（`[D-01]`） | `09-widgets/f5-touch.md` |
 
-> ✅ = 真实样本中有完整 XML 字段可对照；⚠️ = 字段来自 `pcl.dll` Tag 导出/Web schema，未在样本中实测，生成前需按 `21-discrepancies.md` 核对。
+> ✅ = 真实样本中有完整 XML 字段可对照；⚠️ = 字段来自 `pcl.dll` Tag 导出/历史 schema，未在样本中实测，生成前需按 `21-discrepancies.md` 核对。
 
 ## 2. 公共字段（前缀）
 

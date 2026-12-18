@@ -1,6 +1,6 @@
 # 11 · 用户数据与页面事件（OnShow / OnHide）
 
-> 约束见 `03-constraints.md`；结构来自 `pcl.dll` `CPersistBase::SaveUserData` 与 builder 编译验证。
+> 约束见 `03-constraints.md` 与 `04-generation-scope.md`；结构来自真实样本与历史格式验证。
 
 ## 1. 结构
 
@@ -31,7 +31,7 @@
 | `Static` | 静态值 | 字符串（TBD） |
 | `Unk` | 未指定 | 样本无 |
 
-- Web 版映射：`data`→`Bin`、`cmd`→`Serial`、`lua`→`Script`、`static`→`Static`。
+- 常见语义映射：`data`→`Bin`、`cmd`→`Serial`、`lua`→`Script`、`static`→`Static`。
 - 是否每种类型都带父节点紧凑文本，**TBD**。
 
 ## 2. 页面事件顺序
@@ -50,9 +50,9 @@
 
 页面 `Prop` 顺序见 `[C-402]`。事件是可选的；无事件时不写该元素。
 
-## 3. 已确认的编译行为
+## 3. 历史验证记录
 
-- `OnShow`/`OnHide` 写入工程后，builder 编译成功，事件字节出现在 `.ocmbin` 中（`逆向`）。
+- 历史验证显示 `OnShow`/`OnHide` 结构可被原版程序接受；AI 只按格式写文件，不调用任何软件验证。
 - 未确认：多个事件次序、超长数据、`Script` 类型的原版校验规则（**TBD**）。
 
 ## 4. 常见问题

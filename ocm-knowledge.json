@@ -11,7 +11,9 @@
       "images/",
       "config/initparams.xml",
       "config/sysregs.xml",
-      "fonts/",
+      "fonts/"
+    ],
+    "optionalDirectory": [
       "output/"
     ]
   },
@@ -928,8 +930,18 @@
       "source": ""
     },
     {
+      "id": "C-007",
+      "title": "AI 的生成方式是**直接写工程文件**；不得为了生成而启动、调用、自动化、驱动或依赖任何软件（Visual OCM、builder、mfg、firmware、Web 服务、Wine、GUI/CLI 等）。",
+      "source": "规则"
+    },
+    {
+      "id": "C-008",
+      "title": "文档中出现的原版程序/模块名称仅用于说明字段来源、格式兼容性或历史验证，不构成操作步骤；不得由名称推断需要运行该程序。",
+      "source": "规则"
+    },
+    {
       "id": "C-101",
-      "title": "以下缺失时**必须**向用户确认，不得静默假设：设备型号、页面与核心功能、寄存器/通信、图片/字体素材、交付级别（仅源文件 / 需编译产物）。",
+      "title": "以下缺失时**必须**向用户确认，不得静默假设：设备型号、页面与核心功能、寄存器/通信、图片/字体素材、交付级别（仅源文件 / 需同时直接生成二进制产物）。",
       "source": ""
     },
     {
@@ -949,7 +961,7 @@
     },
     {
       "id": "C-105",
-      "title": "必问项缺失且用户拒绝补充时，只能生成“**草案**”，不得声称可编译/可烧录/可投产。",
+      "title": "必问项缺失且用户拒绝补充时，只能生成“**草案**”，不得声称可直接使用/可烧录/可投产。",
       "source": ""
     },
     {
@@ -1049,7 +1061,7 @@
     },
     {
       "id": "C-501",
-      "title": "只允许生成 32 种已验证可用 Type；`Animation`、`Touch` 在本版 builder 中不被接受（`[D-01]`）。",
+      "title": "只允许生成 32 种已验证可用 Type；`Animation`、`Touch` 本版格式不支持（`[D-01]`）。",
       "source": "逆向/样本"
     },
     {
@@ -1094,7 +1106,7 @@
     },
     {
       "id": "C-510",
-      "title": "控件完全超出型号分辨率区域属错误；部分超出属警告（样本存在越界控件，编译不阻断）。",
+      "title": "控件完全超出型号分辨率区域属错误；部分超出属警告（样本存在部分越界控件）。",
       "source": "逆向"
     },
     {
@@ -1184,18 +1196,18 @@
     },
     {
       "id": "C-801",
-      "title": "编译所需目录（缺一不可）：`project.ocmprj`、`config/initparams.xml`、`config/sysregs.xml`、`fonts/`（含 `fonts.xml` 与 `.bin`）、`images/`、`output/`（可空）。",
-      "source": "逆向"
+      "title": "工程源文件目录建议：`project.ocmprj`、`config/initparams.xml`、`config/sysregs.xml`、`fonts/`（含 `fonts.xml` 与 `.bin`）、`images/`、`README_generated.md`；`output/` 仅在交付二进制产物时创建；",
+      "source": "规则"
     },
     {
       "id": "C-802",
-      "title": "编译通过 `builder.exe <共享内存段名>` 宿主协议：参数块 magic `0x70703332`，消息块 magic `0x78636867`，必需键 `Xchg`/`Module`/`Project`；详细结构见 `13-compile-mfg.md`。",
-      "source": "逆向"
+      "title": "生成方式：AI 直接写文件；禁止启动/调用/自动化任何软件来生成工程文件或二进制产物。原版程序名称仅用于格式来源/兼容性说明。",
+      "source": "规则"
     },
     {
       "id": "C-803",
-      "title": "输出为 `output/<工程名>.ocmbin`（`<工程名>` 取工程目录/工程名，按 builder 行为）；`.ocmmfg` 由 `mfg.exe` 或等价实现生成。",
-      "source": "逆向"
+      "title": "若用户明确要求二进制产物：只能按 `13-binary-formats.md` 直接写文件；`.ocmmfg` 命名为 `output/<工程名>.ocmmfg`；`.ocmbin` 仅部分格式已知，不承诺可完整生成，必须标 TBD。",
+      "source": "规则"
     },
     {
       "id": "C-804",
@@ -1204,12 +1216,12 @@
     },
     {
       "id": "C-805",
-      "title": "同一工程重复编译的 `.ocmbin` 仅少量字节（时间/随机）不同，不可用逐字节完全一致作为编译成功判据；以 builder 退出状态/输出文件存在与结构为准。",
-      "source": "逆向"
+      "title": "`.ocmbin` 头/段表仅部分已知（`$PRJBIN$`、段描述符表等）；缺失字段不得臆造，禁止通过运行外部软件补全。",
+      "source": "规则/TBD"
     },
     {
       "id": "C-806",
-      "title": "编译产物 `.ocmbin` 的 magic 为 `$PRJBIN$`；头/段表细节见 `13-compile-mfg.md`；不得伪造编译成功结果。",
+      "title": "`.ocmbin` 的 magic 为 `$PRJBIN$`；头/段表细节见 `13-binary-formats.md`；不得伪造“生成成功”的结论。",
       "source": "逆向"
     },
     {
@@ -1261,7 +1273,7 @@
   "discrepancies": [
     {
       "id": "D-01",
-      "title": "Animation/Touch not accepted by this builder"
+      "title": "Animation/Touch not supported by this version"
     },
     {
       "id": "D-02",

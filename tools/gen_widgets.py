@@ -203,7 +203,7 @@ W('Bar','f4-display','条形图','f4-bar.md',status='tbd',desc='条形/填充条
     F('FillPos1','填充起点','text',status='schema',group='外观'),
     F('FillPos2','填充终点','text',status='schema',group='外观'),
     F('Horz','水平','bool',status='schema',group='外观'),
-  ], order='TBD', constraints=['D-07'], notes=['pcl Tag: BkColor,BkMode,Horz,RegFillColor,RegFillPos1,RegFillPos2；Web schema 还含 FillColor/FillPos1/FillPos2。'])
+  ], order='TBD', constraints=['D-07'], notes=['pcl Tag: BkColor,BkMode,Horz,RegFillColor,RegFillPos1,RegFillPos2；历史 schema 还含 FillColor/FillPos1/FillPos2。'])
 W('BitLamp','f4-display','位指示灯','f4-bitlamp.md',status='tbd',desc='按寄存器位显示亮/灭图片（样本未出现）。',
   fields=base()+[
     F('Reg','寄存器','register-ref',req=True,status='schema',group='数据'),
@@ -288,8 +288,8 @@ W('Timer1','f4-display','定时器','f4-timer1.md',desc='周期定时修改寄�
   ], order='Locked,Name,ID,X,Y,Width,Height,Reg,Interval,Loop,Wrap,Value,Disabled')
 
 # f5 unsupported
-W('Animation','f5-unsupported','动画','f5-animation.md',status='tbd',accept=False,desc='本版 builder 不接受（[D-01]）；字段未记录。',fields=[],order='TBD',constraints=['D-01'])
-W('Touch','f5-unsupported','触摸','f5-touch.md',status='tbd',accept=False,desc='本版 builder 不接受（[D-01]）；字段未记录。',fields=[],order='TBD',constraints=['D-01'])
+W('Animation','f5-unsupported','动画','f5-animation.md',status='tbd',accept=False,desc='本版不支持（[D-01]）；字段未记录。',fields=[],order='TBD',constraints=['D-01'])
+W('Touch','f5-unsupported','触摸','f5-touch.md',status='tbd',accept=False,desc='本版不支持（[D-01]）；字段未记录。',fields=[],order='TBD',constraints=['D-01'])
 
 # ---------- load models ----------
 models=[]
@@ -352,7 +352,7 @@ for t,w in WIDGETS.items():
 knowledge=OrderedDict()
 knowledge['version']='1.0.0'
 knowledge['suite']='visual_ocm_release_v35(2025_01_07)'
-knowledge['projectFormat']={'rootTag':'Project','verMajor':'3','verMinor':'5','encoding':'UTF-8','directory':['project.ocmprj','images/','config/initparams.xml','config/sysregs.xml','fonts/','output/']}
+knowledge['projectFormat']={'rootTag':'Project','verMajor':'3','verMinor':'5','encoding':'UTF-8','directory':['project.ocmprj','images/','config/initparams.xml','config/sysregs.xml','fonts/'],'optionalDirectory':['output/']}
 knowledge['sources']=['3 real .ocmprj samples (T500-5D 82p, jinpeng 20p, monitor 54p)','suite models/*.xml, fonts/, keyboards_pinyin/, configs/helper.ocmfav','reverse engineering of builder.exe/buildext.dll/mfg.exe/firmware.exe/rup.exe']
 knowledge['models']=models
 knowledge['types']=types_meta
@@ -373,7 +373,7 @@ knowledge['commonFields']=OrderedDict([
 ])
 knowledge['constraints']=cids
 knowledge['discrepancies']=[
- {'id':'D-01','title':'Animation/Touch not accepted by this builder'},
+ {'id':'D-01','title':'Animation/Touch not supported by this version'},
  {'id':'D-02','title':'Page Bk Image/ColorReg/ImageReg unverified'},
  {'id':'D-03','title':'Slider full XML structure unverified'},
  {'id':'D-04','title':'LinkBtn field naming (Link/Data vs Data1/Data2)'},
@@ -417,7 +417,7 @@ for t,w in WIDGETS.items():
     lines=[]
     lines.append('# %s · %s' % (t, w['caption']))
     lines.append('')
-    lines.append('> 家族：%s ｜ 状态：**%s** ｜ builder 可用：**%s**' % (fam_names.get(w['family'],w['family']), w['status'], '是' if w['accept'] else '否'))
+    lines.append('> 家族：%s ｜ 状态：**%s** ｜ AI 可生成：**%s**' % (fam_names.get(w['family'],w['family']), w['status'], '是' if w['accept'] else '否'))
     lines.append('> 先读 `03-constraints.md`（`[C-50x]`）与 `08-widgets-common.md`。')
     lines.append('')
     lines.append('## 说明')
@@ -430,7 +430,7 @@ for t,w in WIDGETS.items():
     if not w['fields']:
         lines.append('## 字段')
         lines.append('')
-        lines.append('本版 builder 不接受该类型（`[D-01]`），未记录字段；**不要生成**。')
+        lines.append('本版不支持该类型（`[D-01]`），未记录字段；**不要生成**。')
         lines.append('')
         lines.append('## 替代建议')
         lines.append('')
