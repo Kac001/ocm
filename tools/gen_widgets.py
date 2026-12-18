@@ -468,6 +468,8 @@ knowledge['imagePolicy']=OrderedDict([
     ('themesPath','assets/themes/'),
     ('themesCount',len(theme_files)),
     ('imageControlFileIdMin',8193),
+    ('allImageRefsMinId',8193),
+    ('lookAndFeelImageMinId',8193),
     ('fileIdMustNotEqualLibraryId',True),
 ])
 # ---------- z-order metadata ----------

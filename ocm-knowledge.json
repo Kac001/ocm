@@ -1249,8 +1249,8 @@
     },
     {
       "id": "C-517",
-      "title": "**`Item Type=\"Image\"` 的 `<File><ID>` 规则**：必须使用独立的图像引用 ID（建议 `8193`/`0x2001` 起且唯一），**不得复用 `<Images><Image><ID>` 的图片库 ID**（实验：库 ID 与 File.ID 相同且 <8192 时 builder 报",
-      "source": "逆向/样本"
+      "title": "**所有“图像引用结构”的 `<ID>` 规则**（`Item Type=\"Image\"` 的 `<File>`、`LookAndFeel/Normal|Pressed/Image`、`PointerImage`、`BkImage`、`ImageOn`/`ImageOff` 等带 `Src` 的结构）：必须使用独立的图",
+      "source": ""
     },
     {
       "id": "C-518",
@@ -1690,6 +1690,8 @@
     "themesPath": "assets/themes/",
     "themesCount": 65,
     "imageControlFileIdMin": 8193,
+    "allImageRefsMinId": 8193,
+    "lookAndFeelImageMinId": 8193,
     "fileIdMustNotEqualLibraryId": true
   },
   "zOrder": {

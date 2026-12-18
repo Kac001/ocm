@@ -162,8 +162,10 @@
 <File><ID>58</ID><Checked>true</Checked><Src>曲线背景图.BMP</Src></File>
 ```
 
-- **`Item Type="Image"` 的 `File.ID`（`[C-517]`）**：独立图像引用 ID，建议从 `8193`（0x2001）起；**不要复用 `<Images>` 的图片库 ID**（相同且 <8192 会报“没有有效的图像文件”）。`Checked` 通常 `true`；`Src` 为 `images/` 下文件名。
-- `LookAndFeel/*/Image` 的 `ID` 可使用 `<Images>` 中对应条目 ID（已验证），也可用 ≥8193 的高 ID（样本）；`Images` 条目 ID 仍保持 0..N 即可。
+- **所有图像引用结构（`[C-517]`）**：`Item Type="Image"` 的 `<File><ID>`、`LookAndFeel/Normal|Pressed/Image`、`PointerImage`、`BkImage`、`ImageOn`/`ImageOff` 等带 `Src` 的结构，其 `<ID>` 必须独立分配、从 `8193`（0x2001）起；**不要使用 `<Images>` 图片库 ID（0..N）或 <8192 的低 ID**。
+  - `Item Type="Image"` 使用低 ID/库 ID → 编译报“没有有效的图像文件”；
+  - `LookAndFeel/*/Image` 使用低 ID → 编译可能通过但图片不进入 `.ocmbin`，按钮图片/控件显示异常（首页按钮整体缺失的常见原因）；
+  - `<Images><Image><ID>` 继续保持图片库 ID（0..N）；`ImageDyn.IDBase` 用图片库 ID，不适用 8193 规则。
 - 空引用样本表现为 `<File />`（`Image` 样本中 297 个均为空）。
 - 具体字段名按控件不同：`File`（Image）、`Image`（ImageSwipe/BkImage）、`PointerImage`（Pointer）、`ImageOn`/`ImageOff`（BitLamp）、`BkImage`/`BkImageActive`。
 

@@ -108,7 +108,10 @@
 - **[C-706]** `images/files.xml` 是图片哈希索引（`Src` + MD5），可选生成；缺省不影响打开，但重新生成时建议同步。`样本`
 - **[C-707]** 默认字库位于仓库 `assets/fonts/`：AI **必须**将 `assets/fonts/fonts.xml` 与 `.bin` 复制到 `<project>/fonts/`（15 个注册字体 + 16 个 bin）；即使工程没有文本类控件，也必须带 `fonts/fonts.xml` 与默认 `.bin`。`规则`
 - **[C-708]** 控件 `Font` 必须引用工程 `fonts/fonts.xml` 中**存在且 `Checked=true`** 的字体 ID；未指定时只用默认勾选 ID `15`/`16`/`17`（不要用 `11`，默认字库中它未勾选）。`规则`
-- **[C-517]** **`Item Type="Image"` 的 `<File><ID>` 规则**：必须使用独立的图像引用 ID（建议 `8193`/`0x2001` 起且唯一），**不得复用 `<Images><Image><ID>` 的图片库 ID**（实验：库 ID 与 File.ID 相同且 <8192 时 builder 报“没有有效的图像文件”；File.ID ≥8193 或与库 ID 不同时通过）。`<Images>` 条目 ID 可保持 0..N；`LookAndFeel/*/Image` 的 ID 可引用图片库 ID（已验证），也可用样本中的高 ID。`逆向/样本`
+- **[C-517]** **所有“图像引用结构”的 `<ID>` 规则**（`Item Type="Image"` 的 `<File>`、`LookAndFeel/Normal|Pressed/Image`、`PointerImage`、`BkImage`、`ImageOn`/`ImageOff` 等带 `Src` 的结构）：必须使用独立的图像引用 ID，**从 `8193`（0x2001）起分配**，不得使用 `<Images>` 图片库 ID（0..N）或 <8192 的低 ID。
+  - `Item Type="Image"` 用低 ID/库 ID 时 builder 直接报“没有有效的图像文件”；
+  - `LookAndFeel/*/Image` 用低 ID 时 builder 可能编译不报错，但不会把这些图片编译进 `.ocmbin`，运行时按钮图片缺失/不绘制；
+  - `<Images><Image><ID>` 是图片库条目 ID（可保持 0..N）；`ImageDyn.IDBase` 按样本使用图片库 ID（不适用本条的 8193 规则）。`逆向/样本`
 - **[C-518]** 字体 ID 是否有效取决于 `fonts/fonts.xml` 的 `Checked`：被控件引用的字体必须 `Checked=true`；`Checked=false` 的字体即使存在也会被 builder 判为“没有指定字体或字体无效”。需要 12px 等未勾选字体时，必须先把对应 `<Font>` 的 `Checked` 改为 `true`（或改用已勾选 ID 15/16/17）。`逆向/样本`
 - **[C-710]** **默认必须有图片**：除用户明确要求纯色/无图界面外，`images/` 与 `<Images>` 必须至少含 1 张实际 PNG/BMP 图片并登记；空 `images/`（仅 `.keep`）不得作为默认交付。`规则`
 - **[C-711]** **图片生成优先级**：用户提供素材 > AI 图像生成（图标/插图/背景） > 程序化绘制（精确尺寸几何/图标） > 仓库 `assets/themes/` 素材；任一方式都必须产出实际文件并登记到 `<Images>`。`规则`

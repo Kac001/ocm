@@ -87,6 +87,8 @@ if not K.get('packaging',{}).get('outputDirRequired'): err('knowledge packaging.
 if not K.get('fonts',{}).get('useOnlyChecked'): err('knowledge fonts.useOnlyChecked must be true')
 if not K.get('registers',{}).get('strRequiresLcid'): err('knowledge registers.strRequiresLcid must be true')
 if K.get('imagePolicy',{}).get('imageControlFileIdMin')!=8193: err('knowledge imagePolicy.imageControlFileIdMin must be 8193')
+if K.get('imagePolicy',{}).get('allImageRefsMinId')!=8193: err('knowledge imagePolicy.allImageRefsMinId must be 8193')
+if K.get('imagePolicy',{}).get('lookAndFeelImageMinId')!=8193: err('knowledge imagePolicy.lookAndFeelImageMinId must be 8193')
 if not K.get('imagePolicy',{}).get('fileIdMustNotEqualLibraryId'): err('knowledge imagePolicy.fileIdMustNotEqualLibraryId must be true')
 ap=K.get('alignmentPolicy',{})
 if not ap.get('required'): err('knowledge alignmentPolicy.required must be true')

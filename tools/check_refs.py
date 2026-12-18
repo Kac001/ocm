@@ -17,14 +17,17 @@ def main():
     arg=sys.argv[1]; base=arg if os.path.isdir(arg) else os.path.dirname(arg)
     path=arg if os.path.isfile(arg) else os.path.join(arg,'project.ocmprj')
     r=ET.parse(path).getroot(); issues=[]
-    # images
-    lib={x.findtext('ID'):x.findtext('Src') for x in r.findall('./Images/Image')}
-    for it in r.findall('.//Item[@Type="Image"]'):
-        fid=(it.findtext('File/ID') or '').strip()
-        if fid and fid in lib:
-            try:
-                if int(fid)<8192: issues.append(('IMAGE','ID %s'%it.findtext('ID'),'File.ID=%s collides with <Images> library ID (use >=8193 separate reference ID)'%(fid,)))
-            except ValueError: pass
+    # images: every image-ref struct (element with child Src + ID) must use >=8193
+    for it in r.findall('./Pages/Page/Items/Item')+r.findall('./Menus/Menu/Items/Item')+r.findall('./Keyboards/Keyboard/Items/Item'):
+        iid=it.findtext('ID') or '?'; typ=it.attrib.get('Type','?')
+        for el in it.iter():
+            if el is it: continue
+            if el.find('Src') is None or el.find('ID') is None: continue
+            fid=(el.findtext('ID') or '').strip()
+            if not fid.isdigit(): continue
+            if int(fid)<8192:
+                where='LookAndFeel image' if el.tag=='Image' and el in it.findall('./LookAndFeel/*/Image') else el.tag
+                issues.append(('IMAGE','ID %s (%s)'%(iid,typ),'%s ID=%s <8192; use >=8193 separate image reference ID (otherwise missing at runtime/compile)'%(where,fid)))
     # fonts
     fonts=os.path.join(base,'fonts','fonts.xml')
     fmap={}

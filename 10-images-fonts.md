@@ -32,7 +32,9 @@
 
 字段顺序 `[C-701]`；`ID` 唯一；`Src` 与磁盘文件逐字符/大小写一致（`[C-702]`）；`Width/Height` 与图片实际像素尺寸一致（`[C-703]`）。
 
-> **注意 `[C-517]`**：`<Images><Image><ID>` 是图片库 ID（0..N）；但 `Item Type="Image"` 的 `<File><ID>` 是独立引用 ID（建议 ≥8193），**不要写成与图片库相同的 ID**（如库 ID=0 时 File.ID 写 8193 而非 0），否则 builder 报“没有有效的图像文件”。
+> **注意 `[C-517]`**：`<Images><Image><ID>` 是图片库 ID（0..N）；但**所有带 `Src` 的图像引用结构**（`Item Type="Image"` 的 `<File>`、`LookAndFeel/*/Image`、`PointerImage`、`BkImage`、`ImageOn`/`ImageOff` 等）的 `<ID>` 都是独立引用 ID，必须从 `8193` 起分配，**不要写成图片库 ID 或 <8192 的低 ID**。
+> - `Item Type="Image"` 用库 ID → 编译报“没有有效的图像文件”；
+> - `LookAndFeel/*/Image` 用库 ID → 编译可能通过但图片不会进入 `.ocmbin`，按钮/控件不显示图片（首页按钮缺失的常见原因）。
 
 ### 1.3 引用方式
 
@@ -55,7 +57,7 @@
 <File><ID>8193</ID><Checked>true</Checked><Src>曲线背景图.BMP</Src></File>
 ```
 
-> `File.ID` 是独立引用 ID（建议 8193+），不等于图片库 ID。
+> `File.ID` 是独立引用 ID（8193+），不等于图片库 ID。`LookAndFeel/*/Image` 同理。
 
 - 可空写成 `<File />`；此时控件不显示图片。
 - 生成器应在写 XML 前确认被引用的 `Src` 确实存在，并同步写入 `<Images>`（若缺失则报错或按 `[C-102]` 默认省略）。
