@@ -1168,6 +1168,16 @@
       "source": ""
     },
     {
+      "id": "C-524",
+      "title": "**禁止“纯文本 LookAndFeel”作为按钮可见文案**：",
+      "source": ""
+    },
+    {
+      "id": "C-525",
+      "title": "若采用“按钮 + 独立 Text 叠加”：`Text` 控件必须在按钮背景形状（`RoundRect/Rect`）之前写入（保证在背景之上），并保证其位置/尺寸覆盖按钮；如果按钮自身带不透明 `LookAndFeel/Image`，叠加 Text 必须放在按钮 Item 之前（更靠前）或用 `LookAndFeel/T",
+      "source": "规则"
+    },
+    {
       "id": "C-601",
       "title": "`<Regs><Reg>` 的 `Addr` 在工程内唯一，且不与 `config/sysregs.xml` 中系统寄存器地址冲突（若需共存）。",
       "source": "样本"
@@ -1851,6 +1861,19 @@
       }
     },
     "allowEmpty": false
+  },
+  "lookAndFeelPolicy": {
+    "textRequiresSameStateImage": true,
+    "textOnlyVisibleInEditorOnly": true,
+    "constraints": [
+      "C-524",
+      "C-525"
+    ],
+    "verifiedBy": "Simulator: text-only LookAndFeel label invisible; separate Text / Image+Text visible",
+    "safeAlternatives": [
+      "separate Text control with bitmap Font 15/16/17",
+      "provide LookAndFeel Normal+Pressed Image (id>=8193) and keep Text"
+    ]
   },
   "templates": {
     "Rect": {

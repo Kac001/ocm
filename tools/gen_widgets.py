@@ -505,6 +505,13 @@ knowledge['alignmentPolicy']=OrderedDict([
     }),
     ('allowEmpty',False),
 ])
+knowledge['lookAndFeelPolicy']=OrderedDict([
+    ('textRequiresSameStateImage',True),
+    ('textOnlyVisibleInEditorOnly',True),
+    ('constraints',['C-524','C-525']),
+    ('verifiedBy','Simulator: text-only LookAndFeel label invisible; separate Text / Image+Text visible'),
+    ('safeAlternatives',['separate Text control with bitmap Font 15/16/17','provide LookAndFeel Normal+Pressed Image (id>=8193) and keep Text']),
+])
 knowledge['templates']=templates
 
 with open(os.path.join(ROOT,'ocm-knowledge.json'),'w',encoding='utf-8') as f:
@@ -542,6 +549,8 @@ for t,w in WIDGETS.items():
         lines.append('')
     if any(f['NAME']=='LookAndFeel' for f in w['fields']):
         lines.append('> 对齐约束：`LookAndFeel/Normal|Pressed/Text/Effect/Align` 若存在 Text/Effect，必须写非空值（普通按钮 `Center`，菜单项 `MiddleLeft`；`[C-515]`）。')
+        lines.append('>')
+        lines.append('> **可见性约束（`[C-524]`）**： `LookAndFeel/*/Text` 只有在同一状态存在 `LookAndFeel/*/Image` 时才会在演示/设备模式显示；无图像皮肤的纯文本 LookAndFeel 在编辑模式可见、演示模式会消失。请改用独立 `Text` 控件（位图字体 15/16/17）叠加，或为 Normal+Pressed 提供图片皮肤。')
         lines.append('')
     if w['constraints']:
         lines.append('相关差异/未验证项：' + '、'.join('[%s]'%c for c in w['constraints']) + '（见 `21-discrepancies.md`）。')

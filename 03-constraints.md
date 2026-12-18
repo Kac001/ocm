@@ -86,6 +86,13 @@
   2. 若 `Rect`/`RoundRect`/`Ellipse`（`Filled=true`）或大图包含其他 Item 中心点且面积明显更大，则其索引必须**大于**被包含的前景 Item（即排在后面）；
   3. 同一位置有多个交互控件时，期望被点击的控件必须更靠前；
   4. 不满足时不得交付，先按 `[C-522]` 重新排序并记录在 `README_generated.md`。`规则`
+- **[C-524]** **禁止“纯文本 LookAndFeel”作为按钮可见文案**：
+  - 实测：`LookAndFeel/Normal|Pressed/Text` 只有在同一状态存在 `LookAndFeel/Normal|Pressed/Image`（带 `Src`）时才会在**演示/设备模式**渲染；没有图像皮肤的 `LookAndFeel` 文本在**编辑模式**可能正常显示，但演示模式/设备上会消失（Simulator 只走图像皮肤绘制路径）。
+  - 生成工程时必须二选一：
+    1. **推荐**：按钮不写 `LookAndFeel/Text`（`LookAndFeel` 可空或只放 Image）；文案用独立 `Text` 控件叠加，`Font` 使用位图字体 `15`/`16`/`17`，`Align=TopCenter`/`TopLeft`，`Color` 与按钮对比清晰；
+    2. 或为该按钮的 `Normal` 与 `Pressed` 都提供 `LookAndFeel/*/Image`（真实按钮皮肤 PNG，高引用 ID ≥8193），文案才可放在 `LookAndFeel/*/Text`。
+  - 禁止只写 `LookAndFeel/Text` 而不写同状态 `Image`（否则按钮在演示模式无文字）。`逆向/实测`
+- **[C-525]** 若采用“按钮 + 独立 Text 叠加”：`Text` 控件必须在按钮背景形状（`RoundRect/Rect`）之前写入（保证在背景之上），并保证其位置/尺寸覆盖按钮；如果按钮自身带不透明 `LookAndFeel/Image`，叠加 Text 必须放在按钮 Item 之前（更靠前）或用 `LookAndFeel/Text`（配合 Image），否则会被按钮图片盖住。`规则`
 
 ## C-60 寄存器
 

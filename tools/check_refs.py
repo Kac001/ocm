@@ -41,6 +41,19 @@ def main():
             fid=(fe.text or '').strip()
             if fid not in fmap: issues.append(('FONT','ID %s'%it.findtext('ID'),'font ID %r not found in fonts.xml'%fid))
             elif not fmap[fid][0]: issues.append(('FONT','ID %s'%it.findtext('ID'),'font ID %s (%s) is not Checked=true'%(fid,fmap[fid][1])))
+    # LookAndFeel: text label requires same-state Image (C-524)
+    for it in r.findall('./Pages/Page/Items/Item')+r.findall('./Menus/Menu/Items/Item')+r.findall('./Keyboards/Keyboard/Items/Item'):
+        lf=it.find('LookAndFeel')
+        if lf is None: continue
+        iid=it.findtext('ID') or '?'; typ=it.attrib.get('Type','?')
+        for state in ('Normal','Pressed'):
+            st=lf.find(state)
+            if st is None: continue
+            lbl=(st.findtext('Text/Label') or '').strip()
+            if not lbl: continue
+            src=st.findtext('Image/Src')
+            if not src or not src.strip():
+                issues.append(('LOOKFEEL','ID %s (%s)'%(iid,typ),'LookAndFeel/%s has Text Label %r but no Image; simulator/device will not render it (C-524)'%(state,lbl)))
     # registers
     regs={}
     for reg in r.findall('./Regs/Reg'):

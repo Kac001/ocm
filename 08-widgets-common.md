@@ -152,6 +152,52 @@
 
 - `LookAndFeel` 可以是自闭合 `<LookAndFeel />`（样本大量存在）。
 - 完整结构与字段顺序见 `20-template-schema.md` 与 `21-discrepancies.md`（`D-05`）。
+
+### 6.1 按钮文字：禁止纯文本 LookAndFeel（`[C-524]`）
+
+**实测结论**：`LookAndFeel/Normal|Pressed/Text` 只有在同一状态**存在 `<Image>`（带 Src）**时，才会在演示/设备模式渲染；如果按钮只有 `LookAndFeel/Text` 而没有 `Image`：
+
+- 编辑模式：文字可见（PC 编辑器用系统字体绘制）；
+- 演示模式/设备：**文字消失**（Simulator 走按钮皮肤绘制路径，无 Image 不画 LookAndFeel Text）。
+
+因此生成时二选一：
+
+```xml
+<!-- 方案 A（推荐）：LookAndFeel 留空，文案用独立 Text（位图字体，稳定显示） -->
+<Item Type="LinkBtn">
+  <Locked>false</Locked><Name /><ID>100</ID>
+  <X>300</X><Y>330</Y><Width>200</Width><Height>60</Height>
+  <Link><Ctrl>65536</Ctrl><Target>1</Target></Link>
+  <LookAndFeel />
+</Item>
+<!-- Text 放在 RoundRect/Rect 背景之前（L2 在 L4 之前），确保在金色按钮背景之上 -->
+<Item Type="Text">
+  <Locked>false</Locked><Name /><ID>101</ID>
+  <X>300</X><Y>330</Y><Width>200</Width><Height>60</Height>
+  <Font>17</Font><MarginH>0</MarginH><MarginV>0</MarginV><LineGap>0</LineGap><CharGap>0</CharGap>
+  <Align>TopCenter</Align><BkMode>Trans</BkMode><Color>0x102A43</Color><Text>开  始</Text>
+</Item>
+```
+
+```xml
+<!-- 方案 B：Normal 与 Pressed 都提供 Image（高引用 ID），Text 才能放进 LookAndFeel -->
+<Item Type="LinkBtn">
+  ...
+  <LookAndFeel>
+    <Normal>
+      <Image><ID>9000</ID><Checked>true</Checked><Src>btn_start.png</Src></Image>
+      <Text><Label>开  始</Label>...<Effect><Align>Center</Align>...</Effect></Text>
+    </Normal>
+    <Pressed>
+      <Image><ID>9001</ID><Checked>true</Checked><Src>btn_start_p.png</Src></Image>
+      <Text>...</Text>
+    </Pressed>
+  </LookAndFeel>
+</Item>
+```
+
+- 禁止“只有 `LookAndFeel/Text`、没有 `Image`”的按钮写法。
+- 独立 `Text` 叠加时注意层级：`Text` 必须在按钮背景 `RoundRect/Rect` 之前（XML 更靠前）；如果按钮带不透明 `LookAndFeel/Image`，独立 Text 需排在按钮 Item 之前，或改用方案 B。
 - `Effect Class=".solid"` 为样本固定值；其他 Class **TBD**。
 - 字体 `Style` 样本出现 `0`/`1`（位标志含义 TBD）；`Unit=Pixel`。
 - 颜色样本中 `0xFFFFFF`、`0x0` 不带 `FF` alpha；保持与样本一致（`0x` 十六进制），不要强行补 `FF`。
